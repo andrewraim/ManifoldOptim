@@ -5,7 +5,7 @@ PKG_CPPFLAGS=-IManifolds/ -IManifolds/Euclidean/ -IManifolds/L2Sphere/ -IManifol
 
 SOURCES=$(wildcard Manifolds/*.cpp Manifolds/Euclidean/*.cpp Manifolds/L2Sphere/*.cpp Manifolds/LowRank/*.cpp Manifolds/Oblique/*.cpp Manifolds/OrthGroup/*.cpp Manifolds/Sphere/*.cpp Manifolds/Stiefel/*.cpp Others/*.cpp Problems/*.cpp Problems/ElasticCurvesRO/*.cpp Problems/EucFrechetMean/*.cpp Problems/EucQuadratic/*.cpp Problems/ObliqueTestSparsePCA/*.cpp Problems/StieBrockett/*.cpp Problems/StieSoftICA/*.cpp Problems/StieSumBrockett/*.cpp Problems/WeightedLowrank/*.cpp Solvers/*.cpp)
 
-OBJECTS = RcppExports.o sopt.o blas_test.o $(SOURCES:.cpp=.o) brockett.o
+OBJECTS = RcppExports.o sopt.o sopt_rcg.o blas_test.o $(SOURCES:.cpp=.o) brockett.o
 
 #clean:
 #	@rm -f $(OBJECTS)

@@ -16,6 +16,7 @@ BEGIN_RCPP
     return __result;
 END_RCPP
 }
+
 // brockett
 List brockett();
 RcppExport SEXP roptlib_brockett() {
@@ -26,6 +27,7 @@ BEGIN_RCPP
     return __result;
 END_RCPP
 }
+
 // sopt
 arma::mat sopt(arma::mat& initX, SEXP sexpobjfun, SEXP sexpgrad);
 RcppExport SEXP roptlib_sopt(SEXP initXSEXP, SEXP sexpobjfunSEXP, SEXP sexpgradSEXP) {
@@ -36,6 +38,20 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< SEXP >::type sexpobjfun(sexpobjfunSEXP);
     Rcpp::traits::input_parameter< SEXP >::type sexpgrad(sexpgradSEXP);
     __result = Rcpp::wrap(sopt(initX, sexpobjfun, sexpgrad));
+    return __result;
+END_RCPP
+}
+
+// sopt_rcg
+arma::mat sopt_rcg(arma::mat& initX, SEXP sexpobjfun, SEXP sexpgrad);
+RcppExport SEXP roptlib_sopt_rcg(SEXP initXSEXP, SEXP sexpobjfunSEXP, SEXP sexpgradSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject __result;
+    Rcpp::RNGScope __rngScope;
+    Rcpp::traits::input_parameter< arma::mat& >::type initX(initXSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type sexpobjfun(sexpobjfunSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type sexpgrad(sexpgradSEXP);
+    __result = Rcpp::wrap(sopt_rcg(initX, sexpobjfun, sexpgrad));
     return __result;
 END_RCPP
 }

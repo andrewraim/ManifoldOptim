@@ -13,3 +13,6 @@ sopt <- function(initX, sexpobjfun, sexpgrad) {
     .Call('roptlib_sopt', PACKAGE = 'roptlib', initX, sexpobjfun, sexpgrad)
 }
 
+sopt.rcg <- function(initX, sexpobjfun, sexpgrad) {
+    .Call('roptlib_sopt_rcg', PACKAGE = 'roptlib', initX, sexpobjfun, sexpgrad)
+}
