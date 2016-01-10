@@ -3,3 +3,4 @@ o Add other optimization methods. Do they have any for Grassmann?
 o Return other stuff besides the solution, like the achieved tolerance, number
   of iterations, convergence status, etc.
 o Make it possible not to print the verbose information during optimization.
+o Make it possible to use pure R obj and grad functions with the framework.
