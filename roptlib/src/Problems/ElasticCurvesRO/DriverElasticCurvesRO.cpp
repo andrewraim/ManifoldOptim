@@ -359,7 +359,7 @@ void DriverElasticCurvesRO(double *C1, double *C2, integer d, integer n, double 
 			}
 			solver->Max_Iteration = 500;
 			solver->Min_Iteration = 10;
-			solver->DEBUG = NOOUTPUT; //--FINALRESULT;//--NOOUTPUT; //ITERRESULT
+			solver->Debug = NOOUTPUT; //--FINALRESULT;//--NOOUTPUT; //ITERRESULT
 			solver->Stop_Criterion = FUN_REL;
 			solver->Tolerance = 1e-3;
 			solver->Run();

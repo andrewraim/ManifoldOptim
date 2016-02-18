@@ -28,7 +28,7 @@ ProductManifold::ProductManifold(integer numberofmanifolds, ...)
 		numoftotalmani += (powsinterval[i + 1] - powsinterval[i]);
 	}
 	name.assign("Product Manifold");
-	// For product manifold, individual manifolds are using their parameters, intrapproach, 
+	// For product manifold, individual manifolds are using their parameters, IsIntrApproach, 
 	// to specify whether intrinsic approach is used or not.
 	IsIntrApproach = true;
 	//for (integer i = 0; i < numofmani; i++)
@@ -54,7 +54,7 @@ ProductManifold::ProductManifold(integer numberofmanifolds, ...)
 			}
 		}
 	}
-	// EMPTYINTR specify the tangent vector using the approach given by the IsIntrinsic parameters of each manfold.
+	// EMPTYINTR specify the tangent vector using the approach given by the IsIntrApproach parameters of each manfold.
 	EMPTYINTR = new ProductElement(elements, numoftotalmani, powsinterval, numofmani);
 
 	for (integer i = 0; i < numofmani; i++)
@@ -221,16 +221,6 @@ void ProductManifold::LinearOPEEta(Variable *x, LinearOPE *Hx, Vector *etax, Vec
 #ifdef CHECKMEMORY
 	ProdVector *prodresult = dynamic_cast<ProdVector *> (result);
 	prodresult->CheckMemory("ProductManifold::LinearOPEEta");
-#endif
-};
-
-void ProductManifold::ScaleTimesVector(Variable *x, double scalar, Vector *etax, Vector *result) const
-{
-	Manifold::ScaleTimesVector(x, scalar, etax, result);
-
-#ifdef CHECKMEMORY
-	ProdVector *prodresult = dynamic_cast<ProdVector *> (result);
-	prodresult->CheckMemory("ProductManifold::ScaleTimesVector");
 #endif
 };
 

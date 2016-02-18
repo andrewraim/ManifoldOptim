@@ -16,7 +16,7 @@ void SolversTR::Run(void)
 	ngf = ngf0;
 
 	iter = 0;
-	if (DEBUG >= ITERRESULT)
+	if (Debug >= ITERRESULT)
 	{
 		printf("i:%d,f:%.3e,|gf|:%.3e,\n", iter, f1, ngf);
 		timeSeries[iter] = static_cast<double>(getTickCount() - starttime) / CLK_PS;
@@ -43,7 +43,7 @@ void SolversTR::Run(void)
 				Delta *= Magnified_tau;
 			if (Delta > maximum_Delta)
 			{
-				if (DEBUG >= FINALRESULT)
+				if (Debug >= FINALRESULT)
 				{
 					std::cout << "reach the maximum of radius" << std::endl;
 				}
@@ -56,7 +56,7 @@ void SolversTR::Run(void)
 			Delta *= Shrinked_tau;
 			if (Delta < minimum_Delta)
 			{
-				if (DEBUG >= FINALRESULT)
+				if (Debug >= FINALRESULT)
 				{
 					std::cout << "reach the minimum of radius" << std::endl;
 				}
@@ -71,7 +71,7 @@ void SolversTR::Run(void)
 			xTemp = x1; x1 = x2; x2 = xTemp;
 			gfTemp = gf1; gf1 = gf2; gf2 = gfTemp;
             iter++;
-			if (DEBUG >= ITERRESULT && iter % OutputGap == 0)
+			if (Debug >= ITERRESULT && iter % OutputGap == 0)
 			{
 				PrintGenInfo();
 				PrintInfo(); // Output information specific to Algorithms
@@ -81,7 +81,7 @@ void SolversTR::Run(void)
 		else
 		{
             iter++;
-			if (DEBUG >= ITERRESULT && iter % OutputGap == 0)
+			if (Debug >= ITERRESULT && iter % OutputGap == 0)
 			{
 				std::cout << "X_{" << iter << "} WAS REJECTED." << std::endl;
 				PrintGenInfo();
@@ -89,17 +89,17 @@ void SolversTR::Run(void)
 			}
 		}
 
-		if (DEBUG >= ITERRESULT)
+		if (Debug >= ITERRESULT)
 		{
 			timeSeries[iter] = static_cast<double>(getTickCount() - starttime) / CLK_PS;
 			funSeries[iter] = f2; gradSeries[iter] = ngf;
 		}
 	}
 	ComTime = static_cast<double>(getTickCount() - starttime) / CLK_PS;
-	if (DEBUG >= ITERRESULT)
+	if (Debug >= ITERRESULT)
 		lengthSeries = iter + 1;
 
-	if (DEBUG >= FINALRESULT)
+	if (Debug >= FINALRESULT)
 	{
 		printf("Iter:%d,f:%.3e,|gf|:%.3e,|gf|/|gf0|:%.3e,time:%.2e,nf:%d,ng:%d,nR:%d,", iter, f2,
 			ngf, ngf / ngf0, ComTime, nf, ng, nR);

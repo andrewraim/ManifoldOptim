@@ -1,3 +1,11 @@
+/*
+This file defines the class for the problem
+min_X tr(X^T B X D), where B is a symmetric matrix, D is a diagonal matrix and X \in St(p, n).
+
+Problem --> StieBrockett
+
+---- WH
+*/
 
 #ifndef STIEBROCKETT_H
 #define STIEBROCKETT_H
@@ -8,9 +16,8 @@
 #include "Problem.h"
 #include "SharedSpace.h"
 #include "def.h"
+#include "MyMatrix.h"
 
-// min_X X^T B X D, where B is a symmetric positive definite matrix, D is a diagonal matrix
-// and X \in St(p, n).
 class StieBrockett : public Problem{
 public:
 	StieBrockett(double *inB, double *inD, integer inn, integer inp);

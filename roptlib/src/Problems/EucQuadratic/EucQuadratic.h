@@ -1,3 +1,10 @@
+/*
+This file defines the class for the problem min_{x \in R^d} x^T A x, where A is a d by d symmetric positive definite matrix
+
+Problem --> EucQuadratic
+
+---- WH
+*/
 
 #ifndef EUCQUADRATIC_H
 #define EUCQUADRATIC_H
@@ -9,7 +16,6 @@
 #include "SharedSpace.h"
 #include "def.h"
 
-// min_x x^T A x, where A is a symmetric positive definite matrix
 class EucQuadratic : public Problem{
 public:
 	EucQuadratic(double *M, integer dim);

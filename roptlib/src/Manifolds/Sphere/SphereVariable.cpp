@@ -1,5 +1,5 @@
 
-#include <SphereVariable.h>
+#include "SphereVariable.h"
 
 SphereVariable::SphereVariable(integer n) :StieVariable(n)
 {

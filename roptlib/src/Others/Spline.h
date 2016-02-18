@@ -1,11 +1,18 @@
+/*
+This file defines function for computing cubic spline curve for various functions.
+TODO: Define the class to be a spline curve, not just a class contains many static functions.
+
+-----WH
+*/
 
 #ifndef SPLINE_H
 #define SPLINE_H
 
+//#include <cmath>
+
 #include <iostream>
 #include <limits>
-#include <cmath>
-#include <def.h>
+#include "def.h"
 
 class Spline{
 public:

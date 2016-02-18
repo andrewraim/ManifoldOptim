@@ -1,3 +1,10 @@
+/*
+This file defines the class for the problem \min_{x \in R^dim} \sum_{i = 1}^num W(i) \|x - D(:, i)\|_2^2
+
+Problem --> EucFrechetMean
+
+---- WH
+*/
 
 #ifndef EUCFRECHETMEAN_H
 #define EUCFRECHETMEAN_H
@@ -8,7 +15,6 @@
 #include "Problem.h"
 #include "def.h"
 
-// problem: \min_{x \in R^dim} \sum_{i = 1}^num W(i) \|x - D(:, i)\|_2^2
 class EucFrechetMean : public Problem{
 public:
 	EucFrechetMean(double *W, double *D, integer num, integer dim);
@@ -17,8 +23,8 @@ public:
 	virtual void Grad(Variable *x, Vector *gf) const;
 	virtual void HessianEta(Variable *x, Vector *etax, Vector *xix) const;
 
-	double *Weights; // length num
-	double *Data;    // length num * dim
+	double *Weights; /* length num */
+	double *Data;    /* length num * dim */
 	integer Num;
 	integer Dim;
 };

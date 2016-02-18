@@ -1,3 +1,12 @@
+/*
+This file defines the class for the problem (details in (12.1.1) in Wen Huang's Thesis)
+\min_{X \in \St(p, n)} - \Sum_{i=1}^N \| diag(X^T C_i X^T) \|_F^2,
+where St(p, n) is the Stiefel manifold, C_i are given symmetric matricies.
+
+Problem --> StieSoftICA
+
+---- WH
+*/
 
 #ifndef STIESOFTICA_H
 #define STIESOFTICA_H
@@ -9,7 +18,6 @@
 #include "SharedSpace.h"
 #include "def.h"
 
-// (12.1.1) in Wen Huang's Thesis
 class StieSoftICA : public Problem{
 public:
 	StieSoftICA(double *inCs, integer inn, integer inp, integer inN);

@@ -22,7 +22,9 @@ protected:
 	virtual void InitialStepSize();
 };
 
-double RDelta;
-bool InnerStop(Variable *x, Vector *gf, double f, double ngf, double ngf0);
+namespace MRA{
+	double RDelta;
+	bool InnerStop(Variable *x, Vector *gf, double f, double ngf, double ngf0);
+};
 
 #endif // end of RSD_H

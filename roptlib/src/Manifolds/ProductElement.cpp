@@ -1,74 +1,5 @@
 #include "ProductElement.h"
 
-//// add element to the idx from start to end - 1
-//void ProductElement::AddElement(Element *element, integer start, integer end)
-//{
-//	if (start == 0)
-//	{
-//		numofelements = end;
-//		elements = new Element *[numofelements];
-//		numoftypes = 1;
-//		powsinterval = new integer[2];
-//		powsinterval[0] = 0;
-//		powsinterval[1] = numofelements;
-//
-//		length = element->Getlength() * (end - start);
-//		size = new integer[1];
-//		size[0] = length;
-//		ls = 1;
-//
-//		sharedtimes = nullptr;
-//		Space = nullptr;
-//	}
-//	else
-//	{
-//		numofelements += end - start;
-//		Element **elementstemp = new Element *[numofelements];
-//		for (integer i = 0; i < numofelements - (end - start); i++)
-//		{
-//			elementstemp[i] = elements[i];
-//		}
-//		delete[] elements;
-//		elements = elementstemp;
-//		elementstemp = nullptr;
-//
-//		numoftypes++;
-//		integer *powsintervaltemp = new integer[numoftypes + 1];
-//		for (integer i = 0; i < numoftypes; i++)
-//		{
-//			powsintervaltemp[i] = powsinterval[i];
-//		}
-//		powsintervaltemp[numoftypes] = end;
-//		delete[] powsinterval;
-//		powsinterval = powsintervaltemp;
-//		powsintervaltemp = nullptr;
-//
-//		length += element->Getlength() * (end - start);
-//		size[0] = length;
-//	}
-//
-//	for (integer i = start; i < end; i++)
-//	{
-//		if (elements[i] != nullptr)
-//		{
-//			std::cout << "Error: " << i << "-th element has been initialized!" << std::endl;
-//			return;
-//		}
-//	}
-//	
-//	integer *isize = new integer[element->Getls()];
-//	for (integer j = 0; j < element->Getls(); j++)
-//	{
-//		isize[j] = element->Getsize()[j];
-//	}
-//
-//	for (integer j = start; j < end; j++)
-//	{
-//		elements[j] = element->ConstructEmpty();
-//		elements[j]->SetByParams(isize, element->Getls(), element->Getlength(), nullptr, nullptr);
-//	}
-//};
-
 ProductElement::ProductElement(Element **inelements, integer innumofelements, integer *inpowsinterval, integer innumoftypes)
 {
 	ProductElementInitialization(inelements, innumofelements, inpowsinterval, innumoftypes);
@@ -270,19 +201,6 @@ void ProductElement::RandInManifold(void)
 		}
 	}
 };
-
-//void ProductElement::CopytoArray(double *array) const
-//{
-//	integer inc = 1, end = 0, N;
-//	double *arr;
-//	for (integer i = 0; i < numofelements; i++)
-//	{
-//		N = elements[i]->Getlength();
-//		end += N;
-//		arr = const_cast<double *> (elements[i]->ObtainReadData());
-//		dcopy_(&N, arr, &inc, array + (end - N), &inc);
-//	}
-//};
 
 double *ProductElement::ObtainWriteEntireData(void)
 {

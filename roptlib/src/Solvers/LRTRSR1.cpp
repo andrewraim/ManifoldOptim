@@ -118,8 +118,18 @@ void LRTRSR1::CheckParams(void)
 
 void LRTRSR1::HessianEta(Vector *Eta, Vector *result)
 {
+	/* This function makes use of SS, SY and gamma to evaluate the action of Hessian approximation [HAG2014, (64)].
+		[HAG2014]: W. Huang, P.-A. Absil, and K. A. Gallivan. A Riemannian symmetric rank-one trustregion method.
+		Mathematical Programming, 150(2):179–216, February 2015.
+		
+		SS is the Q in (46), SY is the P in (46), PMGQ is the P - gamma Q in (46).
+		*/
 	integer idx;
 	double *v = new double[Currentlength];
+
+	/*if S and Y has been updated in function: UpdateData(void), then PMGQ is recomputed and
+		the LU decomposition of PMGQ is also recomputed. The LU decomposition is used to evaluate
+		the action of PMGQ^{-1}. */
 	if (ischangedSandY)
 	{
 		for (integer i = 0; i < Currentlength; i++)
@@ -192,6 +202,8 @@ void LRTRSR1::UpdateData(void)
 		inpsy = Mani->Metric(x1, s, y);
 		inpyy = Mani->Metric(x1, y, y);
 		gamma = inpyy / inpsy;
+
+		/*if s and y are accepted, then S and Y need to be updated. It follows that the matrices SY and SS need to be update.*/
 		if (Currentlength < LengthSY)
 		{
 			s->CopyTo(S[Currentlength]);

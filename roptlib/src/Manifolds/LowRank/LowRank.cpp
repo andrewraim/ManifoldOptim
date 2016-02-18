@@ -363,8 +363,3 @@ void LowRank::ExtrProjectionStiePerp(Variable *x, Vector *v, Vector *result) con
 	dgemm_(transn, transn, &N, &P, &P, &negone, const_cast<double *> (U), &N, UtV, &P, &one, resultTV, &N);
 	delete[] UtV;
 };
-
-void LowRank::SetParams(PARAMSMAP params)
-{
-	Manifold::SetParams(params);
-};

@@ -9,7 +9,7 @@ L2Sphere::L2Sphere(integer inn)
 	// Only some combinations exist.
 	metric = TRAPEZOID;
 	retraction = NORMALIZED;
-	VecTran = ISOBYHHR;
+	VecTran = L2SPARALLELTRANSLATION;
 	IsIntrApproach = false;
 	UpdBetaAlone = false;
 
@@ -276,15 +276,15 @@ void L2Sphere::ExtrProjection(Variable *x, Vector *v, Vector *result) const
 
 void L2Sphere::CheckParams(void) const
 {
-	std::string Repa4NSMetricnames[L2SPHEREMETRICLENGTH] = { "TRAPEZOID" };
-	std::string Repa4NSRetractionnames[L2SPHERERETRACTIONLENGTH] = { "NORMALIZED" };
-	std::string Repa4NSVectorTransportnames[L2SPHEREVECTORTRANSPORTLENGTH] = { "ISOBYHHR" };
+	std::string Repa2NSMetricnames[L2SPHEREMETRICLENGTH] = { "TRAPEZOID" };
+	std::string Repa2NSRetractionnames[L2SPHERERETRACTIONLENGTH] = { "NORMALIZED" };
+	std::string Repa2NSVectorTransportnames[L2SPHEREVECTORTRANSPORTLENGTH] = { "L2SPARALLELTRANSLATION" };
 	Manifold::CheckParams();
 	std::cout << name << " PARAMETERS:" << std::endl;
 	std::cout << "n             :" << std::setw(15) << n << ",\t";
-	std::cout << "metric        :" << std::setw(15) << Repa4NSMetricnames[metric] << std::endl; 
-	std::cout << "retraction    :" << std::setw(15) << Repa4NSRetractionnames[retraction] << ",\t";
-	std::cout << "VecTran       :" << std::setw(15) << Repa4NSVectorTransportnames[VecTran] << std::endl;
+	std::cout << "metric        :" << std::setw(15) << Repa2NSMetricnames[metric] << std::endl; 
+	std::cout << "retraction    :" << std::setw(15) << Repa2NSRetractionnames[retraction] << ",\t";
+	std::cout << "VecTran       :" << std::setw(15) << Repa2NSVectorTransportnames[VecTran] << std::endl;
 };
 
 void L2Sphere::EucGradToGrad(Variable *x, Vector *egf, Vector *gf, const Problem *prob) const

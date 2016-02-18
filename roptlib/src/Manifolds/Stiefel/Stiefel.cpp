@@ -162,7 +162,7 @@ double Stiefel::Beta(Variable *x, Vector *etax) const
 		return 1;
 
 	if (! etax->TempDataExist("beta"))
-	{
+	{ /*In case that beta is not computed, then compute it.*/
 		Variable *y = x->ConstructEmpty();
 		Vector *xiy = etax->ConstructEmpty();
 		Retraction(x, etax, y);
@@ -171,6 +171,8 @@ double Stiefel::Beta(Variable *x, Vector *etax) const
 		delete xiy;
 	}
 
+	/*If the beta has been computed in differentiated retraction, then obtain it.
+	Beta should be almost always computed before.*/
 	const SharedSpace *beta = etax->ObtainReadTempData("beta");
 	const double *betav = beta->ObtainReadData();
 	return betav[0];
@@ -385,7 +387,8 @@ void Stiefel::qfRetraction(Variable *x, Vector *etax, Variable *result) const
 	for (integer i = 0; i < P; i++)
 		// resultM(:, i) <- signs(i) * resultM(:, i), details: http://www.netlib.org/lapack/explore-html/d4/dd0/dscal_8f.html
 		dscal_(&N, signs + i, resultM + i * N, &inc);
-	result->AddToTempData("HHR", HouseHolderResult);
+	result->AddToTempData("HHR", HouseHolderResult); /*HHR and HHRTau are used to representation (x x_\perp); This orthonormal matrix is
+													 used to compute intrinsic representation of tangent vector at x.*/
 	result->AddToTempData("HHRTau", HHRTau);
 	delete[] jpvt;
 	delete[] work;
@@ -620,7 +623,8 @@ void Stiefel::ObtainIntrHHR(Variable *x, Vector *etax, Vector *result) const
 	{
 		for (integer j = i + 1; j < p; j++)
 		{
-			resultTV[idx] = r2 * tempspace[j + i * n];
+			resultTV[idx] = r2 * (tempspace[j + i * n] - tempspace[i + j * n]) / 2;
+			//resultTV[idx] = r2 * tempspace[j + i * n];
 			idx++;
 		}
 	}
@@ -911,7 +915,7 @@ void Stiefel::ObtainPerp(Variable *x) const
 	delete[] temp;
 
 	integer *jpvt = new integer[NmP];
-	integer lwork = 2 * NmP + (1 + NmP) * INITIALBLOCKSIZE, info;
+	integer lwork = 2 * NmP + (1 + NmP) * 64, info; // 64 = INITIALBLOCKSIZE
 	double *tau = new double[NmP + lwork];
 	double *work = tau + NmP;
 	for (integer i = 0; i < NmP; i++)

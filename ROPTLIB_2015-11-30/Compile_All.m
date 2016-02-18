@@ -1,0 +1,17 @@
+MyMex TestWeightedLowRank
+MyMex TestTestSparsePCA
+MyMex TestStieSoftICA
+MyMex TestStieBrockett
+MyMex TestSphereRayQuo
+MyMex TestSimpleExample
+MyMex TestProductExample
+MyMex TestProduct
+MyMex TestEucQuadratic
+MyMex TestEucFrechetMean
+MyMex DriverMexProb
+MyMex ComplexToReal
+MyMex RealToComplex
+MyMex TestCSO
+MyMex TestElasticCurvesRO
+MyMex TestProduct
+MyMex TestSPDMean

@@ -30,16 +30,37 @@ bool Solvers::IsStopped(void)
 	if (static_cast<double>(getTickCount() - starttime) / CLK_PS > TimeBound)
 		return true;
 
+	if (StopPtr != nullptr)
+	{
+		if (Prob->GetDomain()->GetIsIntrinsic())
+		{
+			const double * gf2space = gf2->GetSpace();
+			if (gf2space != nullptr)
+			{
+				Vector *exgf2 = Prob->GetDomain()->GetEMPTYEXTR()->ConstructEmpty();
+				Prob->GetDomain()->ObtainExtr(x2, gf2, exgf2);
+				bool flag = StopPtr(x2, exgf2, f2, ngf, ngf0);
+				delete exgf2;
+				return flag;
+			}
+			return false;
+		}
+		else
+		{
+			return StopPtr(x2, gf2, f2, ngf, ngf0);
+		}
+	}
+
 	if (Stop_Criterion == FUN_REL)
 	{
-		if (fabs((f1 - f2) / f1) < Tolerance)
-			numfref++;
-		else
-			numfref = 0;
-		if (numfref > 4)
-			return true;
-		return false;
-		//return fabs((f1 - f2) / f1) < Tolerance;
+		//if (fabs((f1 - f2) / f1) < Tolerance)
+		//	numfref++;
+		//else
+		//	numfref = 0;
+		//if (numfref > 4)
+		//	return true;
+		//return false;
+		return fabs((f1 - f2) / f1) < Tolerance;
 	}
 	else
 	if (Stop_Criterion == GRAD_F)
@@ -47,9 +68,6 @@ bool Solvers::IsStopped(void)
 	else
 	if (Stop_Criterion == GRAD_F_0)
 		return (ngf / ngf0) < Tolerance;
-
-	if (StopPtr != nullptr)
-		return StopPtr(x2, gf2, f2, ngf, ngf0);
 
 	std::cout << "Error: Stopping Criterion is not specefic!" << std::endl;
 	return true;
@@ -84,13 +102,13 @@ void Solvers::CheckParams(void)
 	std::cout << "Min_Iteration :" << std::setw(15) << Min_Iteration << "[" << status << "]" << std::endl;
 	status = (OutputGap > 0) ? YES : NO;
 	std::cout << "OutputGap     :" << std::setw(15) << OutputGap << "[" << status << "]" << ",\t";
-	status = (DEBUG >= 0 && DEBUG < DEBUGLENGTH) ? YES : NO;
-	std::cout << "DEBUG         :" << std::setw(15) << DEBUGnames[DEBUG] << "[" << status << "]" << std::endl;
+	status = (Debug >= 0 && Debug < DEBUGLENGTH) ? YES : NO;
+	std::cout << "DEBUG         :" << std::setw(15) << DEBUGnames[Debug] << "[" << status << "]" << std::endl;
 };
 
 void Solvers::Run(void)
 {
-	if (DEBUG >= ITERRESULT)
+	if (Debug >= ITERRESULT)
 	{
 		if (timeSeries != nullptr)
 			delete[] timeSeries;
@@ -102,7 +120,7 @@ void Solvers::Run(void)
 			delete[] gradSeries;
 		gradSeries = new double[1 + Max_Iteration];
 	}
-	if (DEBUG >= FINALRESULT)
+	if (Debug >= FINALRESULT)
 		printf("=========================%s=========================\n", SolverName.c_str());
 };
 
@@ -136,13 +154,13 @@ void Solvers::SetDefaultParams()
 	timeSeries = nullptr; funSeries = nullptr; gradSeries = nullptr;
 	StopPtr = nullptr;
 
-	Stop_Criterion = GRAD_F_0;//GRAD_F;
+	Stop_Criterion = GRAD_F_0;
 	TimeBound = 60 * 60 * 24 * 365;//one year;
 	Tolerance = 1e-6;
 	Max_Iteration = 500;
 	Min_Iteration = 0;
 	OutputGap = 1;
-	DEBUG = ITERRESULT;
+	Debug = ITERRESULT;
 
 	//numfref = 0;
 };
@@ -153,7 +171,7 @@ Solvers::~Solvers(void)
 	delete x2;
 	delete gf1;
 	delete gf2;
-	if (DEBUG >= ITERRESULT)
+	if (Debug >= ITERRESULT)
 	{
 		if (timeSeries != nullptr)
 			delete [] timeSeries;
@@ -201,7 +219,7 @@ void Solvers::SetParams(PARAMSMAP params)
 		else
 		if (iter->first == static_cast<std::string> ("DEBUG"))
 		{
-			DEBUG = static_cast<DEBUGINFO> (static_cast<integer> (iter->second));
+			Debug = static_cast<DEBUGINFO> (static_cast<integer> (iter->second));
 		}
 	}
 };

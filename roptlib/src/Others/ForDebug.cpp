@@ -1,7 +1,7 @@
 
 #include "ForDebug.h"
 
-void ForDebug::Print(char *name, const double *M, integer row, integer col, integer num)
+void ForDebug::Print(const char *name, const double *M, integer row, integer col, integer num)
 {
 	std::cout << "=============" << name << "============" << std::endl;
 	if (col == 1 && num == 1)

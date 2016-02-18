@@ -17,7 +17,7 @@ void StieVariable::RandInManifold(void)
 	double *xU = this->ObtainWriteEntireData();
 	integer n = size[0], p = size[1];
 	integer *jpvt = new integer[p];
-	integer lwork = 2 * p + (1 + p) * INITIALBLOCKSIZE, info;
+	integer lwork = 2 * p + (1 + p) * 64, info; // 64 = INITIALBLOCKSIZE
 	double *tau = new double[p + lwork];
 	double *work = tau + p;
 	for (integer i = 0; i < p; i++)

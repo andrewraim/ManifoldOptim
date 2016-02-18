@@ -21,21 +21,19 @@ double StieBrockett::f(Variable *x) const
 	double *temp = BxD->ObtainWriteEntireData();
 	double result = 0;
 
-	char *transn = const_cast<char *> ("n");
-	double one = 1, zero = 0;
-	integer inc = 1, N = n, P = p;
+	Matrix MB(B, n, n), MxxM(xxM, n, p), Mtemp(temp, n, p);
 	// temp = B * xxM, details: http://www.netlib.org/lapack/explore-html/d7/d2b/dgemm_8f.html
-	dgemm_(transn, transn, &N, &P, &N, &one, B, &N, const_cast<double *> (xxM), &N, &zero, temp, &N);
+	Matrix::DGEMM(1, MB, false, MxxM, false, 0, Mtemp);
 
 	for (integer i = 0; i < p; i++)
 	{
 		// temp(i * n : i * n + N - 1) <- D[i] * temp(i * n : i * n + N - 1),
 		// details: http://www.netlib.org/lapack/explore-html/d4/dd0/dscal_8f.html
-		dscal_(&N, &D[i], temp + i * n, &inc);
+		dscal_(const_cast<integer *> (&n), &D[i], temp + i * n, &GLOBAL::IONE);
 	}
-	integer length = N * P;
+	integer length = n * p;
 	// output temp(:)^T * xxM(:), details: http://www.netlib.org/lapack/explore-html/d5/df6/ddot_8f.html
-	result = ddot_(&length, temp, &inc, const_cast<double *> (xxM), &inc);
+	result = ddot_(&length, temp, &GLOBAL::IONE, const_cast<double *> (xxM), &GLOBAL::IONE);
 	if (UseGrad)
 	{
 		x->AddToTempData("BxD", Temp);
@@ -151,7 +149,7 @@ void StieBrockett::EucHessianEta(Variable *x, Vector *etax, Vector *exix) const
 
 	char *transn = const_cast<char *> ("n");
 	integer N = n, P = p, inc = 1, Length = N * P;
-	double one = 1, zero = 0, negone = -1, two = 2;
+	double one = 1, zero = 0, two = 2;
 	// exxiTV <- B * etaxTV, details: http://www.netlib.org/lapack/explore-html/d7/d2b/dgemm_8f.html
 	dgemm_(transn, transn, &N, &P, &N, &one, B, &N, const_cast<double *> (etaxTV), &N, &zero, exixTV, &N);
 	for (integer i = 0; i < p; i++)

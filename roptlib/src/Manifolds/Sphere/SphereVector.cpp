@@ -1,5 +1,5 @@
 
-#include <SphereVector.h>
+#include "SphereVector.h"
 
 SphereVector::SphereVector(integer n) :StieVector(n)
 {

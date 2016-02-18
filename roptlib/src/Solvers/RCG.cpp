@@ -70,7 +70,7 @@ void RCG::GetSearchDir(void)
 void RCG::InitialStepSize(void)
 {
 	if (iter == 0)
-		stepsize = Initstepsize / ngf;
+		stepsize = Initstepsize;
 	else
 	{
 		stepsize = 1.01 * 2.0 * (f1 - fpre) / initialslope;

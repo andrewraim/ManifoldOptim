@@ -48,9 +48,10 @@
 #ifndef RANDGEN_H
 #define RANDGEN_H
 
-#include <cmath>
+//#include <cmath>
 #include <stdio.h>
 #include <iostream>
+#include "def.h"
 
 #define N 624
 #define M 397

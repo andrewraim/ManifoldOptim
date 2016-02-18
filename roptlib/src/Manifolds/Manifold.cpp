@@ -138,27 +138,42 @@ double Manifold::Beta(Variable *x, Vector *etax) const
 
 void Manifold::VectorTransport(Variable *x, Vector *etax, Variable *y, Vector *xix, Vector *result) const
 {
-	xix->CopyTo(result);
+	if (HasHHR)
+		LCVectorTransport(x, etax, y, xix, result);
+	else
+		xix->CopyTo(result);
 };
 
 void Manifold::InverseVectorTransport(Variable *x, Vector *etax, Variable *y, Vector *xiy, Vector *result) const
 {
-	xiy->CopyTo(result);
+	if (HasHHR)
+		LCInverseVectorTransport(x, etax, y, xiy, result);
+	else
+		xiy->CopyTo(result);
 };
 
 void Manifold::HInvTran(Variable *x, Vector *etax, Variable *y, LinearOPE *Hx, integer start, integer end, LinearOPE *result) const
 {
-	Hx->CopyTo(result);
+	if (HasHHR)
+		LCHInvTran(x, etax, y, Hx, start, end, result);
+	else
+		Hx->CopyTo(result);
 };
 
 void Manifold::TranH(Variable *x, Vector *etax, Variable *y, LinearOPE *Hx, integer start, integer end, LinearOPE *result) const
 {
-	Hx->CopyTo(result);
+	if (HasHHR)
+		LCTranH(x, etax, y, Hx, start, end, result);
+	else
+		Hx->CopyTo(result);
 };
 
 void Manifold::TranHInvTran(Variable *x, Vector *etax, Variable *y, LinearOPE *Hx, LinearOPE *result) const
 {
-	Hx->CopyTo(result);
+	if (HasHHR)
+		LCTranHInvTran(x, etax, y, Hx, result);
+	else
+		Hx->CopyTo(result);
 };
 
 void Manifold::HaddScaledRank1OPE(Variable *x, LinearOPE *Hx, double scalar, Vector *etax, Vector *xix, LinearOPE *result) const
@@ -389,11 +404,13 @@ void Manifold::CheckIntrExtr(Variable *x) const
 	std::cout << "==============Check Intrinsic/Extrinsic transform=========" << std::endl;
 	Vector *exetax = EMPTYEXTR->ConstructEmpty();
 	Vector *inetax = EMPTYINTR->ConstructEmpty();
-
+	
+	x->Print("x");
 	exetax->RandGaussian();
 	ExtrProjection(x, exetax, exetax);
 	exetax->Print("exetax1");
 	ObtainIntr(x, exetax, inetax);
+	std::cout << "extr inp:" << Manifold::Metric(x, exetax, exetax) << ", intr inp:" << Manifold::Metric(x, inetax, inetax) << std::endl;
 	inetax->Print("inetax1");
 	ObtainExtr(x, inetax, exetax);
 	exetax->Print("exetax2");
@@ -413,6 +430,7 @@ void Manifold::CheckRetraction(Variable *x) const
 	FDetax = EMPTYEXTR->ConstructEmpty();
 	etax->RandGaussian();
 	ExtrProjection(x, etax, etax);
+	//x->Print("x:");
 	etax->Print("etax:");
 	double eps = 1e-5;
 	Variable *y = x->ConstructEmpty();

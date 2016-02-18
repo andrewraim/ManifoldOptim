@@ -8,11 +8,17 @@ void SolversLS::Run(void)
 	starttime = getTickCount();
 	Solvers::Run();
 
-	if (LineSearch_LS != ARMIJO && ! Prob->GetDomain()->GetHasLockCon() && ! Prob->GetDomain()->GetHasHHR() && DEBUG >= FINALRESULT)
+	/*If the linesearch condition Armijo-Glodstein condition, then the locking conidition is not necessary and don't output warning.
+	If the pair of retraction and vector transport satisfies the locking condition, then output warning.
+	If the idea in [Section 4.1, HGA2015] is used, then the locking condition is satisfied and don't output the warning.
+		[HGA2015]: Wen Huang, K. A. Gallivan, and P.-A. Absil, A Broyden Class of Quais-Newton Methods for Riemannian Optimization,
+					SIAM on Journal Optimization, (25)3, 1660-1685, 2015 */
+	if (LineSearch_LS != ARMIJO && ! Prob->GetDomain()->GetHasLockCon() && ! Prob->GetDomain()->GetHasHHR() && Debug >= FINALRESULT)
 	{
 		std::cout << "Warning: The locking condition is not satisfied. Line search may fail!" << std::endl;
 	}
 
+	/*Choose the linesearch algorithm used in the algorithm*/
 	if (LineSearch_LS == ARMIJO)
 		Linesearch = &SolversLS::LinesearchArmijo;
 	else
@@ -25,8 +31,18 @@ void SolversLS::Run(void)
 	if (LineSearch_LS == EXACT)
 		Linesearch = &SolversLS::LinesearchExact;
 	else
+	if (LineSearch_LS == INPUTFUN)
 	{
-		if (DEBUG >= FINALRESULT)
+		if (LinesearchInput == nullptr)
+		{
+			std::cout << "Error: linesearch function pointer does not exist!" << std::endl;
+			return;
+		}
+	}
+	else
+	{
+		/*If the line search algorithm is not specified, then use the Armijo-Goldstein condition.*/
+		if (Debug >= FINALRESULT)
 		{
 			std::cout << "Warning: linesearch algorithm does not exist!" << std::endl;
 			std::cout << "Use linesearch algorithm with Armijo-Goldstein conditions!" << std::endl;
@@ -40,7 +56,7 @@ void SolversLS::Run(void)
 	ngf = ngf0;
 	newslope = 0;
 	iter = 0;
-	if (DEBUG >= ITERRESULT)
+	if (Debug >= ITERRESULT)
 	{
 		printf("i:%d,f:%.3e,|gf|:%.3e,\n", iter, f1, ngf);
 		timeSeries[iter] = static_cast<double>(getTickCount() - starttime) / CLK_PS;
@@ -48,6 +64,8 @@ void SolversLS::Run(void)
 		gradSeries[iter] = ngf;
 	}
 	bool isstop = false;
+
+	/*Start the loop*/
 	while ((((! isstop) && iter < Max_Iteration) || iter < Min_Iteration) && LSstatus == SUCCESS)
 	{
 		GetSearchDir(); // Obtain search direction eta1
@@ -55,35 +73,81 @@ void SolversLS::Run(void)
 		initialslope = Mani->Metric(x1, gf1, eta1);
 		InitialStepSize();
 		initiallength = stepsize;
-		(this->*Linesearch)();
-		if (LSstatus < SUCCESS && DEBUG >= FINALRESULT ) // Obtain x2, f2, gf2, stepsize, eta2=stepsize*eta1
+
+		/*If accurate enough, then a fixed stepsize is chosen.*/
+		if (ngf / ngf0 < Accuracy)
+		{
+			stepsize = Finalstepsize;
+			f2 = h(); nf++;
+			Prob->Grad(x2, gf2); ng++;
+		}
+		else
+		{
+			/* Call the specified linesearch algorithm.
+			Note that in the linesearch algorithm, we need to obtain
+			accepted stepsize, eta2=stepsize*eta1, x2 = R_{x_1}(eta_2), f2 = f(x2), and gf2 = grad f(x_2) */
+			if (LineSearch_LS == INPUTFUN)
+			{
+				if (Prob->GetDomain()->GetIsIntrinsic())
+				{
+					Vector *exeta1 = Prob->GetDomain()->GetEMPTYEXTR()->ConstructEmpty();
+					Prob->GetDomain()->ObtainExtr(x1, eta1, exeta1);
+					stepsize = LinesearchInput(x1, exeta1, stepsize, initialslope);
+					delete exeta1;
+				}
+				else
+				{
+					stepsize = LinesearchInput(x1, eta1, stepsize, initialslope);
+				}
+				f2 = h(); nf++;
+				Prob->Grad(x2, gf2); ng++;
+			}
+			else
+				(this->*Linesearch)();
+		}
+
+		/*Output debug information if necessary.*/
+		if (LSstatus < SUCCESS && Debug >= FINALRESULT )
 		{
 			std::cout << "Linesearch fails! LSstatus:" << LSstatusSetnames[LSstatus] << std::endl;
 		}
 
 		iter++;
-		UpdateData(); // Update S&Y or H or B or dir of RCG
+
+		/*Update the Hessian approximation for quasi-Newton methods 
+			or obtain search direction candadite for Riemannian nonlinear conjugate gradient*/
+		UpdateData();
+
+		/*norm of the gradient at x2*/
 		ngf = sqrt(Mani->Metric(x2, gf2, gf2));
-		if (DEBUG >= ITERRESULT)
+
+		if (Debug >= ITERRESULT)
 		{
+			/*Output information*/
 			if (iter % OutputGap == 0)
 			{
 				PrintGenInfo();
 				PrintInfo(); // Output information specific to Algorithms
 			}
+			/*Store debug information in the arrays*/
 			timeSeries[iter] = static_cast<double>(getTickCount() - starttime) / CLK_PS;
 			funSeries[iter] = f2; gradSeries[iter] = ngf;
 		}
+
+		/*Call the function to check whether the stopping criterion is satisfied or not.
+		The default function is written in Solvers.h and Solvers.cpp*/
 		isstop = IsStopped();
+
+		/*Switch information at x1 and x2*/
 		xTemp = x1; x1 = x2; x2 = xTemp;
 		gfTemp = gf1; gf1 = gf2; gf2 = gfTemp;
 		fpre = f1;
 		f1 = f2;
 	}
 	ComTime = static_cast<double>(getTickCount() - starttime) / CLK_PS;
-	if (DEBUG >= ITERRESULT)
+	if (Debug >= ITERRESULT)
 		lengthSeries = iter + 1;
-	if (DEBUG >= FINALRESULT)
+	if (Debug >= FINALRESULT)
 	{
 		printf("Iter:%d,f:%.3e,|gf|:%.3e,|gf|/|gf0|:%.3e,time:%.2e,nf:%d,ng:%d,nR:%d,", iter, f2,
 			ngf, ngf / ngf0, ComTime, nf, ng, nR);
@@ -102,7 +166,7 @@ void SolversLS::Run(void)
 void SolversLS::InitialStepSize(void)
 {
 	if (iter == 0)
-		stepsize = Initstepsize / ngf;
+		stepsize = Initstepsize;
 	else
 	{
 		stepsize = 1.01 * 2.0 * (f1 - fpre) / initialslope;
@@ -124,7 +188,7 @@ void SolversLS::LinesearchArmijo(void)
 			stepsize *= LS_ratio;
 			if (stepsize < Minstepsize)
 			{
-				if (DEBUG >= FINALRESULT)
+				if (Debug >= FINALRESULT)
 				{
 					std::cout << "Warning: step size reaches the minimum:" << Minstepsize << "!" << std::endl;
 				}
@@ -167,7 +231,7 @@ void SolversLS::LinesearchArmijo(void)
 		stepsize = (stepsize > LS_ratio1 * prestepsize) ? stepsize : LS_ratio1 * prestepsize;
 		if (stepsize < Minstepsize)
 		{
-			if (DEBUG >= FINALRESULT)
+			if (Debug >= FINALRESULT)
 			{
 				std::cout << "Warning: step size reaches the minimum:" << Minstepsize << "!" << std::endl;
 			}
@@ -489,7 +553,7 @@ void SolversLS::CheckParams(void)
 {
 	Solvers::CheckParams();
 
-	std::string LSALGOnames[LSALGOLENGTH] = { "ARMIJO", "WOLFE", "STRONGWOLFE", "EXACT" };
+	std::string LSALGOnames[LSALGOLENGTH] = { "ARMIJO", "WOLFE", "STRONGWOLFE", "EXACT", "INPUTFUN" };
 	char YES[] = "YES";
 	char NO[] = "NO";
 	char *status;
@@ -517,6 +581,10 @@ void SolversLS::CheckParams(void)
 	std::cout << "Minstepsize   :" << std::setw(15) << Minstepsize << "[" << status << "],\t";
 	status = (Maxstepsize > 0 && Maxstepsize >= Minstepsize) ? YES : NO;
 	std::cout << "Maxstepsize   :" << std::setw(15) << Maxstepsize << "[" << status << "]" << std::endl;
+	status = (Accuracy >= 0 && Accuracy <= 1) ? YES : NO;
+	std::cout << "Accuracy      :" << std::setw(15) << Accuracy << "[" << status << "],\t";
+	status = YES;
+	std::cout << "Finalstepsize :" << std::setw(15) << Finalstepsize << "[" << status << "]" << std::endl;
 };
 
 void SolversLS::UpdateData(void)
@@ -541,6 +609,7 @@ void SolversLS::SetDefaultParams()
 {
 	Solvers::SetDefaultParams();
 	LineSearch_LS = ARMIJO;
+	LinesearchInput = nullptr;
 	LS_alpha = 1e-4;
 	LS_beta = 0.999;
 	Minstepsize = std::numeric_limits<double>::epsilon();
@@ -731,6 +800,16 @@ void SolversLS::SetParams(PARAMSMAP params)
 		if (iter->first == static_cast<std::string> ("Initstepsize"))
 		{
 			Initstepsize = iter->second;
+		}
+		else
+		if (iter->first == static_cast<std::string> ("Accuracy"))
+		{
+			Accuracy = iter->second;
+		}
+		else
+		if (iter->first == static_cast<std::string> ("Finalstepsize"))
+		{
+			Finalstepsize = iter->second;
 		}
 	}
 };

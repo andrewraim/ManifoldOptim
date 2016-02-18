@@ -50,14 +50,16 @@ void MRankAdaptive::Run(void)
 	// 1), the line search method can use the function in SolversLS
 	// 2), the inner solver is the innerSolver, which can be any Riemannian solvers or other solvers that is derived from Solvers.h
 	// 3), The stopping criterion of innerSolver is set up by using InnerStop function:
-	innerSolver->StopPtr = &InnerStop;
+	innerSolver->StopPtr = &MRA::InnerStop;
 	// 4), The Rank-related-retraction need to be implemented in the Lowrank.h
 	// 5), Since the rank is variant during iteration, please make sure the manifold, variable and vector need to be have consistant size.
 };
 
-bool InnerStop(Variable *x, Vector *gf, double f, double ngf, double ngf0)
-{
-	// If either ngf is small enough using Reps3 or the singular values of x has significant bias using RDelta,
-	// then stop.
-	return true;
+namespace MRA{
+	bool InnerStop(Variable *x, Vector *gf, double f, double ngf, double ngf0)
+	{
+		// If either ngf is small enough using Reps3 or the singular values of x has significant bias using MRA::RDelta,
+		// then stop.
+		return true;
+	};
 };
