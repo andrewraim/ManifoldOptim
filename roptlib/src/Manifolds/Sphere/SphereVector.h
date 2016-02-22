@@ -11,13 +11,17 @@ SmartSpace --> Element --> StieVector --> SphereVector
 
 #include "StieVector.h"
 
-class SphereVector :public StieVector{
-public:
-	/*Construct an empty vector on the tangent space of the unit sphere S^{n-1} with only size information. */
-	SphereVector(integer n);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Create an object of SphereVector with same size as this SphereVector.*/
-	virtual SphereVector *ConstructEmpty(void) const;
-};
+	class SphereVector :public StieVector{
+	public:
+		/*Construct an empty vector on the tangent space of the unit sphere S^{n-1} with only size information. */
+		SphereVector(integer n);
+
+		/*Create an object of SphereVector with same size as this SphereVector.*/
+		virtual SphereVector *ConstructEmpty(void) const;
+	};
+}; /*end of ROPTLIB namespace*/
 
 #endif // end of SPHEREVECTOR_H

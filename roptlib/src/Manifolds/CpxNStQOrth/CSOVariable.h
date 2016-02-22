@@ -15,16 +15,20 @@ SmartSpace --> Element --> CSOVariable
 #include <iostream>
 #include "def.h"
 
+/*Define the namespace*/
+namespace ROPTLIB{
+
 class CSOVariable : public Element{
-public:
-	/*Construct an empty variable on the manifold C_*^{n \times p} / O_p with only size information. */
-	CSOVariable(integer n, integer p = 1);
+	public:
+		/*Construct an empty variable on the manifold C_*^{n \times p} / O_p with only size information. */
+		CSOVariable(integer n, integer p = 1);
 
-	/*Create an object of CSOVariable with same size as this CSOVariable.*/
-	virtual CSOVariable *ConstructEmpty(void) const;
+		/*Create an object of CSOVariable with same size as this CSOVariable.*/
+		virtual CSOVariable *ConstructEmpty(void) const;
 
-	/*This function randomly generates a point on the manifold.*/
-	virtual void RandInManifold();
-};
+		/*This function randomly generates a point on the manifold.*/
+		virtual void RandInManifold();
+	};
+}; /*end of ROPTLIB namespace*/
 
 #endif // end of CSOVARIABLE_H

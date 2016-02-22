@@ -11,13 +11,16 @@ SmartSpace --> Element --> StieVariable --> SphereVariable
 
 #include "StieVariable.h"
 
-class SphereVariable : public StieVariable{
-public:
-	/*Construct an empty variable on the unit Sphere S^{n-1} with only size information. */
-	SphereVariable(integer n);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Create an object of SphereVariable with same size as this SphereVariable.*/
-	virtual SphereVariable *ConstructEmpty(void) const;
-};
+	class SphereVariable : public StieVariable{
+	public:
+		/*Construct an empty variable on the unit Sphere S^{n-1} with only size information. */
+		SphereVariable(integer n);
 
+		/*Create an object of SphereVariable with same size as this SphereVariable.*/
+		virtual SphereVariable *ConstructEmpty(void) const;
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of SPHEREVARIABLE_H

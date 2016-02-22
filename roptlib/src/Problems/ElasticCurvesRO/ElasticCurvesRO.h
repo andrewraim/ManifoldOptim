@@ -33,56 +33,60 @@ Problem --> ElasticCurvesRO
 #include "SharedSpace.h"
 #include "Spline.h"
 
-class ElasticCurvesRO : public Problem{
-public:
-	/* q1 and q2 are the SRVF of two curves. The curves is in R^d and represented by n points. w is the weight of the barrier function.
-	rotated denotes whether the rotation is applied. isclosed denotes whether the curve is closed or not.
-	If isclosed is true, then make sure the first and last points of C1 and C2 must be the same.*/
-	ElasticCurvesRO(double *inq1, double *inq2, integer ind, integer inn, double inw, bool inrotated, bool inisclosed);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Destructor*/
-	virtual ~ElasticCurvesRO();
+	class ElasticCurvesRO : public Problem{
+	public:
+		/* q1 and q2 are the SRVF of two curves. The curves is in R^d and represented by n points. w is the weight of the barrier function.
+		rotated denotes whether the rotation is applied. isclosed denotes whether the curve is closed or not.
+		If isclosed is true, then make sure the first and last points of C1 and C2 must be the same.*/
+		ElasticCurvesRO(double *inq1, double *inq2, integer ind, integer inn, double inw, bool inrotated, bool inisclosed);
 
-	//virtual void SetDomain(Manifold *inDomain);
-//	Element **GetInitialXandSetDomain(integer &length);
+		/*Destructor*/
+		virtual ~ElasticCurvesRO();
 
-	/*Cost function*/
-	virtual double f(Variable *x) const;
+		//virtual void SetDomain(Manifold *inDomain);
+		//	Element **GetInitialXandSetDomain(integer &length);
 
-	/*Euclidean gradient*/
-	virtual void EucGrad(Variable *x, Vector *egf) const;
+		/*Cost function*/
+		virtual double f(Variable *x) const;
 
-	/*Action of the Euclidean Hessian, i.e., exix = EucHess f(x)[etax]*/
-	virtual void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
+		/*Euclidean gradient*/
+		virtual void EucGrad(Variable *x, Vector *egf) const;
 
-	/*==========The following functions are tools for manipulating the SRV functions=============*/
+		/*Action of the Euclidean Hessian, i.e., exix = EucHess f(x)[etax]*/
+		virtual void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
 
-	/*result(i) = q1(i, :) * q2(i, :)^T for all i */
-	static void PointwiseInnerProd(const double *q1, const double *q2, integer d, integer n, double *result);
+		/*==========The following functions are tools for manipulating the SRV functions=============*/
 
-	/*result(i, j) = q1(i, j) * l(i) for all i \in [0, n - 1] and j \in [0, d - 1] */
-	static void PointwiseQProdl(const double *q1, const double *l, integer d, integer n, double *result);
+		/*result(i) = q1(i, :) * q2(i, :)^T for all i */
+		static void PointwiseInnerProd(const double *q1, const double *q2, integer d, integer n, double *result);
 
-	/*result(i) = l1(i) * l2(i), for all i */
-	static void PointwiseProd(const double *l1, const double *l2, integer n, double *result);
+		/*result(i, j) = q1(i, j) * l(i) for all i \in [0, n - 1] and j \in [0, d - 1] */
+		static void PointwiseQProdl(const double *q1, const double *l, integer d, integer n, double *result);
 
-	/*Composite trapezoidal rule is used to compute the cumulative integral */
-	static void CumTrapz(const double *l, integer n, double intv, double *result);
+		/*result(i) = l1(i) * l2(i), for all i */
+		static void PointwiseProd(const double *l1, const double *l2, integer n, double *result);
 
-	/*Composite trapezoidal rule is used to compute the integral */
-	static double Trapz(const double *l, integer n, double intv);
+		/*Composite trapezoidal rule is used to compute the cumulative integral */
+		static void CumTrapz(const double *l, integer n, double intv, double *result);
 
-	mutable double w;			/* coefficient of penlty term*/
-private:
+		/*Composite trapezoidal rule is used to compute the integral */
+		static double Trapz(const double *l, integer n, double intv);
 
-	double *q1;			/* q1 is represented by n by d matrices*/
-	double *q2_coefs;	/* q2 is represented by cubic splines, which represented by (n - 1) by 4 d matrices */
-	double *dq2_coefs;	/* The first derivative of the cubic splines, i.e., (n - 1) by 3 d matrices */
-	double *ddq2_coefs;	/* The second derivative of the cubic splines, i.e., (n - 1) by 2 d matrices */
-	mutable integer n;	/* the number of points for representing a function/curve */
-	mutable integer d;	/* the dimension of the curves lie */
-	bool rotated;		/* involve rotation or not */
-	bool isclosed;		/* for closed curves or open curves*/
-};
+		mutable double w;			/* coefficient of penlty term*/
+	private:
 
+		double *q1;			/* q1 is represented by n by d matrices*/
+		double *q2_coefs;	/* q2 is represented by cubic splines, which represented by (n - 1) by 4 d matrices */
+		double *dq2_coefs;	/* The first derivative of the cubic splines, i.e., (n - 1) by 3 d matrices */
+		double *ddq2_coefs;	/* The second derivative of the cubic splines, i.e., (n - 1) by 2 d matrices */
+		mutable integer n;	/* the number of points for representing a function/curve */
+		mutable integer d;	/* the dimension of the curves lie */
+		bool rotated;		/* involve rotation or not */
+		bool isclosed;		/* for closed curves or open curves*/
+	};
+
+}; /*end of ROPTLIB namespace*/
 #endif // ELASTICCURVESRO_H

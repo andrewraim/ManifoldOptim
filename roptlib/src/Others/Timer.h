@@ -25,6 +25,9 @@
 #define CLK_PS 1000
 //#define CLK_PS CLOCKS_PER_SEC
 
-unsigned long getTickCount();
+/*Define the namespace*/
+namespace ROPTLIB{
 
+	unsigned long getTickCount();
+}; /*end of ROPTLIB namespace*/
 #endif

@@ -18,22 +18,25 @@ Problem --> StieBrockett
 #include "def.h"
 #include "MyMatrix.h"
 
-class StieBrockett : public Problem{
-public:
-	StieBrockett(double *inB, double *inD, integer inn, integer inp);
-	virtual ~StieBrockett();
-	virtual double f(Variable *x) const;
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	//virtual void RieGrad(Variable *x, Vector *gf) const;
-	//virtual void RieHessianEta(Variable *x, Vector *etax, Vector *xix) const;
+	class StieBrockett : public Problem{
+	public:
+		StieBrockett(double *inB, double *inD, integer inn, integer inp);
+		virtual ~StieBrockett();
+		virtual double f(Variable *x) const;
 
-	virtual void EucGrad(Variable *x, Vector *egf) const;
-	virtual void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
+		//virtual void RieGrad(Variable *x, Vector *gf) const;
+		//virtual void RieHessianEta(Variable *x, Vector *etax, Vector *xix) const;
 
-	double *B;
-	double *D;
-	integer n;
-	integer p;
-};
+		virtual void EucGrad(Variable *x, Vector *egf) const;
+		virtual void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
 
+		double *B;
+		double *D;
+		integer n;
+		integer p;
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of STIEBROCKETT_H

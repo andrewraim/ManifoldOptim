@@ -14,13 +14,16 @@ Manifold --> Stiefel --> OrthGroup
 #include "OrthGroupVector.h"
 #include "Stiefel.h"
 
-class OrthGroup : public Stiefel{
-public:
-	/*Construct the orthogonal group with size inn by inn*/
-	OrthGroup(integer inn);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Delete the orthogonal group*/
-	virtual ~OrthGroup();
-};
+	class OrthGroup : public Stiefel{
+	public:
+		/*Construct the orthogonal group with size inn by inn*/
+		OrthGroup(integer inn);
 
+		/*Delete the orthogonal group*/
+		virtual ~OrthGroup();
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of ORTHGROUP_H

@@ -21,26 +21,30 @@ Problem --> StieSumBrockett
 #include "SharedSpace.h"
 #include "def.h"
 
-class StieSumBrockett : public Problem{
-public:
-	StieSumBrockett(double *inB1, double *inD1, double *inB2, double *inD2, double *inB3, 
-				 double *inD3, integer inn, integer inp, integer inm, integer inq);
-	virtual ~StieSumBrockett();
-	virtual double f(Variable *x) const;
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	virtual void EucGrad(Variable *x, Vector *egf) const;
-	virtual void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
+	class StieSumBrockett : public Problem{
+	public:
+		StieSumBrockett(double *inB1, double *inD1, double *inB2, double *inD2, double *inB3,
+			double *inD3, integer inn, integer inp, integer inm, integer inq);
+		virtual ~StieSumBrockett();
+		virtual double f(Variable *x) const;
 
-	double *B1;
-	double *D1;
-	double *B2;
-	double *D2;
-	double *B3;
-	double *D3;
-	integer n;
-	integer p;
-	integer m;
-	integer q;
-};
+		virtual void EucGrad(Variable *x, Vector *egf) const;
+		virtual void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
+
+		double *B1;
+		double *D1;
+		double *B2;
+		double *D2;
+		double *B3;
+		double *D3;
+		integer n;
+		integer p;
+		integer m;
+		integer q;
+	};
+}; /*end of ROPTLIB namespace*/
 
 #endif // end of STIESUMBROCKETT_H

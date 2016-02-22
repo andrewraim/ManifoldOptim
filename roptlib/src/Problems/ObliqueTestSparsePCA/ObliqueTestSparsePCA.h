@@ -20,24 +20,27 @@ Problem --> ObliqueTestSparsePCA
 #include "SharedSpace.h"
 #include "def.h"
 
-class ObliqueTestSparsePCA : public Problem{
-public:
-	ObliqueTestSparsePCA(double *inB, double *inDsq, double inmu, double ineps, integer inp, integer inn, integer inr);
-	virtual ~ObliqueTestSparsePCA();
-	virtual double f(Variable *x) const;
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	virtual void EucGrad(Variable *x, Vector *egf) const;
-	virtual void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
+	class ObliqueTestSparsePCA : public Problem{
+	public:
+		ObliqueTestSparsePCA(double *inB, double *inDsq, double inmu, double ineps, integer inp, integer inn, integer inr);
+		virtual ~ObliqueTestSparsePCA();
+		virtual double f(Variable *x) const;
 
-	double *B;
-	double *Dsq;
-	double mu;
-	double epsilon;
-	integer n;
-	integer p;
-	integer r;
-};
+		virtual void EucGrad(Variable *x, Vector *egf) const;
+		virtual void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
 
+		double *B;
+		double *Dsq;
+		double mu;
+		double epsilon;
+		integer n;
+		integer p;
+		integer r;
+	};
 
+}; /*end of ROPTLIB namespace*/
 
 #endif // end of OBLIQUETESTSPARSEPCA_H

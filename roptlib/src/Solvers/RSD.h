@@ -14,29 +14,28 @@ Solvers --> SolversLS --> RNewton
 #include "SolversLS.h"
 #include "def.h"
 
-class RSD : public SolversLS{
-public:
-	/*The contructor of RSD method. It calls the function Solvers::Initialization.
-	INPUT : prob is the problem which defines the cost function, gradient and possible the action of Hessian
-	and specifies the manifold of domain.
-	initialx is the initial iterate.*/
-	RSD(const Problem *prob, const Variable *initialx);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Call Solvers::SetProbX function and indicate RCG does not need action of Hessian.
-	INPUT:	prob is the problem which defines the cost function, gradient and possible the action of Hessian
-	and specifies the manifold of domain.
-	initialx is the initial iterate.*/
-	virtual void SetProbX(const Problem *prob, const Variable *initialx);
+	class RSD : public SolversLS{
+	public:
+		/*The contructor of RSD method. It calls the function Solvers::Initialization.
+		INPUT : prob is the problem which defines the cost function, gradient and possible the action of Hessian
+		and specifies the manifold of domain.
+		initialx is the initial iterate.*/
+		RSD(const Problem *prob, const Variable *initialx);
 
-	/*Setting parameters (member variables) to be default values */
-	virtual void SetDefaultParams();
-protected:
-	/*Set the search direction to be negative gradient*/
-	virtual void GetSearchDir();
+		/*Call Solvers::SetProbX function and indicate RCG does not need action of Hessian.
+		INPUT:	prob is the problem which defines the cost function, gradient and possible the action of Hessian
+		and specifies the manifold of domain.
+		initialx is the initial iterate.*/
+		virtual void SetProbX(const Problem *prob, const Variable *initialx);
 
-	/*Compute the initial stepsize using [NW06, (3.60)]
-	[NW06]: J. Nocedal and S. J. Wright. Numerical optimization. Springer, second edition, 2006	*/
-	virtual void InitialStepSize();
-};
-
+		/*Setting parameters (member variables) to be default values */
+		virtual void SetDefaultParams();
+	protected:
+		/*Set the search direction to be negative gradient*/
+		virtual void GetSearchDir();
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of RSD_H

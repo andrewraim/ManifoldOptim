@@ -11,9 +11,12 @@ In the current version, it only contains on function which prints a double array
 #include <iostream>
 #include "def.h"
 
-class ForDebug{
-public:
-	static void Print(const char *name, const double *M, integer row, integer col = 1, integer num = 1);
-};
+/*Define the namespace*/
+namespace ROPTLIB{
 
+	class ForDebug{
+	public:
+		static void Print(const char *name, const double *M, integer row, integer col = 1, integer num = 1);
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of FORDEBUG_H

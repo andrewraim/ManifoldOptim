@@ -15,13 +15,17 @@ SmartSpace --> Element --> CSOVector
 #include <iostream>
 #include "def.h"
 
-class CSOVector : public Element{
-public:
-	/*Construct an empty variable on the tangent space of C_*^{n \times p} / O_p with only size information. */
-	CSOVector(integer n, integer p = 1);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Create an object of CSOVector with same size as this CSOVector.*/
-	virtual CSOVector *ConstructEmpty(void) const;
-};
+	class CSOVector : public Element{
+	public:
+		/*Construct an empty variable on the tangent space of C_*^{n \times p} / O_p with only size information. */
+		CSOVector(integer n, integer p = 1);
+
+		/*Create an object of CSOVector with same size as this CSOVector.*/
+		virtual CSOVector *ConstructEmpty(void) const;
+	};
+}; /*end of ROPTLIB namespace*/
 
 #endif // end of EUCVECTOR_H

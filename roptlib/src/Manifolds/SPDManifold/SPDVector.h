@@ -14,13 +14,16 @@ SmartSpace --> Element --> SPDVector
 #include <iostream>
 #include "def.h"
 
-class SPDVector : public Element{
-public:
-	/*Construct an empty vector on the tangent space of SPD. */
-	SPDVector(integer row, integer col);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Create an object of SPDVector with same size as this SPDVector.*/
-	virtual SPDVector *ConstructEmpty(void) const;
-};
+	class SPDVector : public Element{
+	public:
+		/*Construct an empty vector on the tangent space of SPD. */
+		SPDVector(integer row, integer col);
 
+		/*Create an object of SPDVector with same size as this SPDVector.*/
+		virtual SPDVector *ConstructEmpty(void) const;
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of EUCVECTOR_H

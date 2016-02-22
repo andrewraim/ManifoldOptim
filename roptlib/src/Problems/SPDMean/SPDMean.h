@@ -20,26 +20,29 @@ Problem --> SPDMean
 #include "def.h"
 #include "MyMatrix.h"
 
-class SPDMean : public Problem{
-public:
-	/*The sample SPD matrices Ai are stored as their Cholesky matrix, i.e., Ai = Li Li^T.
-	inLs is a n by n by num array of double numbers.*/
-	SPDMean(double *inLs, integer inn, integer innum);
-	virtual ~SPDMean();
-	virtual double f(Variable *x) const;
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	virtual void RieGrad(Variable *x, Vector *gf) const;
+	class SPDMean : public Problem{
+	public:
+		/*The sample SPD matrices Ai are stored as their Cholesky matrix, i.e., Ai = Li Li^T.
+		inLs is a n by n by num array of double numbers.*/
+		SPDMean(double *inLs, integer inn, integer innum);
+		virtual ~SPDMean();
+		virtual double f(Variable *x) const;
 
-	/*Riemannian action of the Hessian has not been done yet*/
-	virtual void RieHessianEta(Variable *x, Vector *etax, Vector *xix) const;
+		virtual void RieGrad(Variable *x, Vector *gf) const;
 
-	/*The Euclidean gradient and Hessian are not done.*/
-	//virtual void EucGrad(Variable *x, Vector *egf) const;
-	//virtual void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
+		/*Riemannian action of the Hessian has not been done yet*/
+		virtual void RieHessianEta(Variable *x, Vector *etax, Vector *xix) const;
 
-	double *Ls;
-	integer n;
-	integer num;
-};
+		/*The Euclidean gradient and Hessian are not done.*/
+		//virtual void EucGrad(Variable *x, Vector *egf) const;
+		//virtual void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
 
+		double *Ls;
+		integer n;
+		integer num;
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of STIEBROCKETT_H

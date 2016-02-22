@@ -13,19 +13,22 @@ SmartSpace --> ProductElement --> ObliqueVector
 #include "ProductElement.h"
 #include "SphereVector.h"
 
-class ObliqueVector : public ProductElement{
-public:
-	/*Construct an empty vector on the tangent space of Oblique manifold with only size information. */
-	ObliqueVector(integer n, integer num);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Destruct by deleting all components*/
-	virtual ~ObliqueVector();
+	class ObliqueVector : public ProductElement{
+	public:
+		/*Construct an empty vector on the tangent space of Oblique manifold with only size information. */
+		ObliqueVector(integer n, integer num);
 
-	/*Create an object of ObliqueVector with same size as this ObliqueVector.*/
-	virtual ObliqueVector *ConstructEmpty(void) const;
+		/*Destruct by deleting all components*/
+		virtual ~ObliqueVector();
 
-	/*Print this point on tangent space of oblique as a matrix*/
-	virtual void Print(const char *name = "", bool isonlymain = true) const;
-};
+		/*Create an object of ObliqueVector with same size as this ObliqueVector.*/
+		virtual ObliqueVector *ConstructEmpty(void) const;
 
+		/*Print this point on tangent space of oblique as a matrix*/
+		virtual void Print(const char *name = "", bool isonlymain = true) const;
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of OBLIQUEVECTOR_H

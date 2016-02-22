@@ -11,13 +11,16 @@ SmartSpace --> Element --> StieVector --> OrthGroupVector
 
 #include "StieVector.h"
 
-class OrthGroupVector :public StieVector{
-public:
-	/*Construct an empty vector on the tangent space of orthogonal group O_n with only size information. */
-	OrthGroupVector(integer n, integer m = 1);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Create an object of OrthGroupVector with same size as this OrthGroupVector.*/
-	virtual OrthGroupVector *ConstructEmpty(void) const;
-};
+	class OrthGroupVector :public StieVector{
+	public:
+		/*Construct an empty vector on the tangent space of orthogonal group O_n with only size information. */
+		OrthGroupVector(integer n, integer m = 1);
 
+		/*Create an object of OrthGroupVector with same size as this OrthGroupVector.*/
+		virtual OrthGroupVector *ConstructEmpty(void) const;
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of ORTHGROUPVECTOR_H

@@ -14,14 +14,17 @@ SmartSpace --> Element --> EucVector
 #include <iostream>
 #include "def.h"
 
-class L2SphereVector : public Element{
-public:
-	/*Construct an empty vector on the sphere of L^2([0, 1], R) with only size information.
-	n denotes the number of points to represent the continuous function.*/
-	L2SphereVector(integer n);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Create an object of L2SphereVector with same size as this L2SphereVector.*/
-	virtual L2SphereVector *ConstructEmpty(void) const;
-};
+	class L2SphereVector : public Element{
+	public:
+		/*Construct an empty vector on the sphere of L^2([0, 1], R) with only size information.
+		n denotes the number of points to represent the continuous function.*/
+		L2SphereVector(integer n);
 
+		/*Create an object of L2SphereVector with same size as this L2SphereVector.*/
+		virtual L2SphereVector *ConstructEmpty(void) const;
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of L2SPHEREVECTOR_H

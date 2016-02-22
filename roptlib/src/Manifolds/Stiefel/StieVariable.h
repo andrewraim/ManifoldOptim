@@ -14,16 +14,20 @@ SmartSpace --> Element --> StieVariable
 #include <iostream>
 #include "def.h"
 
-class StieVariable : public Element{
-public:
-	/*Construct an empty variable on the Stiefel manifold St(p, n) with only size information. */
-	StieVariable(integer n, integer p = 1, integer num = 1);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Create an object of StieVariable with same size as this StieVariable.*/
-	virtual StieVariable *ConstructEmpty(void) const;
+	class StieVariable : public Element{
+	public:
+		/*Construct an empty variable on the Stiefel manifold St(p, n) with only size information. */
+		StieVariable(integer n, integer p = 1, integer num = 1);
 
-	/*This function randomly generates a point on the Stiefel manifold.*/
-	virtual void RandInManifold();
-};
+		/*Create an object of StieVariable with same size as this StieVariable.*/
+		virtual StieVariable *ConstructEmpty(void) const;
+
+		/*This function randomly generates a point on the Stiefel manifold.*/
+		virtual void RandInManifold();
+	};
+}; /*end of ROPTLIB namespace*/
 
 #endif // end of STIEVARIABLE_H

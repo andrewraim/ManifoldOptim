@@ -13,18 +13,21 @@ SmartSpace --> ProductElement --> LowRankVector
 #include "StieVector.h"
 #include "EucVector.h"
 
-class LowRankVector : public ProductElement{
-public:
-	/*Construct an empty vector on the sphere of L^2([0, 1], R) with only size information.
-	The representation of the tangent vector is
-	R^{Ur times Uc} times R^{Drc times Drc} times R^{Vr times Vc} */
-	LowRankVector(integer Ur, integer Uc, integer Drc, integer Vr, integer Vc);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Destruct by deleting variables*/
-	virtual ~LowRankVector(void);
+	class LowRankVector : public ProductElement{
+	public:
+		/*Construct an empty vector on the sphere of L^2([0, 1], R) with only size information.
+		The representation of the tangent vector is
+		R^{Ur times Uc} times R^{Drc times Drc} times R^{Vr times Vc} */
+		LowRankVector(integer Ur, integer Uc, integer Drc, integer Vr, integer Vc);
 
-	/*Create an object of LowRankVector with same size as this LowRankVector.*/
-	virtual LowRankVector *ConstructEmpty(void) const;
-};
+		/*Destruct by deleting variables*/
+		virtual ~LowRankVector(void);
 
+		/*Create an object of LowRankVector with same size as this LowRankVector.*/
+		virtual LowRankVector *ConstructEmpty(void) const;
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of OBLIQUEVECTOR_H

@@ -12,16 +12,19 @@ SmartSpace --> LinearOPE
 #include "Element.h"
 #include "def.h"
 
-class LinearOPE : public SmartSpace{
-public:
-	/*Defines an linear operator on R^{s times s}. This is an empty operator with only size information*/
-	LinearOPE(integer s);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Create an object of LinearOPE with same size as this LinearOPE.*/
-	virtual LinearOPE *ConstructEmpty(void) const;
+	class LinearOPE : public SmartSpace{
+	public:
+		/*Defines an linear operator on R^{s times s}. This is an empty operator with only size information*/
+		LinearOPE(integer s);
 
-	/*Assign this LinearOPE to be scalar * identity */
-	virtual void ScaledIdOPE(double scalar = 1);
-};
+		/*Create an object of LinearOPE with same size as this LinearOPE.*/
+		virtual LinearOPE *ConstructEmpty(void) const;
 
+		/*Assign this LinearOPE to be scalar * identity */
+		virtual void ScaledIdOPE(double scalar = 1);
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of LINEAROPE_H

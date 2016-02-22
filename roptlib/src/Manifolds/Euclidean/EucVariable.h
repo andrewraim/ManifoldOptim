@@ -14,16 +14,19 @@ SmartSpace --> Element --> EucVariable
 #include <iostream>
 #include "def.h"
 
-class EucVariable : public Element{
-public:
-	/*Construct an empty variable on the Euclidean space with only size information. */
-	EucVariable(integer r, integer l = 1, integer n = 1);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Create an object of EucVariable with same size as this EucVariable.*/
-	virtual EucVariable *ConstructEmpty(void) const;
+	class EucVariable : public Element{
+	public:
+		/*Construct an empty variable on the Euclidean space with only size information. */
+		EucVariable(integer r, integer l = 1, integer n = 1);
 
-	/*This function randomly generates a point on the manifold.*/
-	virtual void RandInManifold();
-};
+		/*Create an object of EucVariable with same size as this EucVariable.*/
+		virtual EucVariable *ConstructEmpty(void) const;
 
+		/*This function randomly generates a point on the manifold.*/
+		virtual void RandInManifold();
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of EUCVARIABLE_H

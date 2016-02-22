@@ -14,16 +14,19 @@ SmartSpace --> ProductElement --> LowRankVariable
 #include "StieVariable.h"
 #include "EucVariable.h"
 
-class LowRankVariable : public ProductElement{
-public:
-	/*Construct an empty variable on the low-rank manifold R_r^{m times n} with only size information.*/
-	LowRankVariable(integer m, integer n, integer r);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Destruct by deleting all variables*/
-	virtual ~LowRankVariable(void);
+	class LowRankVariable : public ProductElement{
+	public:
+		/*Construct an empty variable on the low-rank manifold R_r^{m times n} with only size information.*/
+		LowRankVariable(integer m, integer n, integer r);
 
-	/*Create an object of LowRankVariable with same size as this LowRankVariable.*/
-	virtual LowRankVariable *ConstructEmpty(void) const;
-};
+		/*Destruct by deleting all variables*/
+		virtual ~LowRankVariable(void);
 
+		/*Create an object of LowRankVariable with same size as this LowRankVariable.*/
+		virtual LowRankVariable *ConstructEmpty(void) const;
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of OBLIQUEVARIABLE_H

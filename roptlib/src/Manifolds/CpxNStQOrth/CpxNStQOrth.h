@@ -20,65 +20,69 @@ Manifold --> CpxNStQOrth
 #include "MyMatrix.h"
 #include "def.h"
 
-class CpxNStQOrth : public Manifold{
-public:
-	/*Construct the manifold C_*^{n \times p} / O_p*/
-	CpxNStQOrth(integer n, integer p = 1);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Delete EMPTYINTR and EMPTYEXTR*/
-	virtual ~CpxNStQOrth(void);
+	class CpxNStQOrth : public Manifold{
+	public:
+		/*Construct the manifold C_*^{n \times p} / O_p*/
+		CpxNStQOrth(integer n, integer p = 1);
 
-	/*Euclidean metric*/
-	virtual double Metric(Variable *x, Vector *etax, Vector *xix) const;
+		/*Delete EMPTYINTR and EMPTYEXTR*/
+		virtual ~CpxNStQOrth(void);
 
-	/*Call a member function "IntrProjection" or "ExtrProjection" based on member variable "IsIntrApproach"*/
-	virtual void Projection(Variable *x, Vector *v, Vector *result) const;
+		/*Euclidean metric*/
+		virtual double Metric(Variable *x, Vector *etax, Vector *xix) const;
 
-	/*Only support intrinsic representataion for etax. The retraction is result = x + etax.*/
-	virtual void Retraction(Variable *x, Vector *etax, Variable *result) const;
+		/*Call a member function "IntrProjection" or "ExtrProjection" based on member variable "IsIntrApproach"*/
+		virtual void Projection(Variable *x, Vector *v, Vector *result) const;
 
-	/*This is not done yet. */
-	virtual void coTangentVector(Variable *x, Vector *etax, Variable *y, Vector *xiy, Vector *result) const;
+		/*Only support intrinsic representataion for etax. The retraction is result = x + etax.*/
+		virtual void Retraction(Variable *x, Vector *etax, Variable *result) const;
 
-	/*The vector transport by differentiated retraction is the same is the vector tranport by projection for this retraction and manifold.*/
-	virtual void DiffRetraction(Variable *x, Vector *etax, Variable *y, Vector *xix, Vector *result, bool IsEtaXiSameDir = false) const;
+		/*This is not done yet. */
+		virtual void coTangentVector(Variable *x, Vector *etax, Variable *y, Vector *xiy, Vector *result) const;
 
-	/*Only use one*/
-	virtual double Beta(Variable *x, Vector *etax) const;
+		/*The vector transport by differentiated retraction is the same is the vector tranport by projection for this retraction and manifold.*/
+		virtual void DiffRetraction(Variable *x, Vector *etax, Variable *y, Vector *xix, Vector *result, bool IsEtaXiSameDir = false) const;
 
-	/*Householder transformations are used to obtain the intrinsic representation of etax*/
-	virtual void ObtainIntr(Variable *x, Vector *etax, Vector *result) const;
+		/*Only use one*/
+		virtual double Beta(Variable *x, Vector *etax) const;
 
-	/*Householder transformations are used to obtain the extrinsic representation of etax*/
-	virtual void ObtainExtr(Variable *x, Vector *intretax, Vector *result) const;
+		/*Householder transformations are used to obtain the intrinsic representation of etax*/
+		virtual void ObtainIntr(Variable *x, Vector *etax, Vector *result) const;
 
-	/*IntrProjection is identity, i.e., result <-- v*/
-	virtual void IntrProjection(Variable *x, Vector *v, Vector *result) const;
+		/*Householder transformations are used to obtain the extrinsic representation of etax*/
+		virtual void ObtainExtr(Variable *x, Vector *intretax, Vector *result) const;
 
-	/*ExtrProjection is given in e.g., [HGZ2015, Lemma 7].
+		/*IntrProjection is identity, i.e., result <-- v*/
+		virtual void IntrProjection(Variable *x, Vector *v, Vector *result) const;
+
+		/*ExtrProjection is given in e.g., [HGZ2015, Lemma 7].
+			[HGZ2015]:W. Huang, Kyle A. Gallivan, and Xiangxiong Zhang. Solving PhaseLift by low rank Riemannian optimization methods for complex semidefinite constraints.
+			U.C.Louvain, UCL-INMA-2015.01, 2015.*/
+		virtual void ExtrProjection(Variable *x, Vector *v, Vector *result) const;
+
+		/*Check whether all the parameters are legal or not.*/
+		virtual void CheckParams(void) const;
+
+		/*When the metric is Euclidean, the Riemannian gradient is obtained by projecting the Euclidean
+		onto the horizontal space of x. See [HGZ2015, Lemma 9].
 		[HGZ2015]:W. Huang, Kyle A. Gallivan, and Xiangxiong Zhang. Solving PhaseLift by low rank Riemannian optimization methods for complex semidefinite constraints.
 		U.C.Louvain, UCL-INMA-2015.01, 2015.*/
-	virtual void ExtrProjection(Variable *x, Vector *v, Vector *result) const;
+		virtual void EucGradToGrad(Variable *x, Vector *egf, Vector *gf, const Problem *prob) const;
 
-	/*Check whether all the parameters are legal or not.*/
-	virtual void CheckParams(void) const;
-
-	/*When the metric is Euclidean, the Riemannian gradient is obtained by projecting the Euclidean
-	onto the horizontal space of x. See [HGZ2015, Lemma 9].
-		[HGZ2015]:W. Huang, Kyle A. Gallivan, and Xiangxiong Zhang. Solving PhaseLift by low rank Riemannian optimization methods for complex semidefinite constraints.
+		/*See details in [HGZ2015, Lemma 9].
+			[HGZ2015]:W. Huang, Kyle A. Gallivan, and Xiangxiong Zhang. Solving PhaseLift by low rank Riemannian optimization methods for complex semidefinite constraints.
 			U.C.Louvain, UCL-INMA-2015.01, 2015.*/
-	virtual void EucGradToGrad(Variable *x, Vector *egf, Vector *gf, const Problem *prob) const;
+		virtual void EucHvToHv(Variable *x, Vector *etax, Vector *exix, Vector* xix, const Problem *prob) const;
+	protected:
+		/*Compute the units vectors in Hourseholder transformations, which can be used in the member functions "ObtainIntr" and "ObtainExtr". */
+		void ComputeHHR(Variable *x) const;
 
-	/*See details in [HGZ2015, Lemma 9].
-		[HGZ2015]:W. Huang, Kyle A. Gallivan, and Xiangxiong Zhang. Solving PhaseLift by low rank Riemannian optimization methods for complex semidefinite constraints.
-			U.C.Louvain, UCL-INMA-2015.01, 2015.*/
-	virtual void EucHvToHv(Variable *x, Vector *etax, Vector *exix, Vector* xix, const Problem *prob) const;
-protected:
-	/*Compute the units vectors in Hourseholder transformations, which can be used in the member functions "ObtainIntr" and "ObtainExtr". */
-	void ComputeHHR(Variable *x) const;
-
-	integer n; /*The row*/
-	integer p; /*The column*/
-};
+		integer n; /*The row*/
+		integer p; /*The column*/
+	};
+}; /*end of ROPTLIB namespace*/
 
 #endif // end of EUCLIDEAN_H

@@ -15,17 +15,20 @@ SmartSpace --> Element --> L2SphereVariable
 #include <iostream>
 #include "def.h"
 
-class L2SphereVariable : public Element{
-public:
-	/*Construct an empty variable on the Euclidean space with only size information. 
-	n denotes the number of points to represent the continuous function.*/
-	L2SphereVariable(integer n);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Create an object of L2SphereVariable with same size as this L2SphereVariable.*/
-	virtual L2SphereVariable *ConstructEmpty(void) const;
+	class L2SphereVariable : public Element{
+	public:
+		/*Construct an empty variable on the Euclidean space with only size information.
+		n denotes the number of points to represent the continuous function.*/
+		L2SphereVariable(integer n);
 
-	/*This function randomly generates a point on the manifold.*/
-	virtual void RandInManifold();
-};
+		/*Create an object of L2SphereVariable with same size as this L2SphereVariable.*/
+		virtual L2SphereVariable *ConstructEmpty(void) const;
 
+		/*This function randomly generates a point on the manifold.*/
+		virtual void RandInManifold();
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of L2SPHEREVARIABLE_H

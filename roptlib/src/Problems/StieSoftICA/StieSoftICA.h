@@ -18,18 +18,21 @@ Problem --> StieSoftICA
 #include "SharedSpace.h"
 #include "def.h"
 
-class StieSoftICA : public Problem{
-public:
-	StieSoftICA(double *inCs, integer inn, integer inp, integer inN);
-	virtual double f(Variable *x) const;
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	virtual void EucGrad(Variable *x, Vector *egf) const;
-	virtual void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
+	class StieSoftICA : public Problem{
+	public:
+		StieSoftICA(double *inCs, integer inn, integer inp, integer inN);
+		virtual double f(Variable *x) const;
 
-	double *Cs;
-	mutable integer n;
-	mutable integer p;
-	mutable integer N;
-};
+		virtual void EucGrad(Variable *x, Vector *egf) const;
+		virtual void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
 
+		double *Cs;
+		mutable integer n;
+		mutable integer p;
+		mutable integer N;
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of STIESOFTICA_H

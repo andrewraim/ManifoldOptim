@@ -15,18 +15,21 @@ Problem --> EucFrechetMean
 #include "Problem.h"
 #include "def.h"
 
-class EucFrechetMean : public Problem{
-public:
-	EucFrechetMean(double *W, double *D, integer num, integer dim);
-	virtual ~EucFrechetMean();
-	virtual double f(Variable *x) const;
-	virtual void Grad(Variable *x, Vector *gf) const;
-	virtual void HessianEta(Variable *x, Vector *etax, Vector *xix) const;
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	double *Weights; /* length num */
-	double *Data;    /* length num * dim */
-	integer Num;
-	integer Dim;
-};
+	class EucFrechetMean : public Problem{
+	public:
+		EucFrechetMean(double *W, double *D, integer num, integer dim);
+		virtual ~EucFrechetMean();
+		virtual double f(Variable *x) const;
+		virtual void Grad(Variable *x, Vector *gf) const;
+		virtual void HessianEta(Variable *x, Vector *etax, Vector *xix) const;
 
+		double *Weights; /* length num */
+		double *Data;    /* length num * dim */
+		integer Num;
+		integer Dim;
+	};
+}; /*end of ROPTLIB namespace*/
 #endif

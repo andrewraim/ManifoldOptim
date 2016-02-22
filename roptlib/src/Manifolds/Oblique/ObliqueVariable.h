@@ -12,19 +12,22 @@ SmartSpace --> ProductElement --> ObliqueVariable
 #include "ProductElement.h"
 #include "SphereVariable.h"
 
-class ObliqueVariable : public ProductElement{
-public:
-	/*Construct an empty variable on the Oblique manifold with only size information.*/
-	ObliqueVariable(integer n, integer num);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Destruct by deleting all variables*/
-	virtual ~ObliqueVariable();
+	class ObliqueVariable : public ProductElement{
+	public:
+		/*Construct an empty variable on the Oblique manifold with only size information.*/
+		ObliqueVariable(integer n, integer num);
 
-	/*Create an object of ObliqueVariable with same size as this ObliqueVariable.*/
-	virtual ObliqueVariable *ConstructEmpty(void) const;
+		/*Destruct by deleting all variables*/
+		virtual ~ObliqueVariable();
 
-	/*Print this point on oblique as a matrix*/
-	virtual void Print(const char *name = "", bool isonlymain = true) const;
-};
+		/*Create an object of ObliqueVariable with same size as this ObliqueVariable.*/
+		virtual ObliqueVariable *ConstructEmpty(void) const;
 
+		/*Print this point on oblique as a matrix*/
+		virtual void Print(const char *name = "", bool isonlymain = true) const;
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of OBLIQUEVARIABLE_H

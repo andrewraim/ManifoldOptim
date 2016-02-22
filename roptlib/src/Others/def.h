@@ -18,13 +18,16 @@ If all the test files are included in a project, then only uncomment one of them
 //#define TESTPRODUCT
 //#define TESTSPHERERAYQUO
 //#define TESTSTIEBROCKETT
+//#define TESTGRASSRQ
 //#define TESTCSO
 //#define TESTSTIESOFTICA
 //#define TESTTESTSPARSEPCA
 //#define TESTWEIGHTEDLOWRANK
 //#define TESTELASTICCURVESRO
 //#define TESTMYMATRIX
-#define TESTSPDMEAN
+//#define TESTSPDMEAN
+//#define TESTPRESHAPEPATHSTRAIGHTEN
+#define TESTSPDTENSORDL
 
 //#define TESTSIMPLEEXAMPLE
 //#define TESTPRODUCTEXAMPLE

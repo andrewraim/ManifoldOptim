@@ -16,16 +16,19 @@ Problem --> EucQuadratic
 #include "SharedSpace.h"
 #include "def.h"
 
-class EucQuadratic : public Problem{
-public:
-	EucQuadratic(double *M, integer dim);
-	virtual ~EucQuadratic();
-	virtual double f(Variable *x) const;
-	virtual void Grad(Variable *x, Vector *gf) const;
-	virtual void HessianEta(Variable *x, Vector *etax, Vector *xix) const;
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	double *A;
-	integer Dim;
-};
+	class EucQuadratic : public Problem{
+	public:
+		EucQuadratic(double *M, integer dim);
+		virtual ~EucQuadratic();
+		virtual double f(Variable *x) const;
+		virtual void Grad(Variable *x, Vector *gf) const;
+		virtual void HessianEta(Variable *x, Vector *etax, Vector *xix) const;
 
+		double *A;
+		integer Dim;
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of EUCQUADRATIC_H

@@ -15,33 +15,36 @@ Manifold --> ProductManifold --> Oblique
 #include "ObliqueVariable.h"
 #include "ObliqueVector.h"
 
-class Oblique : public ProductManifold{
-public:
-	/*Construct an Oblique manifold, which is a product of spheres.
-	the number of sphere is num and the unit sphere is in R^n.*/
-	Oblique(integer n, integer num);
+/*Define the namespace*/
+namespace ROPTLIB{
 
-	/*Delete each component manifold*/
-	~Oblique();
+	class Oblique : public ProductManifold{
+	public:
+		/*Construct an Oblique manifold, which is a product of spheres.
+		the number of sphere is num and the unit sphere is in R^n.*/
+		Oblique(integer n, integer num);
 
-	/* Default one: choose qf, parallelization and intrinsic approach and use householder reflections*/
-	virtual void ChooseObliqueParamsSet1();
+		/*Delete each component manifold*/
+		~Oblique();
 
-	/* choose exponential map, parallel translation and extrinsic approach and no householder reflections
-	Even though the Householder reflections are not used, the locking condition is satisfied.*/
-	void ChooseObliqueParamsSet2();
+		/* Default one: choose qf, parallelization and intrinsic approach and use householder reflections*/
+		virtual void ChooseObliqueParamsSet1();
 
-	/* choose qf, parallel translation and extrinsic approach and no householder reflections
-	The locking conidition is not satisfied*/
-	void ChooseObliqueParamsSet3();
+		/* choose exponential map, parallel translation and extrinsic approach and no householder reflections
+		Even though the Householder reflections are not used, the locking condition is satisfied.*/
+		void ChooseObliqueParamsSet2();
 
-	/* choose qf, parallel translation and extrinsic approach and no householder reflections
-	Beta \neq 1 is used and the locking conidition is satisfied*/
-	void ChooseObliqueParamsSet4();
+		/* choose qf, parallel translation and extrinsic approach and no householder reflections
+		The locking conidition is not satisfied*/
+		void ChooseObliqueParamsSet3();
 
-	/*PARAMSMAP is defined in "def.h" and it is a map from string to double, i.e., std::map<std::string, double> .
-	This function is used to set the parameters by the mapping*/
-	virtual void SetParams(PARAMSMAP params);
-};
+		/* choose qf, parallel translation and extrinsic approach and no householder reflections
+		Beta \neq 1 is used and the locking conidition is satisfied*/
+		void ChooseObliqueParamsSet4();
 
+		/*PARAMSMAP is defined in "def.h" and it is a map from string to double, i.e., std::map<std::string, double> .
+		This function is used to set the parameters by the mapping*/
+		virtual void SetParams(PARAMSMAP params);
+	};
+}; /*end of ROPTLIB namespace*/
 #endif // end of OBLIQUE_H
