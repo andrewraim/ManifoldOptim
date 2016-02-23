@@ -1,16 +1,21 @@
 /*
-This is the global head file. Every file in ROPTLIB will include this file.
+  This is the global head file. Every file in ROPTLIB will include this file.
 
----- WH
+  ---- WH
 */
 
 #ifndef DEF_H
 #define DEF_H
 
+// macros for going between fortran and C++, assumes a 
+// m x n matrix being accesse
+#define ROWM(x, y, n) (x*n + y) //row-major
+#define COLM(x, y, m) (y*m + x) //column-major
+
 //#define MATLAB_MEX_FILE//For debug---
 
 /* 
-If all the test files are included in a project, then only uncomment one of them to specify which test problem is run.
+   If all the test files are included in a project, then only uncomment one of them to specify which test problem is run.
 */
 
 //#define TESTEUCFRECHETMEAN
@@ -27,68 +32,86 @@ If all the test files are included in a project, then only uncomment one of them
 //#define TESTMYMATRIX
 //#define TESTSPDMEAN
 //#define TESTPRESHAPEPATHSTRAIGHTEN
-#define TESTSPDTENSORDL
+//#define TESTSPDTENSORDL
 
 //#define TESTSIMPLEEXAMPLE
 //#define TESTPRODUCTEXAMPLE
 
 #include <cmath>
 /*If ROPTLIB is not compiled in Matlab, then the following wrapper functions of blas and lapack
-are included.*/
+  are included.*/
 #ifndef MATLAB_MEX_FILE
-    // blas and lapack related
 
-	#include <dgemm.h>
-    #include <dgetrf.h>
-    #include <dgetrs.h>
-    #include <dgemv.h>
-    #include <dcopy.h>
-    #include <ddot.h>
-	#include <dscal.h>
-    #include <daxpy.h>
-    #include <dger.h>
-    #include <dgeqp3.h>
-    #include <dorgqr.h>
-	#include <dormqr.h>
-    #include <dtrsm.h>
-    #include <dlarfx.h>
-	#include <ddot.h>
-	#include <dgesdd.h>
-	#include <dgesvd.h>
-	#include <dsymv.h>
-	#include <dgetri.h>
-	#include <dlapmt.h>
-	#include <dgees.h>
-	#include <dnrm2.h>
-	#include <dgesv.h>
-	#include <dsyevx.h>
-	#include <dlamch.h>
-	#include <dpotrf.h>
-	#include <dtrtrs.h>
-	#include <dsyevd.h>
-	#include <dsyevr.h>
-	#include <dsyev.h>
+// blas and lapack related
+#include <R_ext/BLAS.h>
+#include <R_ext/Lapack.h>
+#include <cstdio>
 
-	#include <zdotc.h>
-	#include <zgegs.h>
-	#include <ztgsyl.h>
-	#include <zgees.h>
-	#include <ztrtrs.h>
-	#include <zgemm.h>
-	#include <zscal.h>
-	#include <zgeqp3.h>
-	#include <zunmqr.h>
+#define integer int
+#define doublecomplex Rcomplex
+
+#define zdotc_ zdotc
+#define zgegs_ zgegs
+#define ztgsyl_ ztgsyl
+#define zgees_ zgees
+#define ztrtrs_ ztrtrs
+#define zgemm_ zgemm
+#define zscal_ zscal
+#define zgeqp3_ zgeqp3
+#define zunmqr_ zunmqr
+
+
+/*#include <dgemm.h>
+#include <dgetrf.h>
+#include <dgetrs.h>
+#include <dgemv.h>
+#include <dcopy.h>
+#include <ddot.h>
+#include <dscal.h>
+#include <daxpy.h>
+#include <dger.h>
+#include <dgeqp3.h>
+#include <dorgqr.h>
+#include <dormqr.h>
+#include <dtrsm.h>
+#include <dlarfx.h>
+#include <ddot.h>
+#include <dgesdd.h>
+#include <dgesvd.h>
+#include <dsymv.h>
+#include <dgetri.h>
+#include <dlapmt.h>
+#include <dgees.h>
+#include <dnrm2.h>
+#include <dgesv.h>
+#include <dsyevx.h>
+#include <dlamch.h>
+#include <dpotrf.h>
+#include <dtrtrs.h>
+#include <dsyevd.h>
+#include <dsyevr.h>
+#include <dsyev.h>
+
+#include <zdotc.h>
+#include <zgegs.h>
+#include <ztgsyl.h>
+#include <zgees.h>
+#include <ztrtrs.h>
+#include <zgemm.h>
+#include <zscal.h>
+#include <zgeqp3.h>
+#include <zunmqr.h>*/
 #endif // end of ifndef MATLAB_MEX_FILE
 
 #ifdef _WIN64 // The following code is compiled only when this library is compiled in Windows (64-bit only)
-	/*If the code is compile under DEBUG mode, then test wheter there is memory leakage or not*/
-	#ifdef _DEBUG
-	#define DEBUG_CLIENTBLOCK   new( _CLIENT_BLOCK, __FILE__, __LINE__)
-	/*Use my code to help checking memory leakage. One has to define a global variable:
-		std::map<integer *, integer> *CheckMemoryDeleted;
-	before running the code.
-	*/
-	//#define CHECKMEMORYDELETED
+/*If the code is compile under DEBUG mode, then test wheter there is memory leakage or not*/
+#ifdef _DEBUG
+#define DEBUG_CLIENTBLOCK   new( _CLIENT_BLOCK, __FILE__, __LINE__)
+/*Use my code to help checking memory leakage. One has to define a global variable:
+  std::map<integer *, integer> *CheckMemoryDeleted;
+  before running the code.
+*/
+//#define CHECKMEMORYDELETED
 #else
 #define DEBUG_CLIENTBLOCK
 #endif
@@ -103,49 +126,49 @@ are included.*/
 #endif
 
 #elif _WIN32 // The following code is compiled only when this library is compiled in Windows (both 32-bit and 64-bit only)
-   //define something for Windows (32-bit and 64-bit, this part is common)
+//define something for Windows (32-bit and 64-bit, this part is common)
 #elif __APPLE__ // The following code is compiled only when this library is compiled in MAC
-    #include "TargetConditionals.h"
-    #if TARGET_IPHONE_SIMULATOR
-         // iOS Simulator
-    #elif TARGET_OS_IPHONE
-        // iOS device
-    #elif TARGET_OS_MAC
-        // Other kinds of Mac OS
-    #else
-        // Unsupported platform
-    #endif
+#include "TargetConditionals.h"
+#if TARGET_IPHONE_SIMULATOR
+// iOS Simulator
+#elif TARGET_OS_IPHONE
+// iOS device
+#elif TARGET_OS_MAC
+// Other kinds of Mac OS
+#else
+// Unsupported platform
+#endif
 #elif __linux// The following code is compiled only when this library is compiled in Linux system
-    // linux
-	#ifdef __GNUC__
-	const class {
-	public:
-		template<class T> // convertible to any type
-		operator T*(void) const // of null non-member
-		{
-			return 0;
-		} // pointer...
-		template<class C, class T> // or any type of null
-		operator T C::*(void) const // member pointer...
-		{
-			return 0;
-		}
-	private:
-		void operator&(void) const; // whose address can't be taken
-	} nullptr = {};
-	#endif // end of __GNUC__
+// linux
+#ifdef __GNUC__
+const class {
+ public:
+  template<class T> // convertible to any type
+    operator T*(void) const // of null non-member
+    {
+      return 0;
+    } // pointer...
+  template<class C, class T> // or any type of null
+    operator T C::*(void) const // member pointer...
+  {
+    return 0;
+  }
+ private:
+  void operator&(void) const; // whose address can't be taken
+} nullptr = {};
+#endif // end of __GNUC__
 #elif __unix // all unices not caught above
-    // Unix
+// Unix
 #elif __posix
-    // POSIX
+// POSIX
 #endif // end of checking platforms
 
 /*If ROPTLIB is compiled in Matlab, then removing the underscore to make the wrappers consistant.*/
 #ifdef MATLAB_MEX_FILE
-	#include "mex.h"
-    #include "blas.h"
-    #include "lapack.h"
-    #define integer ptrdiff_t
+#include "mex.h"
+#include "blas.h"
+#include "lapack.h"
+#define integer ptrdiff_t
 #define dgemm_ dgemm
 #define dgetrf_ dgetrf
 #define dgetrs_ dgetrs

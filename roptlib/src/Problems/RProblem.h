@@ -18,6 +18,9 @@
 typedef arma::mat (*gradFuncPtr)(const arma::mat& x);
 typedef double (*objFuncPtr)(const arma::mat& x);
 
+/*Define the namespace*/
+namespace ROPTLIB{
+
 /**
  * RProblem
  */
@@ -38,5 +41,6 @@ class RProblem : public Problem {
   gradFuncPtr grad;
 
 };
+}
 
 #endif // end of RPROBLEM_H

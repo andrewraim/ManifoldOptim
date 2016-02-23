@@ -5,6 +5,9 @@
  */
 #include "RProblem.h"
 
+/*Define the namespace*/
+namespace ROPTLIB{
+
 // NOTE: Variable is a typedefed Element
 
 RProblem::RProblem(objFuncPtr objfun, gradFuncPtr grad){
@@ -68,3 +71,5 @@ void RProblem::EucGrad(Variable *x, Vector *egf) const
   grad_ropt.CopyTo(egf);
 
 };
+
+}

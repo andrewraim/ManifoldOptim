@@ -11,6 +11,7 @@
 
 using namespace arma; 
 using namespace Rcpp;
+using namespace ROPTLIB;
 
 /**
  * Optimization over Stiefel manifolds with User supplied 
@@ -51,7 +52,7 @@ arma::mat sopt(arma::mat& initX, SEXP sexpobjfun, SEXP sexpgrad){
   // Run the optimization algorithm
   // (Riemannian trust-region symmetric rank-one update)
   RTRSR1 RTRSR1solver(&Prob, &StieX);
-  RTRSR1solver.DEBUG = FINALRESULT;
+  //RTRSR1solver.DEBUG = FINALRESULT;
   RTRSR1solver.CheckParams();
   RTRSR1solver.Run();
 

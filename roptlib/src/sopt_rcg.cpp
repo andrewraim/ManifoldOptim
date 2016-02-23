@@ -10,6 +10,7 @@
 
 using namespace arma; 
 using namespace Rcpp;
+using namespace ROPTLIB;
 
 /**
  * Optimization over Stiefel manifolds with User supplied 
@@ -51,7 +52,7 @@ arma::mat sopt_rcg(arma::mat& initX, SEXP sexpobjfun, SEXP sexpgrad){
 	// Run the optimization algorithm
 	// (Riemannian trust-region symmetric rank-one update)
 	RCG solver(&Prob, &StieX);
-	solver.DEBUG = FINALRESULT;
+	//solver.DEBUG = FINALRESULT;
 	solver.CheckParams();
 	solver.Run();
 
