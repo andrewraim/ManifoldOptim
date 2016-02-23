@@ -40,6 +40,7 @@
 #include "def.h"
 
 using namespace Rcpp;
+using namespace ROPTLIB;
 
 void testStieBrockett(double *B, double *D, integer n, integer p, double *X = nullptr, double *Xopt = nullptr);
 
@@ -140,7 +141,7 @@ void testStieBrockett(double *B, double *D, integer n, integer p, double *X, dou
     {
       RSD *RSDsolver = new RSD(&Prob, &StieX);
       RSDsolver->LineSearch_LS = static_cast<LSAlgo> (i);
-      RSDsolver->DEBUG = FINALRESULT;
+      //      RSDsolver->DEBUG = FINALRESULT;
       RSDsolver->Max_Iteration = 2000;
       RSDsolver->CheckParams();
       RSDsolver->Run();
@@ -153,7 +154,7 @@ void testStieBrockett(double *B, double *D, integer n, integer p, double *X, dou
     {
       RNewton *RNewtonsolver = new RNewton(&Prob, &StieX);
       RNewtonsolver->LineSearch_LS = static_cast<LSAlgo> (i);
-      RNewtonsolver->DEBUG = FINALRESULT;
+      //      RNewtonsolver->DEBUG = FINALRESULT;
       RNewtonsolver->CheckParams();
       RNewtonsolver->Run();
       delete RNewtonsolver;
@@ -167,7 +168,7 @@ void testStieBrockett(double *B, double *D, integer n, integer p, double *X, dou
       RCGsolver->RCGmethod = static_cast<RCGmethods> (i);
       RCGsolver->LineSearch_LS = ARMIJO;
       RCGsolver->LS_beta = 0.1;
-      RCGsolver->DEBUG = FINALRESULT;
+      //      RCGsolver->DEBUG = FINALRESULT;
       RCGsolver->CheckParams();
       RCGsolver->Run();
       delete RCGsolver;
@@ -179,7 +180,7 @@ void testStieBrockett(double *B, double *D, integer n, integer p, double *X, dou
     {
       RBroydenFamily *RBroydenFamilysolver = new RBroydenFamily(&Prob, &StieX);
       RBroydenFamilysolver->LineSearch_LS = static_cast<LSAlgo> (i);
-      RBroydenFamilysolver->DEBUG = FINALRESULT;
+      //      RBroydenFamilysolver->DEBUG = FINALRESULT;
       RBroydenFamilysolver->CheckParams();
       RBroydenFamilysolver->Run();
       delete RBroydenFamilysolver;
@@ -191,7 +192,7 @@ void testStieBrockett(double *B, double *D, integer n, integer p, double *X, dou
     {
       RWRBFGS *RWRBFGSsolver = new RWRBFGS(&Prob, &StieX);
       RWRBFGSsolver->LineSearch_LS = static_cast<LSAlgo> (i);
-      RWRBFGSsolver->DEBUG = FINALRESULT; //ITERRESULT;//
+      //      RWRBFGSsolver->DEBUG = FINALRESULT; //ITERRESULT;//
       RWRBFGSsolver->CheckParams();
       RWRBFGSsolver->Run();
       delete RWRBFGSsolver;
@@ -203,7 +204,7 @@ void testStieBrockett(double *B, double *D, integer n, integer p, double *X, dou
     {
       RBFGS *RBFGSsolver = new RBFGS(&Prob, &StieX);
       RBFGSsolver->LineSearch_LS = static_cast<LSAlgo> (i);
-      RBFGSsolver->DEBUG = FINALRESULT;
+      //      RBFGSsolver->DEBUG = FINALRESULT;
       RBFGSsolver->CheckParams();
       RBFGSsolver->Run();
       delete RBFGSsolver;
@@ -215,7 +216,7 @@ void testStieBrockett(double *B, double *D, integer n, integer p, double *X, dou
     {
       LRBFGS *LRBFGSsolver = new LRBFGS(&Prob, &StieX);
       LRBFGSsolver->LineSearch_LS = static_cast<LSAlgo> (i);
-      LRBFGSsolver->DEBUG = FINALRESULT; //ITERRESULT;// 
+      //      LRBFGSsolver->DEBUG = FINALRESULT; //ITERRESULT;// 
       LRBFGSsolver->CheckParams();
       LRBFGSsolver->Run();
       delete LRBFGSsolver;
@@ -224,7 +225,7 @@ void testStieBrockett(double *B, double *D, integer n, integer p, double *X, dou
   // test RTRSD
   std::cout << "********************************Check RTRSD*************************************" << std::endl;
   RTRSD RTRSDsolver(&Prob, &StieX);
-  RTRSDsolver.DEBUG = FINALRESULT;
+  //  RTRSDsolver.DEBUG = FINALRESULT;
   RTRSDsolver.Max_Iteration = 5000;
   RTRSDsolver.CheckParams();
   RTRSDsolver.Run();
@@ -232,21 +233,21 @@ void testStieBrockett(double *B, double *D, integer n, integer p, double *X, dou
   // test RTRNewton
   std::cout << "********************************Check RTRNewton*************************************" << std::endl;
   RTRNewton RTRNewtonsolver(&Prob, &StieX);
-  RTRNewtonsolver.DEBUG = FINALRESULT;
+  //  RTRNewtonsolver.DEBUG = FINALRESULT;
   RTRNewtonsolver.CheckParams();
   RTRNewtonsolver.Run();
 
   // test RTRSR1
   std::cout << "********************************Check RTRSR1*************************************" << std::endl;
   RTRSR1 RTRSR1solver(&Prob, &StieX);
-  RTRSR1solver.DEBUG = FINALRESULT;
+  //  RTRSR1solver.DEBUG = FINALRESULT;
   RTRSR1solver.CheckParams();
   RTRSR1solver.Run();
 
   // test LRTRSR1
   std::cout << "********************************Check LRTRSR1*************************************" << std::endl;
   LRTRSR1 LRTRSR1solver(&Prob, &StieX);
-  LRTRSR1solver.DEBUG = FINALRESULT;
+  //  LRTRSR1solver.DEBUG = FINALRESULT;
   LRTRSR1solver.CheckParams();
   LRTRSR1solver.Run();
 

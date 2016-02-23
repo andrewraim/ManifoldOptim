@@ -47,237 +47,237 @@ namespace ROPTLIB{
 		}
 	};
 
-	void Matrix::CGEMM(doublecomplex alpha, Matrix &M1, bool trans1, Matrix &M2, bool trans2, doublecomplex beta, Matrix &result)
-	{
-		if (trans1 && trans2)
-		{
-			if (M1.row != M2.col)
-				std::cout << "GEMM: the sizes of two matrices do not match!" << std::endl;
-#ifndef MATLAB_MEX_FILE
-			zgemm_(GLOBAL::C, GLOBAL::C, &M1.col, &M2.row, &M1.row, &alpha, (doublecomplex *)M1.matrix, &M1.inc,
-				(doublecomplex *)M2.matrix, &M2.inc, &beta, (doublecomplex *)result.matrix, &result.inc);
-#else
-			zgemm_(GLOBAL::C, GLOBAL::C, &M1.col, &M2.row, &M1.row, (double *) &alpha, M1.matrix, &M1.inc,
-				M2.matrix, &M2.inc, (double *) &beta, result.matrix, &result.inc);
-#endif
-		}
-		else if (!trans1 && trans2)
-		{
-			if (M1.col != M2.col)
-				std::cout << "GEMM: the sizes of two matrices do not match!" << std::endl;
-#ifndef MATLAB_MEX_FILE
-			zgemm_(GLOBAL::N, GLOBAL::C, &M1.row, &M2.row, &M1.col, &alpha, (doublecomplex *)M1.matrix, &M1.inc,
-				(doublecomplex *)M2.matrix, &M2.inc, &beta, (doublecomplex *)result.matrix, &result.inc);
-#else
-			zgemm_(GLOBAL::N, GLOBAL::C, &M1.row, &M2.row, &M1.col, (double *) &alpha, M1.matrix, &M1.inc,
-				M2.matrix, &M2.inc, (double *) &beta, result.matrix, &result.inc);
-#endif
-		}
-		else if (trans1 && !trans2)
-		{
-			if (M1.row != M2.row)
-				std::cout << "GEMM: the sizes of two matrices do not match!" << std::endl;
-#ifndef MATLAB_MEX_FILE
-			zgemm_(GLOBAL::C, GLOBAL::N, &M1.col, &M2.col, &M1.row, &alpha, (doublecomplex *)M1.matrix, &M1.inc,
-				(doublecomplex *)M2.matrix, &M2.inc, &beta, (doublecomplex *)result.matrix, &result.inc);
-#else
-			zgemm_(GLOBAL::C, GLOBAL::N, &M1.col, &M2.col, &M1.row, (double *) &alpha, M1.matrix, &M1.inc,
-				M2.matrix, &M2.inc, (double *) &beta, result.matrix, &result.inc);
-#endif
-		}
-		else if (!trans1 && !trans2)
-		{
-			if (M1.col != M2.row)
-				std::cout << "GEMM: the sizes of two matrices do not match!" << std::endl;
-#ifndef MATLAB_MEX_FILE
-			zgemm_(GLOBAL::N, GLOBAL::N, &M1.row, &M2.col, &M1.col, &alpha, (doublecomplex *)M1.matrix, &M1.inc,
-				(doublecomplex *)M2.matrix, &M2.inc, &beta, (doublecomplex *)result.matrix, &result.inc);
-#else
-			zgemm_(GLOBAL::N, GLOBAL::N, &M1.row, &M2.col, &M1.col, (double *) &alpha, M1.matrix, &M1.inc,
-				M2.matrix, &M2.inc, (double *) &beta, result.matrix, &result.inc);
-#endif
-		}
-		else
-		{
-			std::cout << "impossible error!" << std::endl;
-		}
-	};
+// 	void Matrix::CGEMM(doublecomplex alpha, Matrix &M1, bool trans1, Matrix &M2, bool trans2, doublecomplex beta, Matrix &result)
+// 	{
+// 		if (trans1 && trans2)
+// 		{
+// 			if (M1.row != M2.col)
+// 				std::cout << "GEMM: the sizes of two matrices do not match!" << std::endl;
+// #ifndef MATLAB_MEX_FILE
+// 			zgemm_(GLOBAL::C, GLOBAL::C, &M1.col, &M2.row, &M1.row, &alpha, (doublecomplex *)M1.matrix, &M1.inc,
+// 				(doublecomplex *)M2.matrix, &M2.inc, &beta, (doublecomplex *)result.matrix, &result.inc);
+// #else
+// 			zgemm_(GLOBAL::C, GLOBAL::C, &M1.col, &M2.row, &M1.row, (double *) &alpha, M1.matrix, &M1.inc,
+// 				M2.matrix, &M2.inc, (double *) &beta, result.matrix, &result.inc);
+// #endif
+// 		}
+// 		else if (!trans1 && trans2)
+// 		{
+// 			if (M1.col != M2.col)
+// 				std::cout << "GEMM: the sizes of two matrices do not match!" << std::endl;
+// #ifndef MATLAB_MEX_FILE
+// 			zgemm_(GLOBAL::N, GLOBAL::C, &M1.row, &M2.row, &M1.col, &alpha, (doublecomplex *)M1.matrix, &M1.inc,
+// 				(doublecomplex *)M2.matrix, &M2.inc, &beta, (doublecomplex *)result.matrix, &result.inc);
+// #else
+// 			zgemm_(GLOBAL::N, GLOBAL::C, &M1.row, &M2.row, &M1.col, (double *) &alpha, M1.matrix, &M1.inc,
+// 				M2.matrix, &M2.inc, (double *) &beta, result.matrix, &result.inc);
+// #endif
+// 		}
+// 		else if (trans1 && !trans2)
+// 		{
+// 			if (M1.row != M2.row)
+// 				std::cout << "GEMM: the sizes of two matrices do not match!" << std::endl;
+// #ifndef MATLAB_MEX_FILE
+// 			zgemm_(GLOBAL::C, GLOBAL::N, &M1.col, &M2.col, &M1.row, &alpha, (doublecomplex *)M1.matrix, &M1.inc,
+// 				(doublecomplex *)M2.matrix, &M2.inc, &beta, (doublecomplex *)result.matrix, &result.inc);
+// #else
+// 			zgemm_(GLOBAL::C, GLOBAL::N, &M1.col, &M2.col, &M1.row, (double *) &alpha, M1.matrix, &M1.inc,
+// 				M2.matrix, &M2.inc, (double *) &beta, result.matrix, &result.inc);
+// #endif
+// 		}
+// 		else if (!trans1 && !trans2)
+// 		{
+// 			if (M1.col != M2.row)
+// 				std::cout << "GEMM: the sizes of two matrices do not match!" << std::endl;
+// #ifndef MATLAB_MEX_FILE
+// 			zgemm_(GLOBAL::N, GLOBAL::N, &M1.row, &M2.col, &M1.col, &alpha, (doublecomplex *)M1.matrix, &M1.inc,
+// 				(doublecomplex *)M2.matrix, &M2.inc, &beta, (doublecomplex *)result.matrix, &result.inc);
+// #else
+// 			zgemm_(GLOBAL::N, GLOBAL::N, &M1.row, &M2.col, &M1.col, (double *) &alpha, M1.matrix, &M1.inc,
+// 				M2.matrix, &M2.inc, (double *) &beta, result.matrix, &result.inc);
+// #endif
+// 		}
+// 		else
+// 		{
+// 			std::cout << "impossible error!" << std::endl;
+// 		}
+// 	};
 
-	void Matrix::CSYL(Matrix &A, Matrix &B, Matrix &C)
-	{ // details can be found in http://www.netlib.org/lapack/lawnspdf/lawn75.pdf
-		if (A.row != A.col || B.row != B.col)
-			std::cout << "CSYL: sizes do not match!" << std::endl;
-		double *Bmatrix = nullptr;
-
-		integer sdim, n = A.row, m = B.row;
-		doublecomplex *eigsA = new doublecomplex[n + m + n * n + m * m];
-		doublecomplex *eigsB = eigsA + n;
-		doublecomplex *VSA = eigsB + m;
-		doublecomplex *VSB = VSA + n * n;
-		doublecomplex lworkopt;
-		integer lwork = -1;
-		integer info;
-		double *rwork = new double[n];
-		// compute the size of space required in the zgees
-#ifndef MATLAB_MEX_FILE
-		zgees_(GLOBAL::V, GLOBAL::N, nullptr, &n, (doublecomplex *)A.matrix, &A.inc, &sdim, eigsA, VSA, &n,
-			&lworkopt, &lwork, rwork, nullptr, &info);
-#else
-		zgees_(GLOBAL::V, GLOBAL::N, nullptr, &n, A.matrix, &A.inc, &sdim, (double *) eigsA, (double *) VSA, &n,
-			(double *) &lworkopt, &lwork, rwork, nullptr, &info);
-#endif
-		lwork = static_cast<integer> (lworkopt.r);
-		doublecomplex *work = new doublecomplex[lwork];
-		// generalized schur decomposition for matrices A.
-		// details: http://www.netlib.org/lapack/explore-html/d8/d7e/zgees_8f.html
-#ifndef MATLAB_MEX_FILE
-		zgees_(GLOBAL::V, GLOBAL::N, nullptr, &n, (doublecomplex *)A.matrix, &A.inc, &sdim, eigsA, VSA, &n,
-			work, &lwork, rwork, nullptr, &info);
-#else
-		zgees_(GLOBAL::V, GLOBAL::N, nullptr, &n, A.matrix, &A.inc, &sdim, (double *) eigsA, (double *) VSA, &n,
-			(double *) work, &lwork, rwork, nullptr, &info);
-#endif
-		delete[] work;
-		delete[] rwork;
-
-		//std::cout << "A:" << Matrix(A.matrix, 6, 2) << std::endl;
-		//std::cout << "VSA:" << Matrix((double *)VSA, 4, 2) << std::endl;
-
-		if (B.matrix != A.matrix)
-		{
-			lwork = -1;
-			rwork = new double[m];
-			// compute the size of space required in the zgees
-#ifndef MATLAB_MEX_FILE
-			zgees_(GLOBAL::V, GLOBAL::N, nullptr, &m, (doublecomplex *)B.matrix, &B.inc, &sdim, eigsB, VSB, &m,
-				&lworkopt, &lwork, rwork, nullptr, &info);
-#else
-			zgees_(GLOBAL::V, GLOBAL::N, nullptr, &m, B.matrix, &B.inc, &sdim, (double *) eigsB, (double *) VSB, &m,
-				(double *) &lworkopt, &lwork, rwork, nullptr, &info);
-#endif
-			lwork = static_cast<integer> (lworkopt.r);
-			work = new doublecomplex[lwork];
-			// generalized schur decomposition for matrices B.
-			// details: http://www.netlib.org/lapack/explore-html/d8/d7e/zgees_8f.html
-#ifndef MATLAB_MEX_FILE
-			zgees_(GLOBAL::V, GLOBAL::N, nullptr, &m, (doublecomplex *)B.matrix, &B.inc, &sdim, eigsB, VSB, &m,
-				work, &lwork, rwork, nullptr, &info);
-#else
-			zgees_(GLOBAL::V, GLOBAL::N, nullptr, &m, B.matrix, &B.inc, &sdim, (double *) eigsB, (double *) VSB, &m,
-				(double *) work, &lwork, rwork, nullptr, &info);
-#endif
-			delete[] work;
-			delete[] rwork;
-		}
-		else
-		{
-			Bmatrix = new double[n * n * 2];
-			integer length = 2 * n;
-			for (integer i = 0; i < n; i++)
-			{
-				dcopy_(&length, A.matrix + A.inc * 2 * i, &GLOBAL::IONE, Bmatrix + 2 * n * i, &GLOBAL::IONE);
-			}
-			length = 2 * n * n;
-			dscal_(&length, &GLOBAL::DNONE, Bmatrix, &GLOBAL::IONE);
-			VSB = VSA;
-		}
-
-		//std::cout << Matrix((double *)VSB, 4, 2) << std::endl;
-
-		//std::cout << "C:" << Matrix(C.matrix, 6, 2) << std::endl;
-		doublecomplex alpha = { 1, 0 }, beta = { 0, 0 };
-		double *tempnbym = new double[2 * n * m];
-		Matrix MVSA((double *)VSA, n, n), MC(C.matrix, n, m, C.inc), Mtempnbym(tempnbym, n, m);
-		Matrix MVSB((double*)VSB, m, m);
-		// tempnbym <- VSA^H * C
-		CGEMM(alpha, MVSA, true, MC, false, beta, Mtempnbym);
-		//std::cout << "UA' * C:" << Matrix(tempnbym, 4, 2) << std::endl;
-		// C <- tempnbym * VSB
-		CGEMM(alpha, Mtempnbym, false, MVSB, false, beta, MC);
-
-		//std::cout << "UA' * C * UB:" << Matrix(C.matrix, 6, 2) << std::endl;
-
-		doublecomplex *DIdentity = new doublecomplex[n * n + m * m + n * m];
-		doublecomplex *EIdentity = DIdentity + n * n;
-		doublecomplex *FZeros = EIdentity + m * m;
-		integer length = 0;// 2 * (n * n + m * m + n * m);
-		double scalar, dif;
-		for (integer i = 0; i < n * n + m * m + n * m; i++)
-		{
-			DIdentity[i].r = 0;
-			DIdentity[i].i = 0;
-		}
-		//dscal_(&length, &GLOBAL::DZERO, (double *)DIdentity, &GLOBAL::IONE);
-		for (integer i = 0; i < n; i++)
-			DIdentity[i + i * n].r = 1;
-		for (integer i = 0; i < m; i++)
-			EIdentity[i + i * m].r = 1;
-		lwork = -1;
-		integer *iwork = new integer[n + m + 2];
-		if (A.matrix != B.matrix)
-		{
-			length = B.row * 2;
-			for (integer i = 0; i < m; i++)
-				dscal_(&length, &GLOBAL::DNONE, B.matrix + i * B.inc * 2, &GLOBAL::IONE);
-			// compute the size of space required in the ztgsyl
-#ifndef MATLAB_MEX_FILE
-			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, (doublecomplex *)A.matrix, &A.inc, (doublecomplex *)B.matrix, &B.inc, (doublecomplex *)C.matrix, &C.inc,
-				DIdentity, &n, EIdentity, &m, FZeros, &n, &scalar, &dif, &lworkopt, &lwork, iwork, &info);
-#else
-			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, A.matrix, &A.inc, B.matrix, &B.inc, C.matrix, &C.inc,
-				(double *) DIdentity, &n, (double *) EIdentity, &m, (double *) FZeros, &n, &scalar, &dif, (double *) &lworkopt, &lwork, iwork, &info);
-#endif
-			lwork = static_cast<integer> (lworkopt.r);
-			work = new doublecomplex[lwork];
-			// generalized Sylvester equation.
-			// details: http://www.netlib.org/lapack/explore-html/d8/d7e/zgees_8f.html
-#ifndef MATLAB_MEX_FILE
-			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, (doublecomplex *)A.matrix, &A.inc, (doublecomplex *)B.matrix, &B.inc, (doublecomplex *)C.matrix, &C.inc,
-				DIdentity, &n, EIdentity, &m, FZeros, &n, &scalar, &dif, work, &lwork, iwork, &info);
-#else
-			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, A.matrix, &A.inc, B.matrix, &B.inc, C.matrix, &C.inc,
-				(double *)DIdentity, &n, (double *)EIdentity, &m, (double *)FZeros, &n, &scalar, &dif, (double *)work, &lwork, iwork, &info);
-#endif
-			delete[] work;
-		}
-		else
-		{
-			// compute the size of space required in the ztgsyl
-#ifndef MATLAB_MEX_FILE
-			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, (doublecomplex *)A.matrix, &A.inc, (doublecomplex *)Bmatrix, &m, (doublecomplex *)C.matrix, &C.inc,
-				DIdentity, &n, EIdentity, &m, FZeros, &n, &scalar, &dif, &lworkopt, &lwork, iwork, &info);
-#else
-			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, A.matrix, &A.inc, Bmatrix, &m, C.matrix, &C.inc,
-				(double *)DIdentity, &n, (double *)EIdentity, &m, (double *)FZeros, &n, &scalar, &dif, (double *)&lworkopt, &lwork, iwork, &info);
-#endif
-			lwork = static_cast<integer> (lworkopt.r);
-			work = new doublecomplex[lwork];
-			// generalized Sylvester equation.
-			// details: http://www.netlib.org/lapack/explore-html/d8/d7e/zgees_8f.html
-#ifndef MATLAB_MEX_FILE
-			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, (doublecomplex *)A.matrix, &A.inc, (doublecomplex *)Bmatrix, &m, (doublecomplex *)C.matrix, &C.inc,
-				DIdentity, &n, EIdentity, &m, FZeros, &n, &scalar, &dif, work, &lwork, iwork, &info);
-#else
-			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, A.matrix, &A.inc, Bmatrix, &m, C.matrix, &C.inc,
-				(double *)DIdentity, &n, (double *)EIdentity, &m, (double *)FZeros, &n, &scalar, &dif, (double *)work, &lwork, iwork, &info);
-#endif
-			delete[] work;
-		}
-		delete[] iwork;
-
-		// tempnbym <- VSA^H * C
-		CGEMM(alpha, MVSA, false, MC, false, beta, Mtempnbym);
-		// C <- tempnbym * VSB
-		CGEMM(alpha, Mtempnbym, false, MVSB, true, beta, MC);
-
-		delete[] DIdentity;
-		delete[] eigsA;
-		delete[] tempnbym;
-		if (B.matrix != nullptr)
-		{
-			delete[] Bmatrix;
-		}
-	};
+// 	void Matrix::CSYL(Matrix &A, Matrix &B, Matrix &C)
+// 	{ // details can be found in http://www.netlib.org/lapack/lawnspdf/lawn75.pdf
+// 		if (A.row != A.col || B.row != B.col)
+// 			std::cout << "CSYL: sizes do not match!" << std::endl;
+// 		double *Bmatrix = nullptr;
+// 
+// 		integer sdim, n = A.row, m = B.row;
+// 		doublecomplex *eigsA = new doublecomplex[n + m + n * n + m * m];
+// 		doublecomplex *eigsB = eigsA + n;
+// 		doublecomplex *VSA = eigsB + m;
+// 		doublecomplex *VSB = VSA + n * n;
+// 		doublecomplex lworkopt;
+// 		integer lwork = -1;
+// 		integer info;
+// 		double *rwork = new double[n];
+// 		// compute the size of space required in the zgees
+// #ifndef MATLAB_MEX_FILE
+// 		zgees_(GLOBAL::V, GLOBAL::N, nullptr, &n, (doublecomplex *)A.matrix, &A.inc, &sdim, eigsA, VSA, &n,
+// 			&lworkopt, &lwork, rwork, nullptr, &info);
+// #else
+// 		zgees_(GLOBAL::V, GLOBAL::N, nullptr, &n, A.matrix, &A.inc, &sdim, (double *) eigsA, (double *) VSA, &n,
+// 			(double *) &lworkopt, &lwork, rwork, nullptr, &info);
+// #endif
+// 		lwork = static_cast<integer> (lworkopt.r);
+// 		doublecomplex *work = new doublecomplex[lwork];
+// 		// generalized schur decomposition for matrices A.
+// 		// details: http://www.netlib.org/lapack/explore-html/d8/d7e/zgees_8f.html
+// #ifndef MATLAB_MEX_FILE
+// 		zgees_(GLOBAL::V, GLOBAL::N, nullptr, &n, (doublecomplex *)A.matrix, &A.inc, &sdim, eigsA, VSA, &n,
+// 			work, &lwork, rwork, nullptr, &info);
+// #else
+// 		zgees_(GLOBAL::V, GLOBAL::N, nullptr, &n, A.matrix, &A.inc, &sdim, (double *) eigsA, (double *) VSA, &n,
+// 			(double *) work, &lwork, rwork, nullptr, &info);
+// #endif
+// 		delete[] work;
+// 		delete[] rwork;
+// 
+// 		//std::cout << "A:" << Matrix(A.matrix, 6, 2) << std::endl;
+// 		//std::cout << "VSA:" << Matrix((double *)VSA, 4, 2) << std::endl;
+// 
+// 		if (B.matrix != A.matrix)
+// 		{
+// 			lwork = -1;
+// 			rwork = new double[m];
+// 			// compute the size of space required in the zgees
+// #ifndef MATLAB_MEX_FILE
+// 			zgees_(GLOBAL::V, GLOBAL::N, nullptr, &m, (doublecomplex *)B.matrix, &B.inc, &sdim, eigsB, VSB, &m,
+// 				&lworkopt, &lwork, rwork, nullptr, &info);
+// #else
+// 			zgees_(GLOBAL::V, GLOBAL::N, nullptr, &m, B.matrix, &B.inc, &sdim, (double *) eigsB, (double *) VSB, &m,
+// 				(double *) &lworkopt, &lwork, rwork, nullptr, &info);
+// #endif
+// 			lwork = static_cast<integer> (lworkopt.r);
+// 			work = new doublecomplex[lwork];
+// 			// generalized schur decomposition for matrices B.
+// 			// details: http://www.netlib.org/lapack/explore-html/d8/d7e/zgees_8f.html
+// #ifndef MATLAB_MEX_FILE
+// 			zgees_(GLOBAL::V, GLOBAL::N, nullptr, &m, (doublecomplex *)B.matrix, &B.inc, &sdim, eigsB, VSB, &m,
+// 				work, &lwork, rwork, nullptr, &info);
+// #else
+// 			zgees_(GLOBAL::V, GLOBAL::N, nullptr, &m, B.matrix, &B.inc, &sdim, (double *) eigsB, (double *) VSB, &m,
+// 				(double *) work, &lwork, rwork, nullptr, &info);
+// #endif
+// 			delete[] work;
+// 			delete[] rwork;
+// 		}
+// 		else
+// 		{
+// 			Bmatrix = new double[n * n * 2];
+// 			integer length = 2 * n;
+// 			for (integer i = 0; i < n; i++)
+// 			{
+// 				dcopy_(&length, A.matrix + A.inc * 2 * i, &GLOBAL::IONE, Bmatrix + 2 * n * i, &GLOBAL::IONE);
+// 			}
+// 			length = 2 * n * n;
+// 			dscal_(&length, &GLOBAL::DNONE, Bmatrix, &GLOBAL::IONE);
+// 			VSB = VSA;
+// 		}
+// 
+// 		//std::cout << Matrix((double *)VSB, 4, 2) << std::endl;
+// 
+// 		//std::cout << "C:" << Matrix(C.matrix, 6, 2) << std::endl;
+// 		doublecomplex alpha = { 1, 0 }, beta = { 0, 0 };
+// 		double *tempnbym = new double[2 * n * m];
+// 		Matrix MVSA((double *)VSA, n, n), MC(C.matrix, n, m, C.inc), Mtempnbym(tempnbym, n, m);
+// 		Matrix MVSB((double*)VSB, m, m);
+// 		// tempnbym <- VSA^H * C
+// 		CGEMM(alpha, MVSA, true, MC, false, beta, Mtempnbym);
+// 		//std::cout << "UA' * C:" << Matrix(tempnbym, 4, 2) << std::endl;
+// 		// C <- tempnbym * VSB
+// 		CGEMM(alpha, Mtempnbym, false, MVSB, false, beta, MC);
+// 
+// 		//std::cout << "UA' * C * UB:" << Matrix(C.matrix, 6, 2) << std::endl;
+// 
+// 		doublecomplex *DIdentity = new doublecomplex[n * n + m * m + n * m];
+// 		doublecomplex *EIdentity = DIdentity + n * n;
+// 		doublecomplex *FZeros = EIdentity + m * m;
+// 		integer length = 0;// 2 * (n * n + m * m + n * m);
+// 		double scalar, dif;
+// 		for (integer i = 0; i < n * n + m * m + n * m; i++)
+// 		{
+// 			DIdentity[i].r = 0;
+// 			DIdentity[i].i = 0;
+// 		}
+// 		//dscal_(&length, &GLOBAL::DZERO, (double *)DIdentity, &GLOBAL::IONE);
+// 		for (integer i = 0; i < n; i++)
+// 			DIdentity[i + i * n].r = 1;
+// 		for (integer i = 0; i < m; i++)
+// 			EIdentity[i + i * m].r = 1;
+// 		lwork = -1;
+// 		integer *iwork = new integer[n + m + 2];
+// 		if (A.matrix != B.matrix)
+// 		{
+// 			length = B.row * 2;
+// 			for (integer i = 0; i < m; i++)
+// 				dscal_(&length, &GLOBAL::DNONE, B.matrix + i * B.inc * 2, &GLOBAL::IONE);
+// 			// compute the size of space required in the ztgsyl
+// #ifndef MATLAB_MEX_FILE
+// 			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, (doublecomplex *)A.matrix, &A.inc, (doublecomplex *)B.matrix, &B.inc, (doublecomplex *)C.matrix, &C.inc,
+// 				DIdentity, &n, EIdentity, &m, FZeros, &n, &scalar, &dif, &lworkopt, &lwork, iwork, &info);
+// #else
+// 			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, A.matrix, &A.inc, B.matrix, &B.inc, C.matrix, &C.inc,
+// 				(double *) DIdentity, &n, (double *) EIdentity, &m, (double *) FZeros, &n, &scalar, &dif, (double *) &lworkopt, &lwork, iwork, &info);
+// #endif
+// 			lwork = static_cast<integer> (lworkopt.r);
+// 			work = new doublecomplex[lwork];
+// 			// generalized Sylvester equation.
+// 			// details: http://www.netlib.org/lapack/explore-html/d8/d7e/zgees_8f.html
+// #ifndef MATLAB_MEX_FILE
+// 			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, (doublecomplex *)A.matrix, &A.inc, (doublecomplex *)B.matrix, &B.inc, (doublecomplex *)C.matrix, &C.inc,
+// 				DIdentity, &n, EIdentity, &m, FZeros, &n, &scalar, &dif, work, &lwork, iwork, &info);
+// #else
+// 			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, A.matrix, &A.inc, B.matrix, &B.inc, C.matrix, &C.inc,
+// 				(double *)DIdentity, &n, (double *)EIdentity, &m, (double *)FZeros, &n, &scalar, &dif, (double *)work, &lwork, iwork, &info);
+// #endif
+// 			delete[] work;
+// 		}
+// 		else
+// 		{
+// 			// compute the size of space required in the ztgsyl
+// #ifndef MATLAB_MEX_FILE
+// 			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, (doublecomplex *)A.matrix, &A.inc, (doublecomplex *)Bmatrix, &m, (doublecomplex *)C.matrix, &C.inc,
+// 				DIdentity, &n, EIdentity, &m, FZeros, &n, &scalar, &dif, &lworkopt, &lwork, iwork, &info);
+// #else
+// 			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, A.matrix, &A.inc, Bmatrix, &m, C.matrix, &C.inc,
+// 				(double *)DIdentity, &n, (double *)EIdentity, &m, (double *)FZeros, &n, &scalar, &dif, (double *)&lworkopt, &lwork, iwork, &info);
+// #endif
+// 			lwork = static_cast<integer> (lworkopt.r);
+// 			work = new doublecomplex[lwork];
+// 			// generalized Sylvester equation.
+// 			// details: http://www.netlib.org/lapack/explore-html/d8/d7e/zgees_8f.html
+// #ifndef MATLAB_MEX_FILE
+// 			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, (doublecomplex *)A.matrix, &A.inc, (doublecomplex *)Bmatrix, &m, (doublecomplex *)C.matrix, &C.inc,
+// 				DIdentity, &n, EIdentity, &m, FZeros, &n, &scalar, &dif, work, &lwork, iwork, &info);
+// #else
+// 			ztgsyl_(GLOBAL::N, &GLOBAL::IZERO, &n, &m, A.matrix, &A.inc, Bmatrix, &m, C.matrix, &C.inc,
+// 				(double *)DIdentity, &n, (double *)EIdentity, &m, (double *)FZeros, &n, &scalar, &dif, (double *)work, &lwork, iwork, &info);
+// #endif
+// 			delete[] work;
+// 		}
+// 		delete[] iwork;
+// 
+// 		// tempnbym <- VSA^H * C
+// 		CGEMM(alpha, MVSA, false, MC, false, beta, Mtempnbym);
+// 		// C <- tempnbym * VSB
+// 		CGEMM(alpha, Mtempnbym, false, MVSB, true, beta, MC);
+// 
+// 		delete[] DIdentity;
+// 		delete[] eigsA;
+// 		delete[] tempnbym;
+// 		if (B.matrix != nullptr)
+// 		{
+// 			delete[] Bmatrix;
+// 		}
+// 	};
 
 
 	void Matrix::EigenSymmetricM(char *UorL, Matrix &S, Matrix &eigenvalues, Matrix &eigenvectors)

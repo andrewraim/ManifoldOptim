@@ -184,7 +184,7 @@ namespace ROPTLIB{
 	public:
 		// matrix multiplication
 		static void DGEMM(double alpha, Matrix &M1, bool trans1, Matrix &M2, bool trans2, double beta, Matrix &result);
-		static void CGEMM(doublecomplex alpha, Matrix &M1, bool trans1, Matrix &M2, bool trans2, doublecomplex beta, Matrix &result);
+		//static void CGEMM(doublecomplex alpha, Matrix &M1, bool trans1, Matrix &M2, bool trans2, doublecomplex beta, Matrix &result);
 
 		/*Use dsyevx to compute the eigenvalue decomposition for a real symmetric matrix. This function
 		computes all the eigenvalues and eigenvectors. If one needs only eigenvalues, please use dsyevx
@@ -209,7 +209,7 @@ namespace ROPTLIB{
 		// solve the complex Sylevster equation A X + X B = C
 		// On output: A and B are replaced by schur and negative schur forms and C is replace by the solution X.
 		// A and B can be a same variable
-		static void CSYL(Matrix &A, Matrix &B, Matrix &C);
+		//static void CSYL(Matrix &A, Matrix &B, Matrix &C);
 
 		const Matrix &operator=(const Matrix &);
 
