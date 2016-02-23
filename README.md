@@ -21,5 +21,7 @@ roptlib/roptlib/testing
 ### Who do I talk to? ###
 
 Sean Martin (smarti1@umbc.edu)
+
 Andrew Raim (andrew.raim@gmail.com)
+
 Kofi Adragni (kofi@umbc.edu)
