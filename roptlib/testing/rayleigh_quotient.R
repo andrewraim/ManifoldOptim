@@ -1,6 +1,8 @@
 # Date Created: 2/23/16
 # Description:
-# This is a simple test of optimization over a Grassman manifold
+# This is a simple test of optimization of the Rayleigh quotient
+# over a Grassman manifold
+
 
 set.seed(12);
 
