@@ -9,6 +9,10 @@ brockett <- function() {
     .Call('roptlib_brockett', PACKAGE = 'roptlib')
 }
 
+gopt <- function(initX, sexpobjfun, sexpgrad) {
+    .Call('roptlib_gopt', PACKAGE = 'roptlib', initX, sexpobjfun, sexpgrad)
+}
+
 sopt_rcg <- function(initX, sexpobjfun, sexpgrad) {
     .Call('roptlib_sopt_rcg', PACKAGE = 'roptlib', initX, sexpobjfun, sexpgrad)
 }

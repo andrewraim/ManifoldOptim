@@ -15,15 +15,13 @@ typedef double (*objFuncPtr)(const arma::mat& x);
 
 // Global variables
 arma::mat B;
-arma::mat D;
 
 /**
  * User defined gradient function
  */
 arma::mat grad_fun(const arma::mat& X){
 
-  arma::mat grad = 2 * arma::dot(X.t() * B.t(), X) * X;
-  return grad;
+  return 2 * B * X;
 
 }
 
@@ -47,7 +45,6 @@ XPtr<objFuncPtr> getObjFun() {
 }
 
 // [[Rcpp::export]]
-void setVariables(const arma::mat& B_, const arma::mat& D_){
+void setVariables(const arma::mat& B_){
   B = B_;
-  D = D_;
 }

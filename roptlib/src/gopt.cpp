@@ -18,7 +18,7 @@ using namespace ROPTLIB;
  * initial matrix, objective function, and gradient function
  */
 // [[Rcpp::export]]
-arma::mat sopt(arma::mat& initX, SEXP sexpobjfun, SEXP sexpgrad){
+arma::mat gopt(arma::mat& initX, SEXP sexpobjfun, SEXP sexpgrad){
 
   // obtain the passed objective function
   XPtr<objFuncPtr> xpobjfun(sexpobjfun);
