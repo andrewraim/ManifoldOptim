@@ -21,3 +21,7 @@ sopt <- function(initX, sexpobjfun, sexpgrad) {
     .Call('roptlib_sopt', PACKAGE = 'roptlib', initX, sexpobjfun, sexpgrad)
 }
 
+spdopt <- function(initX, sexpobjfun, sexpgrad) {
+    .Call('roptlib_spdopt', PACKAGE = 'roptlib', initX, sexpobjfun, sexpgrad)
+}
+

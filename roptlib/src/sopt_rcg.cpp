@@ -44,7 +44,7 @@ arma::mat sopt_rcg(arma::mat& initX, SEXP sexpobjfun, SEXP sexpgrad){
 	Stiefel Domain(n, p);
 
 	// Define the problem
-	RProblem Prob(objfun, grad);
+	RProblem Prob(objfun, grad, 0);
 	Prob.SetDomain(&Domain);
 
 	Domain.CheckParams();

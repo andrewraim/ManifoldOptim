@@ -65,3 +65,16 @@ BEGIN_RCPP
     return __result;
 END_RCPP
 }
+// spdopt
+arma::mat spdopt(arma::mat& initX, SEXP sexpobjfun, SEXP sexpgrad);
+RcppExport SEXP roptlib_spdopt(SEXP initXSEXP, SEXP sexpobjfunSEXP, SEXP sexpgradSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject __result;
+    Rcpp::RNGScope __rngScope;
+    Rcpp::traits::input_parameter< arma::mat& >::type initX(initXSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type sexpobjfun(sexpobjfunSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type sexpgrad(sexpgradSEXP);
+    __result = Rcpp::wrap(spdopt(initX, sexpobjfun, sexpgrad));
+    return __result;
+END_RCPP
+}

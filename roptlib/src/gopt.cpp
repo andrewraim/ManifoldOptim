@@ -14,7 +14,7 @@ using namespace Rcpp;
 using namespace ROPTLIB;
 
 /**
- * Optimization over Stiefel manifolds with User supplied 
+ * Optimization over Grassman manifolds with User supplied 
  * initial matrix, objective function, and gradient function
  */
 // [[Rcpp::export]]
@@ -44,7 +44,7 @@ arma::mat gopt(arma::mat& initX, SEXP sexpobjfun, SEXP sexpgrad){
   Grassmann Domain(n, p);
 
   // Define the problem
-  RProblem Prob(objfun, grad);
+  RProblem Prob(objfun, grad, 1);
   Prob.SetDomain(&Domain);
 
   Domain.CheckParams();

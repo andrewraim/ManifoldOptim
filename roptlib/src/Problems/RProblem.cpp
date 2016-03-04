@@ -10,9 +10,10 @@ namespace ROPTLIB{
 
 // NOTE: Variable is a typedefed Element
 
-RProblem::RProblem(objFuncPtr objfun, gradFuncPtr grad){
+RProblem::RProblem(objFuncPtr objfun, gradFuncPtr grad, int manifold_type){
   this->objfun = objfun;
   this->grad = grad;
+  this->manifold_type = manifold_type;
 }
 
 double RProblem::f(Variable *x) const
@@ -61,14 +62,47 @@ void RProblem::EucGrad(Variable *x, Vector *egf) const
   arma::mat grad_arma = grad(X);
 
   // convert back to an roptlib variable
-  StieVariable grad_ropt(grad_arma.n_rows, grad_arma.n_cols);
-  double *grad_ropt_ptr = grad_ropt.ObtainWriteEntireData();
 
-  for(integer i = 0; i < grad_arma.n_rows; ++i)
-    for(integer j = 0; j < grad_arma.n_cols; ++j)
-      grad_ropt_ptr[COLM(i, j, grad_arma.n_rows)] = grad_arma(i,j);
+  if(manifold_type == 0){
+    StieVariable grad_ropt(grad_arma.n_rows, grad_arma.n_cols);
+    double *grad_ropt_ptr = grad_ropt.ObtainWriteEntireData();
 
-  grad_ropt.CopyTo(egf);
+    for(integer i = 0; i < grad_arma.n_rows; ++i)
+      for(integer j = 0; j < grad_arma.n_cols; ++j)
+	grad_ropt_ptr[COLM(i, j, grad_arma.n_rows)] = grad_arma(i,j);
+    
+    grad_ropt.CopyTo(egf);
+  }
+  else if(manifold_type == 1){
+    GrassVariable grad_ropt(grad_arma.n_rows, grad_arma.n_cols);
+    double *grad_ropt_ptr = grad_ropt.ObtainWriteEntireData();
+    
+    for(integer i = 0; i < grad_arma.n_rows; ++i)
+      for(integer j = 0; j < grad_arma.n_cols; ++j)
+	grad_ropt_ptr[COLM(i, j, grad_arma.n_rows)] = grad_arma(i,j);
+    
+    grad_ropt.CopyTo(egf);
+  }
+  else if(manifold_type == 2){
+
+    assert(grad_arma.n_rows == grad_arma.n_cols);
+
+    SPDVariable grad_ropt(grad_arma.n_rows);
+    double *grad_ropt_ptr = grad_ropt.ObtainWriteEntireData();
+    
+    for(integer i = 0; i < grad_arma.n_rows; ++i)
+      for(integer j = 0; j < grad_arma.n_rows; ++j)
+	grad_ropt_ptr[COLM(i, j, grad_arma.n_rows)] = grad_arma(i,j);
+    
+    grad_ropt.CopyTo(egf);
+
+  }
+  else{
+    std::cout << "ERROR: unsupported manifold type" << std::endl;
+    exit(0);
+  }
+
+
 
 };
 

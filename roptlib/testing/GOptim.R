@@ -76,6 +76,10 @@ GOptim <-
     fvalue <- objfun(W)$value
     alpha <- matrix(0, p, p)
     temp_alpha <- getGradient(objfun, W, fvalue, eps_grad)
+
+    print(alpha)
+    print(temp_alpha)
+
     alpha[1:d, (d + 1):p] <- temp_alpha
     norm_grad <- Matrix::norm(alpha, type="F") 
     

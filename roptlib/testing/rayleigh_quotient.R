@@ -25,16 +25,16 @@ initX <- orthonorm(matrix(rnorm(n*p), nrow=n, ncol=p))
 #---- Generate data ----
 a <- matrix(rnorm(n**2), ncol=n); 
 B <- t(a)%*%a; # force symmetric
-W <- list(Qt=initX, dim=c(p,n), B=B);
+W <- list(Qt=initX, dim=c(p,n), A=B);
 
 # --- objective function -------
 
 objfun <- function(W){value <- f(W); gradient <- Grad(W);
 return(list(value=value, gradient=gradient))}
 
-f <- function(W){return(sum(t(W$Qt) %*% t(B) * t(W$Qt)))}
+f <- function(W){return(sum(t(W$Qt) %*% t(W$A) * t(W$Qt)))}
 
-Grad <- function(W){return(2 * B %*% W$Qt)}
+Grad <- function(W){return(2 * W$A %*% W$Qt)}
 
 
 # --- optimize with C++ code ---

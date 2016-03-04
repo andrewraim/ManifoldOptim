@@ -10,8 +10,12 @@
 #include <RcppArmadillo.h>
 #include "Problem.h"
 #include "StieVariable.h"
+#include "GrassVariable.h"
+#include "SPDVariable.h"
 #include <cstring>
 #include <def.h>
+#include <assert.h>
+#include <iostream>
 
 // used for passing C++ functions from R as objective functions and 
 // gradient functions
@@ -28,7 +32,7 @@ class RProblem : public Problem {
 
  public:
 //  RProblem(){}
-  RProblem(objFuncPtr objfun, gradFuncPtr grad);
+  RProblem(objFuncPtr objfun, gradFuncPtr grad, int manifold_type);
   
 //  virtual ~RProblem(){}
   
@@ -39,7 +43,7 @@ class RProblem : public Problem {
  private:
   objFuncPtr objfun;
   gradFuncPtr grad;
-
+  int manifold_type;
 };
 }
 
