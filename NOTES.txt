@@ -1,24 +1,23 @@
 *** Wish list ***
-o Add other optimization methods. Do they have any for Grassmann?
-o Return other stuff besides the solution, like the achieved tolerance, number
-  of iterations, convergence status, etc.
-o Make it possible not to print the verbose information during optimization.
-o Make it possible to use pure R obj and grad functions with the framework.
 
-
-o Use Rcpp Modules to make it easy to write problems in C++ and manipulate
-them in R
+MAJOR
 o Implement a base ArmaProblem class, that can translate b/w arma and the
-internal Roptlib representation
-o Every time an R user writes a new C++ problem, they should just be able to
-use arma and not have to worry about the translation to Roptlib classes
+  internal Roptlib representation. This would be for package authors. Maybe
+  use Rcpp Modules to make it easy to manipulate C++ problems from R.
+o Keep Sean's original idea, where we can quickly use sourceCpp to set up
+  a C++ problem, without having to make a new package. This might be doable
+  without making things global.
 
-For calling the optimizer from R
-1. I implemented a new version of RProblem, constructed from Rcpp::Function's
-2. I added a module so RProblems can be constructed in R
-3. Wrote new version of stiefel_optim that takes inputs from R and makes
-   RProblems. (NOT COMPILING YET)
-4. Then we should be able to construct simple test problems and run from R
+MINOR
+o Create a *_optim function for each manifold of interest: grassmann, sphere,
+  spd, etc
+o Write a SolverFactory class, to make it easy to switch between solvers
+  within an *_optim function
+o Make it possible not to print the verbose info after optimization.
+o Write functions to convert b/w arma:mat or NumericMatrix and ROPTLIB
+  Variables.
 
-o I think we should keep the actual Roptlib code separate from our code,
-and build from the headers/library rather than the source directly.
+Keep the actual roptlib code separate from our code, and build from the
+headers/library rather than the source directly.
+o Looks like roptlib doesn't come with build stuff, except via MEX file. We
+  may have to add Makefiles to make this more manageable.

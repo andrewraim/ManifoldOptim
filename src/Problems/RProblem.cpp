@@ -8,7 +8,7 @@
 namespace ROPTLIB{
 
 RProblem::RProblem(const Rcpp::Function& objRFun, const Rcpp::Function& gradRFun)
-: _objRFun(objRFun), _gradRFun(gradRFun)
+: _objRFun(objRFun), _gradRFun(gradRFun), Problem()
 {
 }
 

@@ -9,25 +9,9 @@ brockett <- function() {
 	.Call('roptlib_brockett', PACKAGE = 'roptlib')
 }
 
-gopt <- function(initX, sexpobjfun, sexpgrad) {
-	.Call('roptlib_gopt', PACKAGE = 'roptlib', initX, sexpobjfun, sexpgrad)
-}
-
-sopt_rcg <- function(initX, sexpobjfun, sexpgrad) {
-	.Call('roptlib_sopt_rcg', PACKAGE = 'roptlib', initX, sexpobjfun, sexpgrad)
-}
-
-sopt <- function(initX, sexpobjfun, sexpgrad) {
-	.Call('roptlib_sopt', PACKAGE = 'roptlib', initX, sexpobjfun, sexpgrad)
-}
-
-spdopt <- function(initX, sexpobjfun, sexpgrad) {
-	.Call('roptlib_spdopt', PACKAGE = 'roptlib', initX, sexpobjfun, sexpgrad)
-}
-
-stiefel.optim <- function(X0, f, gr, solver.parms, method = NULL) {
+stiefel.optim <- function(X0, prob, solver.parms, method = NULL) {
 	# TBD: Make sure that solver.parms is a map from strings to numerics
-	.Call('roptlib_stiefel_optim', PACKAGE = 'roptlib', X0, f, gr,
+	.Call('roptlib_stiefel_optim', PACKAGE = 'roptlib', X0, prob,
 		names(solver.parms), unlist(solver.parms), method)
 }
 

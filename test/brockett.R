@@ -1,63 +1,32 @@
-# Date Created: 12/30/15
-# Description:
-# This is a simple test of optimization over a Stiefel manifold using
-# the Brockett cost function
+library(Rcpp)
+library(RcppArmadillo)
+library(roptlib)
 
-set.seed(123)
-
-# supporting libraries & code for R implmentation
-library("MASS")
-source("SOptim.R")
 source("util.R")
-source("Util_SGOptim.R")
+set.seed(1234)
 
-# supporting libraries & code for C++ implementation
-library("RcppArmadillo")
-library("roptlib")
-Rcpp::sourceCpp("brockett_test.cpp")
-
-#---- Generate data ----
-p <- 5; n <- 150;
+p <- 5
+n <- 150
 B <- matrix(rnorm(n*n), nrow=n)
-B <- B + t(B); # force symmetric
-D <- {m <- matrix(0,p,p); diag(m) <- p:1; m}
+B <- B + t(B) # force symmetric
+D <- diag(p:1, p)
 
-# --- objective function -------
+f <- function(X) { Trace( t(X) %*% B %*% X %*% D ) }
+g <- function(X) { 2* B %*% X %*% D }
 
-objfun <- function(X)
-{
-  return(Trace(t(X)%*%B%*%X%*%D))
-}
+# Take the problem above (defined in R) and make a Problem for it
+# The Problem can be passed to the optimizer in C++
+mod <- Module("roptlib_module", PACKAGE = "roptlib")
+prob <- new(mod$RProblem, f, g)
 
-grad <- function(X)
-{
-  return(2*B%*%X%*%D)
-}
+X0 <- orthonorm(matrix(rnorm(n*p), nrow=n, ncol=p))
+prob$objRFun(X0)	# Test the obj fn
+prob$gradRFun(X0)	# Test the grad fn
 
-# --- random initialization ---
-initX <- orthonorm(matrix(rnorm(n*p), nrow=n, ncol=p))
-
-# --- optimize with C++ code ---
-setVariables(B, D)
-
-# Start the clock!
-ptm <- proc.time()
-rst <- sopt(initX, getObjFun(), getGradFun())
-# Stop the clock
-proc.time() - ptm
-
-#rst
-
-# --- optimize with R code ---
-
-# Start the clock!
-ptm <- proc.time()
-ans <- SOptim(initX, objfun, grad=grad, verbose=TRUE) 
-# Stop the clock
-proc.time() - ptm
-
-#ans$B
-
-# lastly compare objective function values on the two calculated values
-objfun(ans$B)
-objfun(rst)
+solver.parms <- list(
+	isconvex = 1,
+	DEBUG = 1,
+	Tolerance = 1e-4,
+	Max_Iteration = 1000)
+res <- stiefel.optim(X0, prob, solver.parms = solver.parms, method = "RTRSR1")
+print(res)

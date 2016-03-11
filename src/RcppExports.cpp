@@ -3,6 +3,7 @@
 
 #include <RcppArmadillo.h>
 #include <Rcpp.h>
+#include <Problem.h>
 
 using namespace Rcpp;
 
@@ -29,76 +30,35 @@ END_RCPP
 }
 
 // stiefel_optim
-Rcpp::List stiefel_optim(const arma::mat& initX, const Rcpp::Function& objfun,
-	const Rcpp::Function& gradfun, const Rcpp::StringVector& solverKeys,
+// The Problem object is passed from R, but it actually represents a C++ class.
+// We want to take the Problem object back to C++ now. The solution below was
+// suggested in a thread:
+// See: http://rcpp-devel.r-forge.r-project.narkive.com/5MzKnjRd/
+//	rcpp-modules-passing-object-pointer-back-to-c
+Rcpp::List stiefel_optim(const arma::mat& initX, 
+	ROPTLIB::Problem& prob, const Rcpp::StringVector& solverKeys,
 	const Rcpp::NumericVector& solverVals, const Rcpp::String& methodName);
-RcppExport SEXP roptlib_stiefel_optim(SEXP sexp_initX, SEXP sexp_objfun,
-	SEXP sexp_gradfun, SEXP sexp_solverKeys, SEXP sexp_solverVals,
-	SEXP sexp_methodName) {
+RcppExport SEXP roptlib_stiefel_optim(SEXP sexp_initX, SEXP sexp_prob,
+	SEXP sexp_solverKeys, SEXP sexp_solverVals, SEXP sexp_methodName) {
 BEGIN_RCPP
 	Rcpp::RObject __result;
 	Rcpp::RNGScope __rngScope;
 	Rcpp::traits::input_parameter<const arma::mat&>::type initX(sexp_initX);
-	Rcpp::traits::input_parameter<const Rcpp::Function&>::type objfun(sexp_objfun);
-	Rcpp::traits::input_parameter<const Rcpp::Function&>::type gradfun(sexp_gradfun);
+
+	std::string rtypename("Problem");
+	Rcpp::S4 s4obj(sexp_prob);
+	//if ( !s4obj.is( rtypename.c_str() ) ) {
+	//	Rf_error( (std::string("object is not of the type ")+rtypename).c_str() );
+	//}
+	Rcpp::Environment env(s4obj);
+	Rcpp::XPtr<ROPTLIB::Problem> xptr( env.get(".pointer") );
+	ROPTLIB::Problem* prob_ptr = static_cast<ROPTLIB::Problem*> (R_ExternalPtrAddr(xptr));
+
 	Rcpp::traits::input_parameter<Rcpp::StringVector&>::type solverKeys(sexp_solverKeys);
 	Rcpp::traits::input_parameter<Rcpp::NumericVector&>::type solverVals(sexp_solverVals);
 	Rcpp::traits::input_parameter<Rcpp::String&>::type methodName(sexp_methodName);
-	__result = Rcpp::wrap(stiefel_optim(initX, objfun, gradfun, solverKeys, solverVals, methodName));
+	__result = Rcpp::wrap(stiefel_optim(initX, *prob_ptr, solverKeys, solverVals, methodName));
 	return __result;
 END_RCPP
 }
 
-/*
-// gopt
-arma::mat gopt(arma::mat& initX, SEXP sexpobjfun, SEXP sexpgrad);
-RcppExport SEXP roptlib_gopt(SEXP initXSEXP, SEXP sexpobjfunSEXP, SEXP sexpgradSEXP) {
-BEGIN_RCPP
-	Rcpp::RObject __result;
-	Rcpp::RNGScope __rngScope;
-	Rcpp::traits::input_parameter< arma::mat& >::type initX(initXSEXP);
-	Rcpp::traits::input_parameter< SEXP >::type sexpobjfun(sexpobjfunSEXP);
-	Rcpp::traits::input_parameter< SEXP >::type sexpgrad(sexpgradSEXP);
-	__result = Rcpp::wrap(gopt(initX, sexpobjfun, sexpgrad));
-	return __result;
-END_RCPP
-}
-// sopt_rcg
-arma::mat sopt_rcg(arma::mat& initX, SEXP sexpobjfun, SEXP sexpgrad);
-RcppExport SEXP roptlib_sopt_rcg(SEXP initXSEXP, SEXP sexpobjfunSEXP, SEXP sexpgradSEXP) {
-BEGIN_RCPP
-	Rcpp::RObject __result;
-	Rcpp::RNGScope __rngScope;
-	Rcpp::traits::input_parameter< arma::mat& >::type initX(initXSEXP);
-	Rcpp::traits::input_parameter< SEXP >::type sexpobjfun(sexpobjfunSEXP);
-	Rcpp::traits::input_parameter< SEXP >::type sexpgrad(sexpgradSEXP);
-	__result = Rcpp::wrap(sopt_rcg(initX, sexpobjfun, sexpgrad));
-	return __result;
-END_RCPP
-}
-// sopt
-arma::mat sopt(arma::mat& initX, SEXP sexpobjfun, SEXP sexpgrad);
-RcppExport SEXP roptlib_sopt(SEXP initXSEXP, SEXP sexpobjfunSEXP, SEXP sexpgradSEXP) {
-BEGIN_RCPP
-	Rcpp::RObject __result;
-	Rcpp::RNGScope __rngScope;
-	Rcpp::traits::input_parameter< arma::mat& >::type initX(initXSEXP);
-	Rcpp::traits::input_parameter< SEXP >::type sexpobjfun(sexpobjfunSEXP);
-	Rcpp::traits::input_parameter< SEXP >::type sexpgrad(sexpgradSEXP);
-	__result = Rcpp::wrap(sopt(initX, sexpobjfun, sexpgrad));
-	return __result;
-END_RCPP
-}
-// spdopt
-arma::mat spdopt(arma::mat& initX, SEXP sexpobjfun, SEXP sexpgrad);
-RcppExport SEXP roptlib_spdopt(SEXP initXSEXP, SEXP sexpobjfunSEXP, SEXP sexpgradSEXP) {
-BEGIN_RCPP
-	Rcpp::RObject __result;
-	Rcpp::RNGScope __rngScope;
-	Rcpp::traits::input_parameter< arma::mat& >::type initX(initXSEXP);
-	Rcpp::traits::input_parameter< SEXP >::type sexpobjfun(sexpobjfunSEXP);
-	Rcpp::traits::input_parameter< SEXP >::type sexpgrad(sexpgradSEXP);
-	__result = Rcpp::wrap(spdopt(initX, sexpobjfun, sexpgrad));
-	return __result;
-END_RCPP
-}*/
