@@ -4,3 +4,21 @@ o Return other stuff besides the solution, like the achieved tolerance, number
   of iterations, convergence status, etc.
 o Make it possible not to print the verbose information during optimization.
 o Make it possible to use pure R obj and grad functions with the framework.
+
+
+o Use Rcpp Modules to make it easy to write problems in C++ and manipulate
+them in R
+o Implement a base ArmaProblem class, that can translate b/w arma and the
+internal Roptlib representation
+o Every time an R user writes a new C++ problem, they should just be able to
+use arma and not have to worry about the translation to Roptlib classes
+
+For calling the optimizer from R
+1. I implemented a new version of RProblem, constructed from Rcpp::Function's
+2. I added a module so RProblems can be constructed in R
+3. Wrote new version of stiefel_optim that takes inputs from R and makes
+   RProblems. (NOT COMPILING YET)
+4. Then we should be able to construct simple test problems and run from R
+
+o I think we should keep the actual Roptlib code separate from our code,
+and build from the headers/library rather than the source directly.
