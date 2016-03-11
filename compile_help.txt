@@ -1,5 +1,0 @@
-compileAttributes('roptlib')
-
-R CMD build roptlib
-
-install.packages('<path to roptlib>/roptlib_1.0.tar.gz', repos = NULL, type = "source")
