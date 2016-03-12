@@ -25,9 +25,8 @@ prob$gradRFun(X0)	# Test the grad fn
 
 solver.parms <- list(
 	isconvex = 1,
-	DEBUG = 1,
+	DEBUG = 0,
 	Tolerance = 1e-4,
 	Max_Iteration = 1000)
-res <- stiefel.optim(X0, prob, solver.parms = solver.parms, method = "RTRSR1")
-# res <- stiefel.optim(X0, prob, solver.parms = solver.parms, method = "RTRSD")
+res <- stiefel.optim(X0, prob, method = "RTRSR1", solver.parms = solver.parms, verbose = TRUE)
 print(res)

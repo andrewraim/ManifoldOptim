@@ -1,21 +1,17 @@
 *** Wish list ***
 
 MAJOR
-o Implement a base ArmaProblem class, that can translate b/w arma and the
-  internal Roptlib representation. This would be for package authors. Maybe
-  use Rcpp Modules to make it easy to manipulate C++ problems from R.
 o Keep Sean's original idea, where we can quickly use sourceCpp to set up
   a C++ problem, without having to make a new package. This might be doable
   without making things global.
+o Let user pass in "EucHessianEta" along with the Problem. I think this lets
+  the user code the Hessian, but I'm not exactly sure what it represents.
 
 MINOR
 o Create a *_optim function for each manifold of interest: grassmann, sphere,
   spd, etc
-o Write a SolverFactory class, to make it easy to switch between solvers
-  within an *_optim function
-o Make it possible not to print the verbose info after optimization.
-o Write functions to convert b/w arma:mat or NumericMatrix and ROPTLIB
-  Variables.
+o Write conversion functions to go b/w arma:mat or NumericMatrix and ROPTLIB
+  Variables easily.
 
 Keep the actual roptlib code separate from our code, and build from the
 headers/library rather than the source directly.

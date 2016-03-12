@@ -9,7 +9,7 @@ brockett <- function() {
 	.Call('roptlib_brockett', PACKAGE = 'roptlib')
 }
 
-stiefel.optim <- function(X0, prob, solver.parms, method = NULL, H0 = NULL) {
+stiefel.optim <- function(X0, prob, method = NULL, solver.parms, H0 = NULL, verbose = FALSE) {
 	# TBD: Make sure that solver.parms is a map from strings to numerics
 	
 	# These integers should match the SolverType enum in SolverFactory.h
@@ -35,11 +35,23 @@ stiefel.optim <- function(X0, prob, solver.parms, method = NULL, H0 = NULL) {
 		H0 <- matrix(0, 0, 0)
 	}
 	
-	.Call('roptlib_stiefel_optim', PACKAGE = 'roptlib', X0, H0, prob,
-		names(solver.parms), unlist(solver.parms), method.num)
+	res <- .Call('roptlib_stiefel_optim', PACKAGE = 'roptlib', X0, H0, prob,
+		names(solver.parms), unlist(solver.parms), method.num, verbose)
+	class(res) <- "Roptim"
+	return(res)
+}
+
+print.Roptim <- function(x)
+{
+	cat("fval:", x$fval, "\n")
+	cat("elapsed:", x$elapsed, "\n")
+	cat("iter:", x$iter, "\n")
+	cat("num.obj.eval:", x$num.obj.eval, "\n")
+	cat("num.grad.eval:", x$num.grad.eval, "\n")
+	cat("normgf:", x$normgf, "\n")
+	cat("normgfgf0:", x$normgfgf0, "\n")
 }
 
 .onLoad <- function(libname, pkgname) {
 	loadRcppModules()
 }
-
