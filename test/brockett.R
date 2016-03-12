@@ -29,4 +29,5 @@ solver.parms <- list(
 	Tolerance = 1e-4,
 	Max_Iteration = 1000)
 res <- stiefel.optim(X0, prob, solver.parms = solver.parms, method = "RTRSR1")
+# res <- stiefel.optim(X0, prob, solver.parms = solver.parms, method = "RTRSD")
 print(res)

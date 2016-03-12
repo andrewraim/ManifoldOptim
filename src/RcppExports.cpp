@@ -37,9 +37,9 @@ END_RCPP
 //	rcpp-modules-passing-object-pointer-back-to-c
 Rcpp::List stiefel_optim(const arma::mat& initX, 
 	ROPTLIB::Problem& prob, const Rcpp::StringVector& solverKeys,
-	const Rcpp::NumericVector& solverVals, const Rcpp::String& methodName);
+	const Rcpp::NumericVector& solverVals, int method);
 RcppExport SEXP roptlib_stiefel_optim(SEXP sexp_initX, SEXP sexp_prob,
-	SEXP sexp_solverKeys, SEXP sexp_solverVals, SEXP sexp_methodName) {
+	SEXP sexp_solverKeys, SEXP sexp_solverVals, SEXP sexp_method) {
 BEGIN_RCPP
 	Rcpp::RObject __result;
 	Rcpp::RNGScope __rngScope;
@@ -56,8 +56,8 @@ BEGIN_RCPP
 
 	Rcpp::traits::input_parameter<Rcpp::StringVector&>::type solverKeys(sexp_solverKeys);
 	Rcpp::traits::input_parameter<Rcpp::NumericVector&>::type solverVals(sexp_solverVals);
-	Rcpp::traits::input_parameter<Rcpp::String&>::type methodName(sexp_methodName);
-	__result = Rcpp::wrap(stiefel_optim(initX, *prob_ptr, solverKeys, solverVals, methodName));
+	Rcpp::traits::input_parameter<int>::type method(sexp_method);
+	__result = Rcpp::wrap(stiefel_optim(initX, *prob_ptr, solverKeys, solverVals, method));
 	return __result;
 END_RCPP
 }
