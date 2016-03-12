@@ -26,4 +26,3 @@ solver.parms <- list(
 	Max_Iteration = 1000)
 res <- stiefel.optim(X0, prob, method = "RTRSR1", solver.parms = solver.parms, verbose = TRUE)
 print(res)
-
