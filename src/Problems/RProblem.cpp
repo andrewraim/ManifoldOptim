@@ -51,15 +51,11 @@ void RProblem::EucGrad(Variable *x, Vector *egf) const
 	Rcpp::NumericMatrix G = _gradRFun(X);
 
 	// convert back to an roptlib variable
-
-	// Variable* grad_ropt_ptr = x->ConstructEmpty();
 	for (integer i = 0; i < G.nrow(); ++i) {
 		for (integer j = 0; j < G.ncol(); ++j) {
 			egf_d[COLM(i, j, G.nrow())] = G(i,j);
 		}
 	}
-	// grad_ropt_ptr->CopyTo(egf);
-	// delete grad_ropt_ptr;
 }
 
 };
@@ -68,8 +64,6 @@ void RProblem::EucGrad(Variable *x, Vector *egf) const
 RCPP_MODULE(roptlib_module) {
 	class_<RProblem>("RProblem")
 	.constructor<Function,Function>()
-	// .method("f", &RProblem::f)
-	// .method("EucGrad", &RProblem::EucGrad)
 	.field_readonly("objRFun", &RProblem::_objRFun)
 	.field_readonly("gradRFun", &RProblem::_gradRFun)
 	;
