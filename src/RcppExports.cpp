@@ -35,15 +35,16 @@ END_RCPP
 // suggested in a thread:
 // See: http://rcpp-devel.r-forge.r-project.narkive.com/5MzKnjRd/
 //	rcpp-modules-passing-object-pointer-back-to-c
-Rcpp::List stiefel_optim(const arma::mat& initX, 
+Rcpp::List stiefel_optim(const arma::mat& initX, const arma::mat& initH, 
 	ROPTLIB::Problem& prob, const Rcpp::StringVector& solverKeys,
 	const Rcpp::NumericVector& solverVals, int method);
-RcppExport SEXP roptlib_stiefel_optim(SEXP sexp_initX, SEXP sexp_prob,
-	SEXP sexp_solverKeys, SEXP sexp_solverVals, SEXP sexp_method) {
+RcppExport SEXP roptlib_stiefel_optim(SEXP sexp_initX, SEXP sexp_initH,
+	SEXP sexp_prob, SEXP sexp_solverKeys, SEXP sexp_solverVals, SEXP sexp_method) {
 BEGIN_RCPP
 	Rcpp::RObject __result;
 	Rcpp::RNGScope __rngScope;
 	Rcpp::traits::input_parameter<const arma::mat&>::type initX(sexp_initX);
+	Rcpp::traits::input_parameter<const arma::mat&>::type initH(sexp_initH);
 
 	std::string rtypename("Problem");
 	Rcpp::S4 s4obj(sexp_prob);
@@ -57,7 +58,7 @@ BEGIN_RCPP
 	Rcpp::traits::input_parameter<Rcpp::StringVector&>::type solverKeys(sexp_solverKeys);
 	Rcpp::traits::input_parameter<Rcpp::NumericVector&>::type solverVals(sexp_solverVals);
 	Rcpp::traits::input_parameter<int>::type method(sexp_method);
-	__result = Rcpp::wrap(stiefel_optim(initX, *prob_ptr, solverKeys, solverVals, method));
+	__result = Rcpp::wrap(stiefel_optim(initX, initH, *prob_ptr, solverKeys, solverVals, method));
 	return __result;
 END_RCPP
 }

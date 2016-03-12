@@ -1,12 +1,7 @@
 #include "SolverFactory.h"
 
-//namespace ROPTLIB
-//{
-
-// void SolverFactory::GetSolver(SolverType s, const Problem& prob,
-//	const Variable& X_init, LinearOPE& H_init, Solvers* solver)
 Solvers* SolverFactory::GetSolver(SolverType s, const Problem& prob,
-	const Variable& X_init)
+	const Variable& X_init, LinearOPE& H_init)
 {
 	Solvers* solver;
 
@@ -22,12 +17,10 @@ Solvers* SolverFactory::GetSolver(SolverType s, const Problem& prob,
 		//	solver = new MRankAdaptive(&prob, &X_init, Solvers *inSolver);
 		//	break;
 		case RBFGS_Type:
-			// solver = static_cast<Solvers*>(new RBFGS(&prob, &X_init, &H_init));
-			solver = static_cast<Solvers*>(new RBFGS(&prob, &X_init, nullptr));
+			solver = static_cast<Solvers*>(new RBFGS(&prob, &X_init, &H_init));
 			break;
 		case RBroydenFamily_Type:
-			// solver = static_cast<Solvers*>(new RBroydenFamily(&prob, &X_init, &H_init));
-			solver = static_cast<Solvers*>(new RBroydenFamily(&prob, &X_init, nullptr));
+			solver = static_cast<Solvers*>(new RBroydenFamily(&prob, &X_init, &H_init));
 			break;
 		case RCG_Type:
 			solver = static_cast<Solvers*>(new RCG(&prob, &X_init));
@@ -45,12 +38,10 @@ Solvers* SolverFactory::GetSolver(SolverType s, const Problem& prob,
 			solver = static_cast<Solvers*>(new RTRSD(&prob, &X_init));
 			break;
 		case RTRSR1_Type:
-			// solver = static_cast<Solvers*>(new RTRSR1(&prob, &X_init, &H_init));
-			solver = static_cast<Solvers*>(new RTRSR1(&prob, &X_init, nullptr));
+			solver = static_cast<Solvers*>(new RTRSR1(&prob, &X_init, &H_init));
 			break;
 		case RWRBFGS_Type:
-			// solver = static_cast<Solvers*>(new RWRBFGS(&prob, &X_init, &H_init));
-			solver = static_cast<Solvers*>(new RWRBFGS(&prob, &X_init, nullptr));
+			solver = static_cast<Solvers*>(new RWRBFGS(&prob, &X_init, &H_init));
 			break;
 		default:
 			solver = nullptr;
@@ -58,5 +49,3 @@ Solvers* SolverFactory::GetSolver(SolverType s, const Problem& prob,
 
 	return solver;
 }
-
-//}

@@ -9,7 +9,7 @@ brockett <- function() {
 	.Call('roptlib_brockett', PACKAGE = 'roptlib')
 }
 
-stiefel.optim <- function(X0, prob, solver.parms, method = NULL) {
+stiefel.optim <- function(X0, prob, solver.parms, method = NULL, H0 = NULL) {
 	# TBD: Make sure that solver.parms is a map from strings to numerics
 	
 	# These integers should match the SolverType enum in SolverFactory.h
@@ -31,7 +31,11 @@ stiefel.optim <- function(X0, prob, solver.parms, method = NULL) {
 		stop("Invalid method specified")
 	}
 	
-	.Call('roptlib_stiefel_optim', PACKAGE = 'roptlib', X0, prob,
+	if (is.null(H0)) {
+		H0 <- matrix(0, 0, 0)
+	}
+	
+	.Call('roptlib_stiefel_optim', PACKAGE = 'roptlib', X0, H0, prob,
 		names(solver.parms), unlist(solver.parms), method.num)
 }
 

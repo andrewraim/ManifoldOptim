@@ -16,12 +16,7 @@
 #include "Problems/Problem.h"
 #include "def.h"
 
-// using namespace arma; 
-// using namespace Rcpp;
 using namespace ROPTLIB;
-
-//namespace ROPTLIB
-//{
 
 enum SolverType
 {
@@ -36,19 +31,15 @@ enum SolverType
 	RTRSD_Type = 9,
 	RTRSR1_Type = 10,
 	RWRBFGS_Type = 11
-	// MRankAdaptive,		// This one takes an extra input
+	// MRankAdaptive = 12,		// TBD: This one takes an extra input
 };
 
 class SolverFactory
 {
 public:
-	// static void GetSolver(SolverType s, const Problem& prob,
-	//	const Variable& X_init, LinearOPE& H_init, Solvers* solver);
 	static Solvers* GetSolver(SolverType s, const Problem& prob,
-		const Variable& X_init);
+		const Variable& X_init, LinearOPE& H_init);
 };
-
-//};
 
 #endif
 
