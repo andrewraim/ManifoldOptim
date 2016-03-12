@@ -1,9 +1,8 @@
 *** Wish list ***
 
 MAJOR
-o Keep Sean's original idea, where we can quickly use sourceCpp to set up
-  a C++ problem, without having to make a new package. This might be doable
-  without making things global.
+o Find a way to set up new C++ problems without rebuilding the package. Sean's
+  original organization allowed us to do this.
 o Let user pass in "EucHessianEta" along with the Problem. I think this lets
   the user code the Hessian, but I'm not exactly sure what it represents.
 
@@ -12,8 +11,12 @@ o Create a *_optim function for each manifold of interest: grassmann, sphere,
   spd, etc
 o Write conversion functions to go b/w arma:mat or NumericMatrix and ROPTLIB
   Variables easily.
+o Once the spd.optim function is set up, write a test problem
 
 Keep the actual roptlib code separate from our code, and build from the
 headers/library rather than the source directly.
 o Looks like roptlib doesn't come with build stuff, except via MEX file. We
   may have to add Makefiles to make this more manageable.
+
+
+
