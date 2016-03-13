@@ -2,6 +2,8 @@ library(Rcpp)
 library(RcppArmadillo)
 library(roptlib)
 
+source("util.R")
+
 set.seed(1234)
 
 p <- 5
