@@ -5,9 +5,6 @@
  */
 #include "ArmaProblem.h"
 
-namespace ROPTLIB
-{
-
 /* 
 ArmaProblem::ArmaProblem(objFuncPtr objfun, gradFuncPtr grad, int manifold_type){
 	this->objfun = objfun;
@@ -70,6 +67,4 @@ void ArmaProblem::EucGrad(Variable *x, Vector *egf) const
 
 	CopyFrom(egf, G);
 }
-
-};
 

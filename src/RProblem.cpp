@@ -5,8 +5,6 @@
  */
 #include "RProblem.h"
 
-namespace ROPTLIB{
-
 RProblem::RProblem(const Rcpp::Function& objRFun, const Rcpp::Function& gradRFun)
 : _objRFun(objRFun), _gradRFun(gradRFun), Problem()
 {
@@ -19,7 +17,7 @@ double RProblem::f(Variable *x) const
 	size_t p = x->Getsize()[1];
 
 	//const double *xx_d = x->ObtainReadData();
-	//Rcpp::NumericMatrix X(n,p);
+	Rcpp::NumericMatrix X(n,p);
 	//for (integer i = 0; i < n; ++i) {
 	//	for (integer j = 0; j < p; ++j) {
 	//		X(i,j) = xx_d[COLM(i, j, n)];
@@ -38,7 +36,7 @@ void RProblem::EucGrad(Variable *x, Vector *egf) const
 	size_t p = x->Getsize()[1];
 
 	//const double *xx_d = x->ObtainReadData();
-	//Rcpp::NumericMatrix X(n,p);
+	Rcpp::NumericMatrix X(n,p);
 	//for (integer i = 0; i < n; ++i) {
 	//	for (integer j = 0; j < p; ++j) {
 	//		X(i,j) = xx_d[COLM(i, j, n)];
@@ -57,9 +55,6 @@ void RProblem::EucGrad(Variable *x, Vector *egf) const
 	//}
 	CopyFrom(egf, G);
 }
-
-};
-
 
 RCPP_MODULE(roptlib_module) {
 	class_<RProblem>("RProblem")

@@ -11,31 +11,28 @@ using namespace Rcpp;
 using namespace ROPTLIB;
 using namespace arma;
 
-namespace ROPTLIB
+class ArmaProblemBrockett : public ArmaProblem
 {
-	class ArmaProblemBrockett : public ArmaProblem
+public:
+	ArmaProblemBrockett(const arma::mat& B, const arma::mat& D)
+	: _B(B), _D(D)
+	{ }
+
+	virtual ~ArmaProblemBrockett() { }
+
+	double f(const arma::mat& X) const
 	{
-	public:
-		ArmaProblemBrockett(const arma::mat& B, const arma::mat& D)
-		: _B(B), _D(D)
-		{ }
+		return arma::trace(X.t() * _B * X * _D);
+	}
 
-		virtual ~ArmaProblemBrockett() { }
+	arma::mat EucGrad(const arma::mat& X) const
+	{
+		return 2 * _B * X * _D;
+	}
 
-		double f(const arma::mat& X) const
-		{
-			return arma::trace(X.t() * _B * X * _D);
-		}
-
-		arma::mat EucGrad(const arma::mat& X) const
-		{
-			return 2 * _B * X * _D;
-		}
-
-	private:
-		arma::mat _B;
-		arma::mat _D;
-	};
+private:
+	arma::mat _B;
+	arma::mat _D;
 };
 
 RCPP_MODULE(Brockett_module) {

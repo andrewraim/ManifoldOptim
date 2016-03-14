@@ -26,3 +26,29 @@ void CopyFrom(arma::mat& x, const SmartSpace* s)
 	}
 }
 
+void CopyFrom(SmartSpace* s, const NumericMatrix& x)
+{
+	size_t n = x.nrow();
+	size_t p = x.ncol();
+
+	double* sptr = s->ObtainWriteEntireData();
+	for (integer i = 0; i < n; ++i) {
+		for (integer j = 0; j < p; ++j) {
+			sptr[COLM(i, j, n)] = x(i,j);
+		}
+	}
+}
+
+void CopyFrom(NumericMatrix& x, const SmartSpace* s)
+{
+	size_t n = x.nrow();
+	size_t p = x.ncol();
+
+	const double* sptr = s->ObtainReadData();
+	for (integer i = 0; i < n; ++i) {
+		for (integer j = 0; j < p; ++j) {
+			x(i,j) = sptr[COLM(i, j, n)];
+		}
+	}
+}
+

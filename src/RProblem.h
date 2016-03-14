@@ -1,8 +1,8 @@
 #ifndef R_PROBLEM_H
 #define R_PROBLEM_H
 
-//#include <RcppArmadillo.h>
-#include <Rcpp.h>
+#include <RcppArmadillo.h>
+//#include <Rcpp.h>
 #include "Problems/Problem.h"
 #include "Util.h"
 #include <cstring>
@@ -12,9 +12,6 @@
 
 using namespace Rcpp;
 using namespace ROPTLIB;
-
-namespace ROPTLIB
-{
 
 class RProblem : public Problem
 {
@@ -30,8 +27,6 @@ public:
 //private:
 	Rcpp::Function _objRFun;
 	Rcpp::Function _gradRFun;
-};
-
 };
 
 /*

@@ -9,7 +9,7 @@
 // [[Rcpp::depends(RcppArmadillo)]]
 #include <RcppArmadillo.h>
 // #include <arma.h>
-#include "Problem.h"
+#include "Problems/Problem.h"
 #include "Util.h"
 #include <cstring>
 #include <def.h>
@@ -20,8 +20,6 @@
 // gradient functions
 // typedef arma::mat (*gradFuncPtr)(const arma::mat& x);
 // typedef double (*objFuncPtr)(const arma::mat& x);
-
-namespace ROPTLIB{
 
 class ArmaProblem : public Problem {
 
@@ -45,6 +43,5 @@ protected:
 //	gradFuncPtr grad;
 //	int manifold_type;
 };
-}
 
 #endif
