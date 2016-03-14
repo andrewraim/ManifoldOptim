@@ -3,7 +3,8 @@
 
 //#include <RcppArmadillo.h>
 #include <Rcpp.h>
-#include "Problem.h"
+#include "Problems/Problem.h"
+#include "Util.h"
 #include <cstring>
 #include <def.h>
 #include <assert.h>

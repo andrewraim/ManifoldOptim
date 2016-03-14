@@ -14,48 +14,48 @@ RProblem::RProblem(const Rcpp::Function& objRFun, const Rcpp::Function& gradRFun
 
 double RProblem::f(Variable *x) const
 {
-	// access memory where matrices are stored	
-	const double *xx_d = x->ObtainReadData();
-
 	// access the size of this matrix (n by p)
 	size_t n = x->Getsize()[0];
 	size_t p = x->Getsize()[1];
 
-	Rcpp::NumericMatrix X(n,p);
-	for (integer i = 0; i < n; ++i) {
-		for (integer j = 0; j < p; ++j) {
-			X(i,j) = xx_d[COLM(i, j, n)];
-		}
-	}
+	//const double *xx_d = x->ObtainReadData();
+	//Rcpp::NumericMatrix X(n,p);
+	//for (integer i = 0; i < n; ++i) {
+	//	for (integer j = 0; j < p; ++j) {
+	//		X(i,j) = xx_d[COLM(i, j, n)];
+	//	}
+	//}
+
+	CopyFrom(X, x);
 
 	return Rcpp::as<double>(_objRFun(X));
 }
 
 void RProblem::EucGrad(Variable *x, Vector *egf) const
 {
-	// access memory where matrices are stored
-	const double *xx_d = x->ObtainReadData();
-	double *egf_d = egf->ObtainWriteEntireData();
-
 	// access the size of this matrix (n by p)
 	size_t n = x->Getsize()[0];
 	size_t p = x->Getsize()[1];
 
-	Rcpp::NumericMatrix X(n,p);
-	for (integer i = 0; i < n; ++i) {
-		for (integer j = 0; j < p; ++j) {
-			X(i,j) = xx_d[COLM(i, j, n)];
-		}
-	}
+	//const double *xx_d = x->ObtainReadData();
+	//Rcpp::NumericMatrix X(n,p);
+	//for (integer i = 0; i < n; ++i) {
+	//	for (integer j = 0; j < p; ++j) {
+	//		X(i,j) = xx_d[COLM(i, j, n)];
+	//	}
+	//}
+	CopyFrom(X, x);
 
 	Rcpp::NumericMatrix G = _gradRFun(X);
 
 	// convert back to an roptlib variable
-	for (integer i = 0; i < G.nrow(); ++i) {
-		for (integer j = 0; j < G.ncol(); ++j) {
-			egf_d[COLM(i, j, G.nrow())] = G(i,j);
-		}
-	}
+	//double *egf_d = egf->ObtainWriteEntireData();
+	//for (integer i = 0; i < G.nrow(); ++i) {
+	//	for (integer j = 0; j < G.ncol(); ++j) {
+	//		egf_d[COLM(i, j, G.nrow())] = G(i,j);
+	//	}
+	//}
+	CopyFrom(egf, G);
 }
 
 };

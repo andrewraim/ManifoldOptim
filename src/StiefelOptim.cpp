@@ -13,26 +13,13 @@ Rcpp::List stiefel_optim(const arma::mat& initX, const arma::mat& initH,
 
 	// Initial X
 	StieVariable StieX(n, p);
-	//double *StieXptr = StieX.ObtainWriteEntireData();
-	//for (integer i = 0; i < n; ++i) {
-	//	for (integer j = 0; j < p; ++j) {
-	//		StieXptr[COLM(i, j, n)] = initX(i,j);
-	//	}
-	//}
-	CopyTo(&StieX, initX);
+	CopyFrom(&StieX, initX);
 
 	// Initial H
 	LinearOPE* linearOPE = nullptr;
 	if (initH.n_rows > 0 && initH.n_cols > 0) {
 		linearOPE = new LinearOPE(n);
-
-		//double* StieHptr = linearOPE->ObtainWriteEntireData();
-		//for (integer i = 0; i < n; ++i) {
-		//	for (integer j = 0; j < n; ++j) {
-		//		StieHptr[COLM(i, j, n)] = initH(i,j);
-		//	}
-		//}
-		CopyTo(linearOPE, initH);
+		CopyFrom(linearOPE, initH);
 	}
 
 	// Set up params for solver
@@ -64,15 +51,8 @@ Rcpp::List stiefel_optim(const arma::mat& initX, const arma::mat& initH,
 
 	// return the result
 	const Variable *xopt = solver->GetXopt();
-
-	//const double *xoptptr = xopt->ObtainReadData();
 	arma::mat X(n, p);
-	//for (integer i = 0; i < n; ++i) {
-	//	for (integer j = 0; j < p; ++j) {
-	//		X(i, j) = xoptptr[COLM(i, j, n)];
-	//	}
-	//}
-	CopyTo(X, xopt);
+	CopyFrom(X, xopt);
 
 	List ret = List::create(Named("X", X),
 		Named("fval", solver->Getfinalfun()),

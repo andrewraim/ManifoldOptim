@@ -10,6 +10,7 @@
 #include <RcppArmadillo.h>
 // #include <arma.h>
 #include "Problem.h"
+#include "Util.h"
 #include <cstring>
 #include <def.h>
 #include <assert.h>

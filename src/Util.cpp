@@ -1,6 +1,6 @@
 #include "Util.h"
 
-void CopyTo(SmartSpace* s, const arma::mat& x)
+void CopyFrom(SmartSpace* s, const arma::mat& x)
 {
 	size_t n = x.n_rows;
 	size_t p = x.n_cols;
@@ -13,7 +13,7 @@ void CopyTo(SmartSpace* s, const arma::mat& x)
 	}
 }
 
-void CopyTo(arma::mat& x, const SmartSpace* s)
+void CopyFrom(arma::mat& x, const SmartSpace* s)
 {
 	size_t n = x.n_rows;
 	size_t p = x.n_cols;

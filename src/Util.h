@@ -10,7 +10,7 @@ using namespace arma;
 // using namespace Rcpp;
 using namespace ROPTLIB;
 
-void CopyTo(SmartSpace* s, const arma::mat& x);
-void CopyTo(arma::mat& x, const SmartSpace* s);
+void CopyFrom(SmartSpace* s, const arma::mat& x);
+void CopyFrom(arma::mat& x, const SmartSpace* s);
 
 #endif
