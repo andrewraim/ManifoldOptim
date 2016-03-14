@@ -1,5 +1,5 @@
-#ifndef SOLVER_FACTORY_OPTIM
-#define SOLVER_FACTORY_OPTIM
+#ifndef SOLVER_FACTORY_H
+#define SOLVER_FACTORY_H
 
 #include "Solvers/Solvers.h"
 #include "Solvers/LRBFGS.h"

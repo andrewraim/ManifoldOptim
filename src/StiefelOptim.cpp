@@ -1,34 +1,8 @@
-#include "stiefel_optim.h"
+#include "StiefelOptim.h"
 
 // How can we read a Problem object, originally created in C++ via Rcpp module,
 // back into C++?
 // See: http://rcpp-devel.r-forge.r-project.narkive.com/5MzKnjRd/rcpp-modules-passing-object-pointer-back-to-c
-
-void CopyTo(SmartSpace* s, const arma::mat& x)
-{
-	size_t n = x.n_rows;
-	size_t p = x.n_cols;
-
-	double* sptr = s->ObtainWriteEntireData();
-	for (integer i = 0; i < n; ++i) {
-		for (integer j = 0; j < p; ++j) {
-			sptr[COLM(i, j, n)] = x(i,j);
-		}
-	}
-}
-
-void CopyTo(arma::mat& x, const SmartSpace* s)
-{
-	size_t n = x.n_rows;
-	size_t p = x.n_cols;
-
-	const double* sptr = s->ObtainReadData();
-	for (integer i = 0; i < n; ++i) {
-		for (integer j = 0; j < p; ++j) {
-			x(i,j) = sptr[COLM(i, j, n)];
-		}
-	}
-}
 
 Rcpp::List stiefel_optim(const arma::mat& initX, const arma::mat& initH,
 	Problem& prob, const Rcpp::StringVector& solverKeys,

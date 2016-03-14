@@ -1,0 +1,28 @@
+#include "Util.h"
+
+void CopyTo(SmartSpace* s, const arma::mat& x)
+{
+	size_t n = x.n_rows;
+	size_t p = x.n_cols;
+
+	double* sptr = s->ObtainWriteEntireData();
+	for (integer i = 0; i < n; ++i) {
+		for (integer j = 0; j < p; ++j) {
+			sptr[COLM(i, j, n)] = x(i,j);
+		}
+	}
+}
+
+void CopyTo(arma::mat& x, const SmartSpace* s)
+{
+	size_t n = x.n_rows;
+	size_t p = x.n_cols;
+
+	const double* sptr = s->ObtainReadData();
+	for (integer i = 0; i < n; ++i) {
+		for (integer j = 0; j < p; ++j) {
+			x(i,j) = sptr[COLM(i, j, n)];
+		}
+	}
+}
+

@@ -1,5 +1,5 @@
-#ifndef STIEFEL_OPTIM
-#define STIEFEL_OPTIM
+#ifndef STIEFEL_OPTIM_H
+#define STIEFEL_OPTIM_H
 
 // [[Rcpp::depends(RcppArmadillo)]]
 #include <RcppArmadillo.h>
@@ -7,6 +7,7 @@
 #include "StieVector.h"
 #include "StieVariable.h"
 #include "Stiefel.h"
+#include "Util.h"
 #include "def.h"
 
 using namespace arma; 
