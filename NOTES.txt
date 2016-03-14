@@ -5,13 +5,19 @@ o Find a way to set up new C++ problems without rebuilding the package. Sean's
   original organization allowed us to do this.
 o Let user pass in "EucHessianEta" along with the Problem. I think this lets
   the user code the Hessian, but I'm not exactly sure what it represents.
+o Use numerical differentiation as default to compute gradient and hessian
+  if none are specified. Sean is looking into this. (Note: Make sure Wen isn't
+  already doing it internally).
+o Allow selection of different manifolds through R. First thought was to
+  have stifel.optim, grassmann.optim, etc. But many real SDR problems will
+  probably need the ProductManifold type to cover multiple parameters. To
+  suppoert this, see how Wen did it in the Mex interface - he takes either
+  a single Manifold specification or a list of them as input.
+
 
 MINOR
-o Create a *_optim function for each manifold of interest: grassmann, sphere,
-  spd, etc
-o Write conversion functions to go b/w arma:mat or NumericMatrix and ROPTLIB
-  Variables easily.
-o Once the spd.optim function is set up, write a test problem
+o Write a test problem for SPD manifold. Try estimation of a covariance
+  matrix with MVN data.
 
 Keep the actual roptlib code separate from our code, and build from the
 headers/library rather than the source directly.
