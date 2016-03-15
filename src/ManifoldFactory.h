@@ -3,6 +3,7 @@
 
 #include "Util.h"
 #include "Rcpp.h"
+#include "Manifolds/Manifold.h"
 #include "Manifolds/Stiefel/Stiefel.h"
 #include "Manifolds/Sphere/Sphere.h"
 #include "Manifolds/ProductManifold.h"

@@ -1,4 +1,6 @@
-Manifold* GetManifold(const std::string name, integer n, integer m, integer p)
+#include "ManifoldFactory.h"
+
+Manifold* ManifoldFactory::GetManifold(const std::string& name, integer n, integer m, integer p)
 {
 	if (name == "Euclidean") {
 		return new Euclidean(n, m);

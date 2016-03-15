@@ -1,4 +1,6 @@
-Element* GetVariable(const std::string& name, integer n, integer m, integer p)
+#include "VariableFactory.h"
+
+Element* VariableFactory::GetVariable(const std::string& name, integer n, integer m, integer p)
 {
 	if (name == "Euclidean") {
 		return new EucVariable(n, m);
@@ -17,7 +19,8 @@ Element* GetVariable(const std::string& name, integer n, integer m, integer p)
 	} else if (name == "SPDManifold") {
 		return new SPDVariable(n);
 	} else if (name == "CpxNStQOrth") {
-		return new CSOVariable(n, p);
+		throw ManifoldOptimException("CSOVariable type is not implemented in this library");
+		// return new CSOVariable(n, p);
 	} else if (name == "Grassmann") {
 		return new GrassVariable(n, p);
 	} else {
