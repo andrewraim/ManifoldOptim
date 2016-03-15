@@ -19,7 +19,7 @@ Element* VariableFactory::GetVariable(const std::string& name, integer n, intege
 	} else if (name == "SPDManifold") {
 		return new SPDVariable(n);
 	} else if (name == "CpxNStQOrth") {
-		throw ManifoldOptimException("CSOVariable type is not implemented in this library");
+		throw ManifoldOptimException("CSOVariable type is not currently implemented");
 		// return new CSOVariable(n, p);
 	} else if (name == "Grassmann") {
 		return new GrassVariable(n, p);

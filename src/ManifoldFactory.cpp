@@ -19,7 +19,8 @@ Manifold* ManifoldFactory::GetManifold(const std::string& name, integer n, integ
 	} else if (name == "SPDManifold") {
 		return new SPDManifold(n);
 	} else if (name == "CpxNStQOrth") {
-		return new CpxNStQOrth(n, p);
+		throw ManifoldOptimException("CpxNStQOrth Manifold type is not currently implemented");
+		// return new CpxNStQOrth(n, p);
 	} else if (name == "Grassmann") {
 		return new Grassmann(n, p);
 	} else {
