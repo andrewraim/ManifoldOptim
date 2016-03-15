@@ -23,7 +23,7 @@ g <- function(x) {
 	2 * B %*% X %*% D
 }
 
-# Take the problem above (defined in R) and make a Problem for it
+# Take the problem above (defined in R) and make a Problem object for it.
 # The Problem can be passed to the optimizer in C++
 mod <- Module("roptlib_module", PACKAGE = "roptlib")
 prob <- new(mod$RProblem, f, g)
@@ -31,7 +31,7 @@ prob <- new(mod$RProblem, f, g)
 X0 <- orthonorm(matrix(rnorm(n*p), nrow=n, ncol=p))
 x0 <- as.numeric(X0)
 prob$objFun(x0)			# Test the obj fn
-head(prob$gradFun(x0))		# Test the grad fn
+head(prob$gradFun(x0))	# Test the grad fn
 
 mani.params <- list(
 	IsCheckParams = 1
@@ -55,7 +55,7 @@ mani.defn[[1]] <- list(
 	ParamSet = 1
 )
 
-res <- manifold.optim(X0 = NULL, prob, method = "RTRSR1", mani.defn = mani.defn,
+res <- manifold.optim(x0, prob, method = "RTRSR1", mani.defn = mani.defn,
 	mani.params = mani.params, solver.params = solver.params)
 print(res)
 head(tx(res$xopt))
