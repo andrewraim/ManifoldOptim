@@ -1,6 +1,5 @@
 #include "ManifoldOptim.h"
 
-// void ManifoldOptim(int &nlhs, mxArray ** &plhs, int &nrhs, const mxArray ** &prhs)
 Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 	Problem& prob, 
 	const Rcpp::List& maniDefn,

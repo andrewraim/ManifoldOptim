@@ -3,7 +3,7 @@
 
 #include <RcppArmadillo.h>
 #include <Rcpp.h>
-#include <Problem.h>
+#include "Problems/Problem.h"
 
 using namespace Rcpp;
 
@@ -61,6 +61,38 @@ BEGIN_RCPP
 	Rcpp::traits::input_parameter<int>::type method(sexp_method);
 	Rcpp::traits::input_parameter<bool>::type verbose(sexp_verbose);
 	__result = Rcpp::wrap(stiefel_optim(initX, initH, *prob_ptr, solverKeys, solverVals, method, verbose));
+	return __result;
+END_RCPP
+}
+
+
+
+Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
+	ROPTLIB::Problem& prob, const Rcpp::List& maniDefn, const Rcpp::List& maniParams,
+	const Rcpp::List& solverParams, int method, bool hasHHR, bool verbose);
+RcppExport SEXP manifold_optim(SEXP sexp_initX, SEXP sexp_initH,
+    SEXP sexp_prob, SEXP sexp_maniDefn, SEXP sexp_maniParams,
+	SEXP sexp_solverParams, SEXP sexp_method, SEXP sexp_hasHHR,
+    SEXP sexp_verbose) {
+BEGIN_RCPP
+	Rcpp::RObject __result;
+	Rcpp::RNGScope __rngScope;
+	Rcpp::traits::input_parameter<const arma::mat&>::type initX(sexp_initX);
+	Rcpp::traits::input_parameter<const arma::mat&>::type initH(sexp_initH);
+
+	std::string rtypename("Problem");
+	Rcpp::S4 s4obj(sexp_prob);
+	Rcpp::Environment env(s4obj);
+	Rcpp::XPtr<ROPTLIB::Problem> xptr( env.get(".pointer") );
+	ROPTLIB::Problem* prob_ptr = static_cast<ROPTLIB::Problem*> (R_ExternalPtrAddr(xptr));
+
+	Rcpp::traits::input_parameter<const List&>::type maniDefn(sexp_maniDefn);
+	Rcpp::traits::input_parameter<const List&>::type maniParams(sexp_maniParams);
+	Rcpp::traits::input_parameter<const List&>::type solverParams(sexp_solverParams);
+	Rcpp::traits::input_parameter<int>::type method(sexp_method);
+	Rcpp::traits::input_parameter<bool>::type hasHHR(sexp_hasHHR);
+	Rcpp::traits::input_parameter<bool>::type verbose(sexp_verbose);
+	__result = Rcpp::wrap(ManifoldOptim(initX, initH, *prob_ptr, maniDefn, maniParams, solverParams, method, hasHHR, verbose));
 	return __result;
 END_RCPP
 }
