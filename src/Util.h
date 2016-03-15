@@ -4,6 +4,7 @@
 // [[Rcpp::depends(RcppArmadillo)]]
 #include <RcppArmadillo.h>
 #include "Manifolds/SmartSpace.h"
+#include "Manifolds/ProductElement.h"
 #include "def.h"
 #include <exception>
 
@@ -19,6 +20,9 @@ void CopyFrom(NumericMatrix& x, const SmartSpace* s);
 
 void CopyFrom(SmartSpace* s, const NumericVector& x);
 void CopyFrom(NumericVector& x, const SmartSpace* s);
+
+List ExtractElements(const SmartSpace* s);
+List ExtractElements(const ProductElement* s);
 
 class ManifoldOptimException : public std::exception
 {

@@ -29,16 +29,5 @@ public:
 	Rcpp::Function _gradRFun;
 };
 
-/*
-RCPP_MODULE(roptlib_module) {
-	class_<RProblem>("RProblem")
-	.constructor<Function,Function>()
-	// .method("f", &RProblem::f)
-	// .method("EucGrad", &RProblem::EucGrad)
-	.field_readonly("objRFun", &RProblem::_objRFun)
-	.field_readonly("gradRFun", &RProblem::_gradRFun)
-	;
-}
-*/
-
 #endif
+
