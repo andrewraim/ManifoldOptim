@@ -41,7 +41,7 @@ Rcpp::List stiefel_optim(const arma::mat& initX, const arma::mat& initH,
 	}
 
 	// Initialize and run the optimization algorithm
-	Solvers* solver = SolverFactory::GetSolver(method, prob, StieX, *linearOPE);
+	Solvers* solver = SolverFactory::GetSolver(method, &prob, &StieX, linearOPE);
 	solver->SetParams(solver_parms);
 	if (verbose) {
 		solver->CheckParams();

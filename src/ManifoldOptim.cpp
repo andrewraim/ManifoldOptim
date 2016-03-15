@@ -6,8 +6,10 @@ Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 	const Rcpp::List& maniParams,
 	const Rcpp::List& solverParams,
 	const std::string& method, 
-	bool hasHHR, bool verbose)
+	bool hasHHR)
 {
+	Rprintf("Checkpoint 1\n");
+
 	// Obtain manifold and iterate structure
 	Manifold** manifolds;
 	Variable* initialX;
@@ -16,26 +18,35 @@ Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 	integer numoftype;
 	integer numoftotal;
 
+	Rprintf("Checkpoint 2\n");
 	ParseManiDefn(maniDefn, manifolds, elements, powsinterval, numoftype, numoftotal);
 
+	Rprintf("Checkpoint 3\n");
 	ProductManifold domain(manifolds, numoftype, powsinterval, numoftotal);
 
+	Rprintf("Checkpoint 4\n");
 	bool isCheckManiParams = Rcpp::as<bool>(maniParams["IsCheckParams"]);
 	if (isCheckManiParams) {
 		domain.CheckParams();
 	}
 
+	Rprintf("Checkpoint 5\n");
 	domain.SetHasHHR(hasHHR);
    
+	Rprintf("Checkpoint 6\n");
 	// Initial iterate
-	// TBD: Maybe an ARMA matrix isn't quite general enough for every problem??
+	// TBD: Maybe an ARMA matrix isn't quite general enough anymore??
 	initialX = new ProductElement(elements, numoftotal, powsinterval, numoftype);
 	if (initX.n_rows == 0 || initX.n_cols == 0) {
 		initialX->RandInManifold();
+		Rprintf("Using a random starting point\n");
+		initialX->Print("initialX", true);
 	} else {
+		Rprintf("Using the given starting point\n");
 		CopyFrom(initialX, initX);
 	}
 
+	Rprintf("Checkpoint 7\n");
 	// Initial H
 	// TBD: What should be the dimension?
 	LinearOPE* linearOPE = nullptr;
@@ -46,24 +57,23 @@ Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 	}
 	*/
 
+	Rprintf("Checkpoint 8\n");
 	// Set up the problem
 	prob.SetDomain(&domain);
 
+	Rprintf("Checkpoint 9\n");
 	// Set up the solver
 	PARAMSMAP solver_params;
-	//for (integer i = 0; i < solverParams.size(); i++) {
-	//	const std::string& key = Rcpp::as<std::string>(solverParams.names()[i]);
-	//	double val = Rcpp::as<double>(solverParams[key]);
-	//	solver_params[key] = val;
-	//}
-	for (Rcpp::List::const_iterator itr = solverParams.begin(); itr != solverParams.end(); ++itr) {
-		const std::string& key = Rcpp::as<std::string>(*itr);
+	Rcpp::StringVector keys(solverParams.names());
+	for (integer i = 0; i < solverParams.size(); i++) {
+		const std::string& key = Rcpp::as<std::string>(keys(i));
 		double val = Rcpp::as<double>(solverParams[key]);
 		solver_params[key] = val;
 	}
 
 	// AMR: Get the solver here
-	Solvers* solver = SolverFactory::GetSolver(method, prob, *initialX, *linearOPE);
+	Rprintf("Checkpoint 10\n");
+	Solvers* solver = SolverFactory::GetSolver(method, &prob, initialX, linearOPE);
 	solver->SetParams(solver_params);
 
 	/*
@@ -83,7 +93,11 @@ Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 	}
 	*/
 
-	bool isCheckSolverParams = solverParams["IsCheckParams"];
+	Rprintf("Checkpoint 11\n");
+	bool isCheckSolverParams = Rcpp::as<bool>(solverParams["IsCheckParams"]);
+	if (isCheckSolverParams) {
+		solver->CheckParams();
+	}
 	/*
 	mxArray* tmp = mexProblem::GetFieldbyName(solverParams, 0, "IsCheckParams");
 	if (tmp != nullptr)
@@ -95,8 +109,11 @@ Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 	}
 	*/
 
+	Rprintf("Checkpoint 12\n"); fflush(stdout);
+	Rprintf("Address of solver is %p\n", solver);
 	solver->Run();
 
+	Rprintf("Checkpoint 13\n"); fflush(stdout);
 	integer len = solver->GetXopt()->Getlength();
 	arma::vec Xopt(len);
 	CopyFrom(Xopt, solver->GetXopt());
@@ -110,6 +127,7 @@ Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 		timeSeries[i] = solver->GettimeSeries()[i];
 	}
 
+	Rprintf("Checkpoint 14\n");
 	Rcpp::List ret = Rcpp::List::create(Rcpp::Named("X", Xopt),
 		Rcpp::Named("fval", solver->Getfinalfun()),
 		Rcpp::Named("normgf", solver->Getnormgf()),
@@ -164,36 +182,51 @@ Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 void ParseManiDefn(const Rcpp::List& maniDefn, Manifold**& manifolds, Element**& elements,
 	integer*& powsinterval, integer& numoftype, integer& numoftotal)
 {
+	Rprintf("Checkpoint 2.1\n");
 	numoftype = maniDefn.size();
 	powsinterval = new integer[numoftype + 1];
 	manifolds = new Manifold*[numoftype];
 
+	Rprintf("Checkpoint 2.2\n");
 	powsinterval[0] = 0;
 	for (integer i = 0; i < numoftype; i++) {
-		powsinterval[i+1] = powsinterval[i] + maniDefn[i]["numofmani"];
+		const Rcpp::List& mani = maniDefn[i];
+		powsinterval[i+1] = powsinterval[i] + Rcpp::as<int>(mani["numofmani"]);
 	}
 
+	Rprintf("Checkpoint 2.3\n");
 	numoftotal = powsinterval[numoftype];
 	elements = new Element*[numoftotal];
 
+	Rprintf("Checkpoint 2.4\n");
 	PARAMSMAP params;
 	for (integer i = 0; i < numoftype; i++)
 	{
+		Rprintf("Checkpoint 2.5\n");
 		const Rcpp::List& mani = maniDefn[i];
 
+		Rprintf("Checkpoint 2.6\n");
+		Rprintf("Checkpoint 2.6.1\n");
 		const std::string& name = Rcpp::as<std::string>(mani["name"]);
+		Rprintf("Checkpoint 2.6.2\n");
 		integer n = Rcpp::as<int>(mani["n"]);
+		Rprintf("Checkpoint 2.6.3\n");
 		integer m = Rcpp::as<int>(mani["m"]);
+		Rprintf("Checkpoint 2.6.4\n");
 		integer p = Rcpp::as<int>(mani["p"]);
+		Rprintf("Checkpoint 2.6.5\n");
 		params[static_cast<std::string> ("ParamSet")] = mani["ParamSet"];
 
+		Rprintf("Checkpoint 2.7\n");
 		manifolds[i] = ManifoldFactory::GetManifold(name, n, m, p);
 		manifolds[i]->SetParams(params);
 
+		Rprintf("Checkpoint 2.8\n");
 		for (integer j = powsinterval[i]; j < powsinterval[i + 1]; j++) {
 			elements[j] = VariableFactory::GetVariable(name, n, m, p);
 		}
 
+		Rprintf("Checkpoint 2.9\n");
 		if (manifolds[i] == nullptr || elements[i] == nullptr) {
 			throw std::range_error("Could not construct manifold, Please check your definition");
 		}

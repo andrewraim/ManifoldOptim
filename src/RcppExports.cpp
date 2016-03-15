@@ -69,11 +69,11 @@ END_RCPP
 
 Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 	ROPTLIB::Problem& prob, const Rcpp::List& maniDefn, const Rcpp::List& maniParams,
-	const Rcpp::List& solverParams, const std::string&  method, bool hasHHR, bool verbose);
+	const Rcpp::List& solverParams, const std::string&  method, bool hasHHR);
 RcppExport SEXP manifold_optim(SEXP sexp_initX, SEXP sexp_initH,
     SEXP sexp_prob, SEXP sexp_maniDefn, SEXP sexp_maniParams,
-	SEXP sexp_solverParams, SEXP sexp_method, SEXP sexp_hasHHR,
-    SEXP sexp_verbose) {
+	SEXP sexp_solverParams, SEXP sexp_method, SEXP sexp_hasHHR)
+{
 BEGIN_RCPP
 	Rcpp::RObject __result;
 	Rcpp::RNGScope __rngScope;
@@ -91,8 +91,7 @@ BEGIN_RCPP
 	Rcpp::traits::input_parameter<const List&>::type solverParams(sexp_solverParams);
 	Rcpp::traits::input_parameter<std::string>::type method(sexp_method);
 	Rcpp::traits::input_parameter<bool>::type hasHHR(sexp_hasHHR);
-	Rcpp::traits::input_parameter<bool>::type verbose(sexp_verbose);
-	__result = Rcpp::wrap(ManifoldOptim(initX, initH, *prob_ptr, maniDefn, maniParams, solverParams, method, hasHHR, verbose));
+	__result = Rcpp::wrap(ManifoldOptim(initX, initH, *prob_ptr, maniDefn, maniParams, solverParams, method, hasHHR));
 	return __result;
 END_RCPP
 }

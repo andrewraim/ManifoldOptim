@@ -22,8 +22,8 @@ using namespace ROPTLIB;
 class SolverFactory
 {
 public:
-	static Solvers* GetSolver(const std::string& solverName, const Problem& prob,
-		const Variable& X_init, LinearOPE& H_init);
+	static Solvers* GetSolver(const std::string& solverName, const Problem* prob,
+		const Variable* X_init, LinearOPE* H_init);
 };
 
 #endif
