@@ -1,17 +1,4 @@
-/**
- * Date Created: 12/2/15
- * Description:
- * This is an interface to the roptlib software from R
- */
 #include "ArmaProblem.h"
-
-/* 
-ArmaProblem::ArmaProblem(objFuncPtr objfun, gradFuncPtr grad, int manifold_type){
-	this->objfun = objfun;
-	this->grad = grad;
-	this->manifold_type = manifold_type;
-}
-*/
 
 ArmaProblem::ArmaProblem()
 : Problem()

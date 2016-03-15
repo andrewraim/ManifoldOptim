@@ -1,8 +1,3 @@
-/**
- * Date Created: 12/2/15
- * Description:
- * This is an interface to the roptlib software from R
- */
 #include "RProblem.h"
 
 RProblem::RProblem(const Rcpp::Function& objRFun, const Rcpp::Function& gradRFun)
@@ -21,39 +16,11 @@ double RProblem::f(Variable* x) const
 
 void RProblem::EucGrad(Variable* x, Vector* egf) const
 {
-	// access the size of this matrix (n by p)
-	//size_t n = x->Getsize()[0];
-	//size_t p = x->Getsize()[1];
-
-	//const double *xx_d = x->ObtainReadData();
 	int nn = x->Getlength();
 	Rcpp::NumericVector X(nn);
-	//for (integer i = 0; i < n; ++i) {
-	//	for (integer j = 0; j < p; ++j) {
-	//		X(i,j) = xx_d[COLM(i, j, n)];
-	//	}
-	//}
 	CopyFrom(X, x);
 
 	Rcpp::NumericMatrix G = _gradRFun(X);
-
-	// convert back to an roptlib variable
-	//double *egf_d = egf->ObtainWriteEntireData();
-	//for (integer i = 0; i < G.nrow(); ++i) {
-	//	for (integer j = 0; j < G.ncol(); ++j) {
-	//		egf_d[COLM(i, j, G.nrow())] = G(i,j);
-	//	}
-	//}
 	CopyFrom(egf, G);
 }
-
-/*
-RCPP_MODULE(roptlib_module) {
-	class_<RProblem>("RProblem")
-	.constructor<Function,Function>()
-	.field_readonly("objRFun", &RProblem::_objRFun)
-	.field_readonly("gradRFun", &RProblem::_gradRFun)
-	;
-}
-*/
 
