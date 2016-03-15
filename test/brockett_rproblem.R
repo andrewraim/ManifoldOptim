@@ -11,12 +11,16 @@ B <- matrix(rnorm(n*n), nrow=n)
 B <- B + t(B) # force symmetric
 D <- diag(p:1, p)
 
+tx <- function(x) {
+	matrix(x, n, p)
+}
+
 f <- function(x) {
-	X <- x[[1]]; dim(X) <- dim(X)[1:2]
+	X <- tx(x)
 	Trace( t(X) %*% B %*% X %*% D )
 }
 g <- function(x) {
-	X <- x[[1]]; dim(X) <- dim(X)[1:2]
+	X <- tx(x)
 	2 * B %*% X %*% D
 }
 
@@ -26,8 +30,9 @@ mod <- Module("roptlib_module", PACKAGE = "roptlib")
 prob <- new(mod$RProblem, f, g)
 
 X0 <- orthonorm(matrix(rnorm(n*p), nrow=n, ncol=p))
-prob$objRFun(list(X0))			# Test the obj fn
-head(prob$gradRFun(list(X0)))		# Test the grad fn
+x0 <- as.numeric(X0)
+prob$objFun(x0)			# Test the obj fn
+head(prob$gradFun(x0))	# Test the grad fn
 
 solver.parms <- list(
 	isconvex = 1,
@@ -36,3 +41,4 @@ solver.parms <- list(
 	Max_Iteration = 1000)
 res <- stiefel.optim(X0, prob, method = "RTRSR1", solver.parms = solver.parms, verbose = TRUE)
 print(res)
+head(tx(res$xopt))

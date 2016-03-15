@@ -1,6 +1,6 @@
 #include "ManifoldOptim.h"
 
-Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
+Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 	Problem& prob, 
 	const Rcpp::List& maniDefn,
 	const Rcpp::List& maniParams,
@@ -38,9 +38,8 @@ Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 	// TBD: Maybe an ARMA matrix isn't quite general enough anymore??
 	initialX = new ProductElement(elements, numoftotal, powsinterval, numoftype);
 	if (initX.n_rows == 0 || initX.n_cols == 0) {
-		initialX->RandInManifold();
 		Rprintf("Using a random starting point\n");
-		initialX->Print("initialX", true);
+		initialX->RandInManifold();
 	} else {
 		Rprintf("Using the given starting point\n");
 		CopyFrom(initialX, initX);
@@ -114,21 +113,21 @@ Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 	solver->Run();
 
 	Rprintf("Checkpoint 13\n"); fflush(stdout);
-	integer len = solver->GetXopt()->Getlength();
-	arma::vec Xopt(len);
-	CopyFrom(Xopt, solver->GetXopt());
+	// integer len = solver->GetXopt()->Getlength();
+	const arma::vec& Xopt = ToArmaVec(solver->GetXopt());
 
-	Rcpp::NumericVector funSeries;
-	Rcpp::NumericVector gradSeries;
-	Rcpp::NumericVector timeSeries;
-	for (integer i = 0; i < solver->GetlengthSeries(); i++) {
+	integer lenSeries = solver->GetlengthSeries();
+	Rcpp::NumericVector funSeries(lenSeries);
+	Rcpp::NumericVector gradSeries(lenSeries);
+	Rcpp::NumericVector timeSeries(lenSeries);
+	for (integer i = 0; i < lenSeries; i++) {
 		funSeries[i] = solver->GetfunSeries()[i];
 		gradSeries[i] = solver->GetgradSeries()[i];
 		timeSeries[i] = solver->GettimeSeries()[i];
 	}
 
 	Rprintf("Checkpoint 14\n");
-	Rcpp::List ret = Rcpp::List::create(Rcpp::Named("X", Xopt),
+	Rcpp::List ret = Rcpp::List::create(Rcpp::Named("xopt", Xopt),
 		Rcpp::Named("fval", solver->Getfinalfun()),
 		Rcpp::Named("normgf", solver->Getnormgf()),
 		Rcpp::Named("normgfgf0", solver->Getnormgfgf0()),
@@ -145,7 +144,8 @@ Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 		Rcpp::Named("timeSeries", timeSeries)
 	);
 
-	integer isCheckGradHess = solverParams["IsCheckGradHess"];
+	Rprintf("Checkpoint 15\n");
+	bool isCheckGradHess = Rcpp::as<bool>(solverParams["IsCheckGradHess"]);
 
 	/*
 	tmp = mexProblem::GetFieldbyName(solverParams, 0, "IsCheckGradHess");
@@ -165,6 +165,7 @@ Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 	}
 	*/
 
+	Rprintf("Checkpoint 16\n");
 	delete solver;
 	delete initialX;
 	for (integer i = 0; i < numoftype; i++)

@@ -13,17 +13,47 @@ void CopyFrom(SmartSpace* s, const arma::mat& x)
 	}
 }
 
-void CopyFrom(arma::mat& x, const SmartSpace* s)
+arma::vec ToArmaVec(const SmartSpace* s)
 {
-	size_t n = x.n_rows;
-	size_t p = x.n_cols;
-
+	integer nn = s->Getlength();
 	const double* sptr = s->ObtainReadData();
+
+	arma::vec x(nn);
+	for (integer i = 0; i < nn; ++i) {
+		x(i) = sptr[i];
+	}
+
+	return x;
+}
+
+arma::mat ToArmaMat(const SmartSpace* s)
+{
+	if (s->Getls() != 2) {
+		throw ManifoldOptimException("Expect Element to have exactly two dimensions");
+	}
+
+	integer n = s->Getsize()[0];
+	integer p = s->Getsize()[1];
+	const double* sptr = s->ObtainReadData();
+
+	arma::mat x(n, p);
 	for (integer i = 0; i < n; ++i) {
 		for (integer j = 0; j < p; ++j) {
 			x(i,j) = sptr[COLM(i, j, n)];
 		}
 	}
+
+	return x;
+}
+
+arma::mat ToArmaMat(const ProductElement* s)
+{
+	integer nElem = s->GetNumofElement();
+	if (nElem != 1) {
+		throw ManifoldOptimException("Expect ProductElement to have exactly one element");
+	}
+	Rprintf("ProductElement had exactly one element!");
+	return ToArmaMat(s->GetElement(0));
 }
 
 void CopyFrom(SmartSpace* s, const NumericMatrix& x)
@@ -61,13 +91,17 @@ void CopyFrom(SmartSpace* s, const NumericVector& x)
 	}
 }
 
-void CopyFrom(NumericVector& x, const SmartSpace* s)
+NumericVector ToNumericVector(const SmartSpace* s)
 {
-	size_t n = x.size();
+	integer n = s->Getlength();
 	const double* sptr = s->ObtainReadData();
+
+	NumericVector x(n);
 	for (integer i = 0; i < n; ++i) {
 		x(i) = sptr[i];
 	}
+
+	return x;
 }
 
 List ExtractElements(const SmartSpace* s)

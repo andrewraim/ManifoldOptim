@@ -35,6 +35,25 @@ manifold.optim <- function(X0 = NULL, prob, method = "LRBFGS",
 		H0 <- matrix(0, 0, 0)
 	}
 
+	if (is.null(solver.params$IsCheckParams)) { solver.params$IsCheckParams = 0 }
+	if (is.null(solver.params$IsCheckGradHess)) { solver.params$IsCheckGradHess = 0 }
+	if (is.null(mani.params$IsCheckParams)) { mani.params$IsCheckParams = 0 }
+	if (length(mani.defn) == 0) { stop("mani.defn must specify at least one manifold") }
+
+	for (i in 1:length(mani.defn)) {
+
+		if (is.null(mani.defn[[i]]$name)) {
+			stop("All mani.defn entries must have a \'name\' key specifying manifold type")
+		}
+		if (is.null(mani.defn[[i]]$n)) {
+			stop("All mani.defn entries must have a \'n\' key specifying main dimension")
+		}
+		if (is.null(mani.defn[[i]]$m)) { mani.defn[[i]]$m = 1 }
+		if (is.null(mani.defn[[i]]$p)) { mani.defn[[i]]$p = 1 }
+		if (is.null(mani.defn[[i]]$numofmani)) { mani.defn[[i]]$numofmani = 1 }
+		if (is.null(mani.defn[[i]]$ParamSet)) { mani.defn[[i]]$ParamSet = 1 }
+	}
+
 	res <- .Call('manifold_optim', PACKAGE = 'roptlib', X0, H0, prob,
 		mani.defn, mani.params, solver.params, method, has.hhr)
 	class(res) <- "Roptim"
@@ -45,13 +64,21 @@ manifold.optim <- function(X0 = NULL, prob, method = "LRBFGS",
 print.Roptim <- function(x)
 {
 	cat("-----", "Roptim result", "-----\n")
+	cat("xopt: <length ", length(x$xopt), ">\n", sep = "")
 	cat("fval:", x$fval, "\n")
-	cat("elapsed:", x$elapsed, "\n")
+	cat("normgf:", x$normgf, "\n")
+	cat("normgfgf0:", x$normgfgf0, "\n")
 	cat("iter:", x$iter, "\n")
 	cat("num.obj.eval:", x$num.obj.eval, "\n")
 	cat("num.grad.eval:", x$num.grad.eval, "\n")
-	cat("normgf:", x$normgf, "\n")
-	cat("normgfgf0:", x$normgfgf0, "\n")
+	cat("nR:", x$nR, "\n")
+	cat("nV:", x$nV, "\n")
+	cat("nVp:", x$nVp, "\n")
+	cat("nH:", x$nH, "\n")
+	cat("elapsed:", x$elapsed, "\n")
+	# head(x$funSeries)
+	# head(x$gradSeries)
+	# head(x$timeSeries)
 }
 
 .onLoad <- function(libname, pkgname) {

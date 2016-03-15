@@ -8,12 +8,6 @@ o Let user pass in "EucHessianEta" along with the Problem. I think this lets
 o Use numerical differentiation as default to compute gradient and hessian
   if none are specified. Sean is looking into this. (Note: Make sure Wen isn't
   already doing it internally).
-o Allow selection of different manifolds through R. First thought was to
-  have stifel.optim, grassmann.optim, etc. But many real SDR problems will
-  probably need the ProductManifold type to cover multiple parameters. To
-  suppoert this, see how Wen did it in the Mex interface - he takes either
-  a single Manifold specification or a list of them as input.
-
 
 MINOR
 o Write a test problem for SPD manifold. Try estimation of a covariance
@@ -24,32 +18,3 @@ headers/library rather than the source directly.
 o Looks like roptlib doesn't come with build stuff, except via MEX file. We
   may have to add Makefiles to make this more manageable.
 
-
---- After initial writing of ManifoldOptim... ---
-We spend about 90% of the optimization time converting vector x to 
-matrix X. Would it be faster if we returned a list of matrices from C++?
-X <- x[[1]]
-Y <- x[[2]]
-...
-
-We could possibly make another variant of RProblem that did this.
-Note that, technically, part of x could represent a tensor. We would have
-to use arrays to represent these.
-
-We could take this idea a little futher. We could write specialized 
-versions of CopyFrom to handle different types of Elements. 
-Specifically, one for ProductElements and one for others. It shouldn't 
-be so bad to always return a list for the user, even if it's length 1. 
-Also, we could allow the user to name the elements of the list, as an 
-optional argument.
-
-For an ArmaProblem, it can be the user's responsibility to convert the arma
-vector x into its pieces. But we should give some examples and tools to
-make sure it's clear how to do it.
-
-Or, since it's totally problem dependent how to interpret X. We could require
-the user to implement a PrepareInput function. This would take a Vector and
-set up member variables which can be used to evaluate the objective, hessian,
-etc on the next call. In this case, it doesn't really seem necessary to have
-a general ArmaProblem any more - each problem can just convert stuff to Arma
-if it wants to.

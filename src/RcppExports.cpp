@@ -67,7 +67,7 @@ END_RCPP
 
 
 
-Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
+Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 	ROPTLIB::Problem& prob, const Rcpp::List& maniDefn, const Rcpp::List& maniParams,
 	const Rcpp::List& solverParams, const std::string&  method, bool hasHHR);
 RcppExport SEXP manifold_optim(SEXP sexp_initX, SEXP sexp_initH,
@@ -77,7 +77,7 @@ RcppExport SEXP manifold_optim(SEXP sexp_initX, SEXP sexp_initH,
 BEGIN_RCPP
 	Rcpp::RObject __result;
 	Rcpp::RNGScope __rngScope;
-	Rcpp::traits::input_parameter<const arma::mat&>::type initX(sexp_initX);
+	Rcpp::traits::input_parameter<const arma::vec&>::type initX(sexp_initX);
 	Rcpp::traits::input_parameter<const arma::mat&>::type initH(sexp_initH);
 
 	std::string rtypename("Problem");

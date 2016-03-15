@@ -25,8 +25,8 @@ public:
 	// virtual void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const
 
 //private:
-	Rcpp::Function _objRFun;
-	Rcpp::Function _gradRFun;
+	Rcpp::Function _objFun;
+	Rcpp::Function _gradFun;
 };
 
 #endif

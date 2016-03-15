@@ -49,11 +49,9 @@ Rcpp::List stiefel_optim(const arma::mat& initX, const arma::mat& initH,
 	solver->Run();
 
 	// return the result
-	const Variable *xopt = solver->GetXopt();
-	arma::mat X(n, p);
-	CopyFrom(X, xopt);
+	arma::vec Xopt = ToArmaVec(solver->GetXopt());
 
-	List ret = List::create(Named("X", X),
+	List ret = List::create(Named("xopt", Xopt),
 		Named("fval", solver->Getfinalfun()),
 		Named("elapsed", solver->GetComTime()),
 		Named("iter", solver->GetIter()),
