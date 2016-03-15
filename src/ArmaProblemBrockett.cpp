@@ -35,6 +35,7 @@ private:
 	arma::mat _D;
 };
 
+/*
 RCPP_MODULE(Brockett_module) {
 	class_<ArmaProblemBrockett>("ArmaProblemBrockett")
 	.constructor<mat,mat>()
@@ -45,5 +46,6 @@ RCPP_MODULE(Brockett_module) {
 	//.method("EucHessianEta", &ArmaProblemBrockett::EucHessianEta)
 	;
 }
+*/
 
 //#endif

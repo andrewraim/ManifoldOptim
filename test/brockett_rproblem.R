@@ -11,8 +11,14 @@ B <- matrix(rnorm(n*n), nrow=n)
 B <- B + t(B) # force symmetric
 D <- diag(p:1, p)
 
-f <- function(X) { Trace( t(X) %*% B %*% X %*% D ) }
-g <- function(X) { 2* B %*% X %*% D }
+f <- function(x) {
+	X <- matrix(x, n, p)
+	Trace( t(X) %*% B %*% X %*% D )
+}
+g <- function(x) {
+	X <- matrix(x, n, p)
+	2 * B %*% X %*% D
+}
 
 # Take the problem above (defined in R) and make a Problem for it
 # The Problem can be passed to the optimizer in C++
@@ -20,8 +26,8 @@ mod <- Module("roptlib_module", PACKAGE = "roptlib")
 prob <- new(mod$RProblem, f, g)
 
 X0 <- orthonorm(matrix(rnorm(n*p), nrow=n, ncol=p))
-prob$objRFun(X0)	# Test the obj fn
-prob$gradRFun(X0)	# Test the grad fn
+prob$objRFun(X0)			# Test the obj fn
+head(prob$gradRFun(X0))		# Test the grad fn
 
 solver.parms <- list(
 	isconvex = 1,
