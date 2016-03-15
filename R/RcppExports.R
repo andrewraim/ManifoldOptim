@@ -9,7 +9,8 @@ brockett <- function() {
 	.Call('roptlib_brockett', PACKAGE = 'roptlib')
 }
 
-stiefel.optim <- function(X0, prob, method = NULL, solver.parms, H0 = NULL, verbose = FALSE) {
+stiefel.optim <- function(X0, prob, method = NULL, solver.parms, H0 = NULL, verbose = FALSE)
+{
 	# TBD: Make sure that solver.parms is a map from strings to numerics
 	
 	# These integers should match the SolverType enum in SolverFactory.h
@@ -40,6 +41,45 @@ stiefel.optim <- function(X0, prob, method = NULL, solver.parms, H0 = NULL, verb
 	class(res) <- "Roptim"
 	return(res)
 }
+
+manifold.optim <- function(X0 = NULL, prob, method = NULL, solver.parms, H0 = NULL, verbose = FALSE)
+{
+
+	# These integers should match the SolverType enum in SolverFactory.h
+	method.num = switch(method,
+		"LRBFGS" = 1,
+		"LRTRSR1" = 2,
+		"RBFGS" = 3,
+		"RBroydenFamily" = 4,
+		"RCG" = 5,
+		"RNewton" = 6,
+		"RSD" = 7,
+		"RTRNewton" = 8,
+		"RTRSD" = 9,
+		"RTRSR1" = 10,
+		"RWRBFGS" = 11,
+		0)
+
+	if (method.num == 0) {
+		stop("Invalid method specified")
+	}
+
+	if (is.null(X0)) {
+		X0 <- matrix(0, 0, 0)
+	}
+
+
+	if (is.null(H0)) {
+		H0 <- matrix(0, 0, 0)
+	}
+
+	res <- .Call('manifold_optim', PACKAGE = 'roptlib', X0, H0, prob,
+		mani.defn, mani.params, solver.params, method.num, has.hhr,
+		verbose)
+	class(res) <- "Roptim"
+	return(res)
+}
+
 
 print.Roptim <- function(x)
 {

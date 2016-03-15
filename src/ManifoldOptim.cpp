@@ -5,7 +5,7 @@ Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 	const Rcpp::List& maniDefn,
 	const Rcpp::List& maniParams,
 	const Rcpp::List& solverParams,
-	int method, 
+	const std::string& method, 
 	bool hasHHR, bool verbose)
 {
 	// Obtain manifold and iterate structure
@@ -63,8 +63,7 @@ Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 	}
 
 	// AMR: Get the solver here
-	SolverType st = static_cast<SolverType>(method);
-	Solvers* solver = SolverFactory::GetSolver(st, prob, *initialX, *linearOPE);
+	Solvers* solver = SolverFactory::GetSolver(method, prob, *initialX, *linearOPE);
 	solver->SetParams(solver_params);
 
 	/*

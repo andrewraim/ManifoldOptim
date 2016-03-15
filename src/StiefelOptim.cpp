@@ -6,7 +6,7 @@
 
 Rcpp::List stiefel_optim(const arma::mat& initX, const arma::mat& initH,
 	Problem& prob, const Rcpp::StringVector& solverKeys,
-	const Rcpp::NumericVector& solverVals, int method, bool verbose)
+	const Rcpp::NumericVector& solverVals, const std::string& method, bool verbose)
 {
 	size_t n = initX.n_rows;
 	size_t p = initX.n_cols;
@@ -41,8 +41,7 @@ Rcpp::List stiefel_optim(const arma::mat& initX, const arma::mat& initH,
 	}
 
 	// Initialize and run the optimization algorithm
-	SolverType st = static_cast<SolverType>(method);
-	Solvers* solver = SolverFactory::GetSolver(st, prob, StieX, *linearOPE);
+	Solvers* solver = SolverFactory::GetSolver(method, prob, StieX, *linearOPE);
 	solver->SetParams(solver_parms);
 	if (verbose) {
 		solver->CheckParams();

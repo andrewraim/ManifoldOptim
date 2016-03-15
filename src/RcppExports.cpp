@@ -37,7 +37,7 @@ END_RCPP
 //	rcpp-modules-passing-object-pointer-back-to-c
 Rcpp::List stiefel_optim(const arma::mat& initX, const arma::mat& initH, 
 	ROPTLIB::Problem& prob, const Rcpp::StringVector& solverKeys,
-	const Rcpp::NumericVector& solverVals, int method, bool verbose);
+	const Rcpp::NumericVector& solverVals, const std::string& method, bool verbose);
 RcppExport SEXP roptlib_stiefel_optim(SEXP sexp_initX, SEXP sexp_initH,
 	SEXP sexp_prob, SEXP sexp_solverKeys, SEXP sexp_solverVals, SEXP sexp_method,
 	SEXP sexp_verbose) {
@@ -58,7 +58,7 @@ BEGIN_RCPP
 
 	Rcpp::traits::input_parameter<Rcpp::StringVector&>::type solverKeys(sexp_solverKeys);
 	Rcpp::traits::input_parameter<Rcpp::NumericVector&>::type solverVals(sexp_solverVals);
-	Rcpp::traits::input_parameter<int>::type method(sexp_method);
+	Rcpp::traits::input_parameter<std::string>::type method(sexp_method);
 	Rcpp::traits::input_parameter<bool>::type verbose(sexp_verbose);
 	__result = Rcpp::wrap(stiefel_optim(initX, initH, *prob_ptr, solverKeys, solverVals, method, verbose));
 	return __result;
@@ -69,7 +69,7 @@ END_RCPP
 
 Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
 	ROPTLIB::Problem& prob, const Rcpp::List& maniDefn, const Rcpp::List& maniParams,
-	const Rcpp::List& solverParams, int method, bool hasHHR, bool verbose);
+	const Rcpp::List& solverParams, const std::string&  method, bool hasHHR, bool verbose);
 RcppExport SEXP manifold_optim(SEXP sexp_initX, SEXP sexp_initH,
     SEXP sexp_prob, SEXP sexp_maniDefn, SEXP sexp_maniParams,
 	SEXP sexp_solverParams, SEXP sexp_method, SEXP sexp_hasHHR,
@@ -89,7 +89,7 @@ BEGIN_RCPP
 	Rcpp::traits::input_parameter<const List&>::type maniDefn(sexp_maniDefn);
 	Rcpp::traits::input_parameter<const List&>::type maniParams(sexp_maniParams);
 	Rcpp::traits::input_parameter<const List&>::type solverParams(sexp_solverParams);
-	Rcpp::traits::input_parameter<int>::type method(sexp_method);
+	Rcpp::traits::input_parameter<std::string>::type method(sexp_method);
 	Rcpp::traits::input_parameter<bool>::type hasHHR(sexp_hasHHR);
 	Rcpp::traits::input_parameter<bool>::type verbose(sexp_verbose);
 	__result = Rcpp::wrap(ManifoldOptim(initX, initH, *prob_ptr, maniDefn, maniParams, solverParams, method, hasHHR, verbose));

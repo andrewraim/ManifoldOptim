@@ -19,26 +19,10 @@
 
 using namespace ROPTLIB;
 
-enum SolverType
-{
-	LRBFGS_Type = 1,
-	LRTRSR1_Type = 2,
-	RBFGS_Type = 3,
-	RBroydenFamily_Type = 4,
-	RCG_Type = 5,
-	RNewton_Type = 6,
-	RSD_Type = 7,
-	RTRNewton_Type = 8,
-	RTRSD_Type = 9,
-	RTRSR1_Type = 10,
-	RWRBFGS_Type = 11
-	// MRankAdaptive = 12,		// TBD: This one takes an extra input
-};
-
 class SolverFactory
 {
 public:
-	static Solvers* GetSolver(SolverType s, const Problem& prob,
+	static Solvers* GetSolver(const std::string& solverName, const Problem& prob,
 		const Variable& X_init, LinearOPE& H_init);
 };
 
