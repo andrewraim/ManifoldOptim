@@ -69,3 +69,40 @@ void CopyFrom(NumericVector& x, const SmartSpace* s)
 		x(i) = sptr[i];
 	}
 }
+
+List ExtractElements(const SmartSpace* s)
+{
+	integer nn = s->Getlength();
+	integer ndim = s->Getls();
+	const integer* sizes = s->Getsize();
+	const double* sptr = s->ObtainReadData();
+
+	Rcpp::IntegerVector ds(ndim);
+	for (integer i = 0; i < ndim; ++i) {
+		ds(i) = sizes[i];
+	}
+
+	Rcpp::Dimension dim(ds);
+	Rcpp::NumericVector arr(dim);
+	
+	for (integer i = 0; i < nn; ++i) {
+		arr(i) = sptr[i];
+	}
+
+	return Rcpp::List::create(arr);
+}
+
+List ExtractElements(const ProductElement* s)
+{
+	integer nElem = s->GetNumofElement();
+	List ret(nElem);
+
+	for (int i = 0; i < nElem; i++) {
+		const Element* el = s->GetElement(i);
+		const List& singletonList = ExtractElements(el);
+		ret[i] = singletonList[0];
+	}
+
+	return ret;
+}
+

@@ -12,11 +12,11 @@ B <- B + t(B) # force symmetric
 D <- diag(p:1, p)
 
 f <- function(x) {
-	X <- matrix(x, n, p)
+	X <- x[[1]]; dim(X) <- dim(X)[1:2]
 	Trace( t(X) %*% B %*% X %*% D )
 }
 g <- function(x) {
-	X <- matrix(x, n, p)
+	X <- x[[1]]; dim(X) <- dim(X)[1:2]
 	2 * B %*% X %*% D
 }
 
@@ -26,8 +26,8 @@ mod <- Module("roptlib_module", PACKAGE = "roptlib")
 prob <- new(mod$RProblem, f, g)
 
 X0 <- orthonorm(matrix(rnorm(n*p), nrow=n, ncol=p))
-prob$objRFun(X0)			# Test the obj fn
-head(prob$gradRFun(X0))		# Test the grad fn
+prob$objRFun(list(X0))			# Test the obj fn
+head(prob$gradRFun(list(X0)))		# Test the grad fn
 
 solver.parms <- list(
 	isconvex = 1,
