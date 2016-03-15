@@ -1,6 +1,7 @@
 #ifndef SOLVER_FACTORY_H
 #define SOLVER_FACTORY_H
 
+#include "Util.h"
 #include "Solvers/Solvers.h"
 #include "Solvers/LRBFGS.h"
 #include "Solvers/LRTRSR1.h"

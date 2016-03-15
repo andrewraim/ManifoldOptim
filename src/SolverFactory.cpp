@@ -44,7 +44,7 @@ Solvers* SolverFactory::GetSolver(SolverType s, const Problem& prob,
 			solver = static_cast<Solvers*>(new RWRBFGS(&prob, &X_init, &H_init));
 			break;
 		default:
-			solver = nullptr;
+			throw ManifoldOptimException("Invalid solver specified");
 	}
 
 	return solver;

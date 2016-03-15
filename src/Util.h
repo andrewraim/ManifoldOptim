@@ -5,6 +5,7 @@
 #include <RcppArmadillo.h>
 #include "Manifolds/SmartSpace.h"
 #include "def.h"
+#include <exception>
 
 using namespace arma; 
 using namespace Rcpp;
@@ -15,5 +16,25 @@ void CopyFrom(arma::mat& x, const SmartSpace* s);
 
 void CopyFrom(SmartSpace* s, const NumericMatrix& x);
 void CopyFrom(NumericMatrix& x, const SmartSpace* s);
+
+class ManifoldOptimException : public std::exception
+{
+public:
+	ManifoldOptimException(const std::string& msg)
+		: _msg(msg)
+	{
+	}
+
+	~ManifoldOptimException() throw() {}
+
+	virtual const char* what() const throw()
+	{
+		return _msg.c_str();
+	}
+
+private:
+	std::string _msg;
+};
+
 
 #endif
