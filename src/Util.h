@@ -17,6 +17,9 @@ void CopyFrom(arma::mat& x, const SmartSpace* s);
 void CopyFrom(SmartSpace* s, const NumericMatrix& x);
 void CopyFrom(NumericMatrix& x, const SmartSpace* s);
 
+void CopyFrom(SmartSpace* s, const NumericVector& x);
+void CopyFrom(NumericVector& x, const SmartSpace* s);
+
 class ManifoldOptimException : public std::exception
 {
 public:

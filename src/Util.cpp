@@ -52,3 +52,20 @@ void CopyFrom(NumericMatrix& x, const SmartSpace* s)
 	}
 }
 
+void CopyFrom(SmartSpace* s, const NumericVector& x)
+{
+	size_t n = x.size();
+	double* sptr = s->ObtainWriteEntireData();
+	for (integer i = 0; i < n; ++i) {
+		sptr[i] = x(i);
+	}
+}
+
+void CopyFrom(NumericVector& x, const SmartSpace* s)
+{
+	size_t n = x.size();
+	const double* sptr = s->ObtainReadData();
+	for (integer i = 0; i < n; ++i) {
+		x(i) = sptr[i];
+	}
+}
