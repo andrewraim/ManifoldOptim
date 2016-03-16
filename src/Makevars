@@ -8,7 +8,7 @@ SOURCES=$(wildcard Manifolds/*.cpp Manifolds/Euclidean/*.cpp Manifolds/Grassmann
 # Manifolds/CpxNStQOrth/*.cpp
 
 #OBJECTS = RcppExports.o sopt.o sopt_rcg.o gopt.o spdopt.o blas_test.o $(SOURCES:.cpp=.o) brockett.o
-OBJECTS = ManifoldOptim.o RcppExports.o blas_test.o SolverFactory.o ManifoldFactory.o VariableFactory.o Util.o RProblem.o BrockettProblem.o RoptlibModule.o $(SOURCES:.cpp=.o) brockett.o
+OBJECTS = ManifoldOptim.o RcppExports.o blas_test.o SolverFactory.o ManifoldFactory.o VariableFactory.o Util.o RProblem.o ManifoldOptimProblem.o BrockettProblem.o RoptlibModule.o $(SOURCES:.cpp=.o) brockett.o
 
 #clean:
 #	@rm -f $(OBJECTS)

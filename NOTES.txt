@@ -3,20 +3,18 @@
 MAJOR
 o Find a way to set up new C++ problems without rebuilding the package. Sean's
   original organization allowed us to do this.
-o Let user pass in "EucHessianEta" along with the Problem. I think this lets
-  the user code the Hessian, but I'm not exactly sure what it represents.
 o We might be able to improve performance in ManifoldOptim if we recognize
   that the problem is a simple manifold, and instantiate it directly rather
   than using ProductManifold all the time.
 o Related to above, we could also make a MatrixValuedRProblem for the case
   when the point is a matrix. Classes like BrockettProblem would already
   have this knowledge built in.
+o Add ability to set Hessians or use numerical default. How to use
+  "EucHessianEta"?
 
 MINOR
 o Write a test problem for SPD manifold. Try estimation of a covariance
   matrix with MVN data.
-o Add Sean's numerical gradient and hessian
-o Add Sean's grassmann example
 
 Keep the actual roptlib code separate from our code, and build from the
 headers/library rather than the source directly.

@@ -4,6 +4,7 @@
 RCPP_MODULE(roptlib_module) {
 	class_<RProblem>("RProblem")
 	.constructor<Function,Function>()
+	.constructor<Function>()
 	.field_readonly("objFun", &RProblem::_objFun)
 	.field_readonly("gradFun", &RProblem::_gradFun)
 	;

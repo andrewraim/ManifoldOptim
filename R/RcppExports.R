@@ -9,6 +9,10 @@ brockett <- function() {
 	.Call('roptlib_brockett', PACKAGE = 'roptlib')
 }
 
+default.grad <- function(x) {
+	stop("By default, numerical differentiation method was set. This cannot be called from R")
+}
+
 stiefel.optim <- function(X0, prob, method = "LRBFGS", solver.parms, H0 = NULL, verbose = FALSE)
 {
 	# TBD: Make sure that solver.parms is a map from strings to numerics
