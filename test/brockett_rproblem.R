@@ -11,6 +11,9 @@ B <- matrix(rnorm(n*n), nrow=n)
 B <- B + t(B) # force symmetric
 D <- diag(p:1, p)
 
+# Variables within the optimizer are treated as a single vector.
+# tx is a helper function that transforms the optimization variable
+# into something we can directly use.
 tx <- function(x) {
     matrix(x, n, p)
 }

@@ -19,8 +19,6 @@ Solvers* SolverFactory::GetSolver(const std::string& solverName, const Problem* 
 		solver = static_cast<Solvers*>(new RCG(prob, X_init));
 	} else if (solverName == "RNewton") {
 		solver = static_cast<Solvers*>(new RNewton(prob, X_init));
-	} else if (solverName == "RNewton") {
-		solver = static_cast<Solvers*>(new RNewton(prob, X_init));
 	} else if (solverName == "RSD") {
 		solver = static_cast<Solvers*>(new RSD(prob, X_init));
 	} else if (solverName == "RTRNewton") {

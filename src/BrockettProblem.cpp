@@ -13,32 +13,37 @@ class BrockettProblem : public Problem
 {
 public:
 	BrockettProblem(const arma::mat& B, const arma::mat& D)
-	: _B(B), _D(D), _n(_B.n_rows), _p(_D.n_rows)
-	{ }
+	: _B(B), _D(D), _n(_B.n_rows), _p(_D.n_rows)//, _X(arma::mat(_n, _p))
+	{
+		arma::mat X(_n, _p);
+		_X = X;
+	}
 
 	virtual ~BrockettProblem() { }
 
 	double f(Variable* x) const
 	{
-		const arma::mat& X = this->ToArmaMat(x);
-		return objFun(X);
+		//const arma::mat& X = this->ToArmaMat(x);
+		this->ToArmaMat(x);
+		return objFun();
 	}
 
 	void EucGrad(Variable* x, Vector* egf) const
 	{
-		const arma::mat& X = this->ToArmaMat(x);
-		const arma::mat& G = gradFun(X);
+		// const arma::mat& X = this->ToArmaMat(x);
+		this->ToArmaMat(x);
+		const arma::mat& G = gradFun();
 		CopyFrom(egf, G);
 	}
 
-	double objFun(const arma::mat& X) const
+	double objFun() const
 	{
-		return arma::trace(X.t() * _B * X * _D);
+		return arma::trace(_X.t() * _B * _X * _D);
 	}
 
-	arma::mat gradFun(const arma::mat& X) const
+	arma::mat gradFun() const
 	{
-		return 2 * _B * X * _D;
+		return 2 * _B * _X * _D;
 	}
 
 	const arma::mat& GetB() const
@@ -52,6 +57,7 @@ public:
 	}
 
 private:
+	mutable arma::mat _X;
 	arma::mat _B;
 	arma::mat _D;
 	integer _n;
@@ -59,17 +65,17 @@ private:
 
 	// When using ManifoldOptim, x is an element from a product manifold.
 	// For this problem, it only has a single element.
-	arma::mat ToArmaMat(Variable* x) const
+	void ToArmaMat(Variable* x) const
 	{
-		const arma::vec& v = ToArmaVec(x);
-		arma::mat X(_n, _p);
+		const double* sptr = x->ObtainReadData();
+		// integer nn = x->Getlength();
+		// assert(nn == _n*_p);
+
 		for (int i = 0; i < _n; i++) {
 			for (int j = 0; j < _p; j++) {
-				X(i,j) = v(i + j*_n);
+				_X(i,j) = sptr[i + j*_n];
 			}
 		}
-
-		return X;
 	}
 };
 

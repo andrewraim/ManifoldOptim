@@ -29,43 +29,11 @@ BEGIN_RCPP
 END_RCPP
 }
 
-// stiefel_optim
 // The Problem object is passed from R, but it actually represents a C++ class.
 // We want to take the Problem object back to C++ now. The solution below was
 // suggested in a thread:
 // See: http://rcpp-devel.r-forge.r-project.narkive.com/5MzKnjRd/
 //	rcpp-modules-passing-object-pointer-back-to-c
-Rcpp::List stiefel_optim(const arma::mat& initX, const arma::mat& initH, 
-	ROPTLIB::Problem& prob, const Rcpp::StringVector& solverKeys,
-	const Rcpp::NumericVector& solverVals, const std::string& method, bool verbose);
-RcppExport SEXP roptlib_stiefel_optim(SEXP sexp_initX, SEXP sexp_initH,
-	SEXP sexp_prob, SEXP sexp_solverKeys, SEXP sexp_solverVals, SEXP sexp_method,
-	SEXP sexp_verbose) {
-BEGIN_RCPP
-	Rcpp::RObject __result;
-	Rcpp::RNGScope __rngScope;
-	Rcpp::traits::input_parameter<const arma::mat&>::type initX(sexp_initX);
-	Rcpp::traits::input_parameter<const arma::mat&>::type initH(sexp_initH);
-
-	std::string rtypename("Problem");
-	Rcpp::S4 s4obj(sexp_prob);
-	//if ( !s4obj.is( rtypename.c_str() ) ) {
-	//	Rf_error( (std::string("object is not of the type ")+rtypename).c_str() );
-	//}
-	Rcpp::Environment env(s4obj);
-	Rcpp::XPtr<ROPTLIB::Problem> xptr( env.get(".pointer") );
-	ROPTLIB::Problem* prob_ptr = static_cast<ROPTLIB::Problem*> (R_ExternalPtrAddr(xptr));
-
-	Rcpp::traits::input_parameter<Rcpp::StringVector&>::type solverKeys(sexp_solverKeys);
-	Rcpp::traits::input_parameter<Rcpp::NumericVector&>::type solverVals(sexp_solverVals);
-	Rcpp::traits::input_parameter<std::string>::type method(sexp_method);
-	Rcpp::traits::input_parameter<bool>::type verbose(sexp_verbose);
-	__result = Rcpp::wrap(stiefel_optim(initX, initH, *prob_ptr, solverKeys, solverVals, method, verbose));
-	return __result;
-END_RCPP
-}
-
-
 
 Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 	ROPTLIB::Problem& prob, const Rcpp::List& maniDefn, const Rcpp::List& maniParams,
