@@ -1,8 +1,6 @@
 *** Wish list ***
 
 MAJOR
-o Find a way to set up new C++ problems without rebuilding the package. Sean's
-  original organization allowed us to do this.
 o We might be able to improve performance in ManifoldOptim if we recognize
   that the problem is a simple manifold, and instantiate it directly rather
   than using ProductManifold all the time.
@@ -13,11 +11,16 @@ o Add ability to set Hessians or use numerical default. How to use
   "EucHessianEta"?
 
 MINOR
-o Write a test problem for SPD manifold. Try estimation of a covariance
-  matrix with MVN data.
+o 
 
-Keep the actual roptlib code separate from our code, and build from the
-headers/library rather than the source directly.
-o Looks like roptlib doesn't come with build stuff, except via MEX file. We
-  may have to add Makefiles to make this more manageable.
+MERGE FROM AMR2
+o Can set up new C++ Problems without rebuilding the package.
+	Rename UserProblem to ArmaMatProblem?
+	Can user write class like BrockettProblem for product manifold problems?
+	Sean has a Brockett example built with sourceCpp
+
+NOTE ON BUILD
+For now, we will include Wen's source code in this project. Hopefully Wen's
+project will become easier to build and install as a standalone library on
+Windows, Linux, and Mac in the future.
 
