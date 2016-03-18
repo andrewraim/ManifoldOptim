@@ -22,28 +22,15 @@ X0 <- orthonorm(matrix(rnorm(n*p), nrow=n, ncol=p))
 x0 <- as.numeric(X0)
 prob$objFun(X0)			# Test the obj fn
 head(prob$gradFun(X0))	# Test the grad fn
+prob$GetB()[1:5,1:5]
+head(prob$GetD())
 
 # ----- Run manifold.optim -----
-mani.params <- list(
-    IsCheckParams = 1
-)
-solver.params <- list(
-    isconvex = 1,
-    DEBUG = 0,
-    Tolerance = 1e-4,
-    Max_Iteration = 1000,
-    IsCheckParams = 1
-)
-
+mani.params <- get.manifold.params(IsCheckParams = TRUE)
+solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-4,
+	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
 mani.defn <- list()
-mani.defn[[1]] <- list(
-    name = 'Stiefel',
-    m = 1,
-    n = n,
-    p = p,
-    numofmani = 1,
-    ParamSet = 1
-)
+mani.defn[[1]] <- get.stiefel.defn(n, p)
 
 res <- manifold.optim(X0 = x0, prob, method = "RTRSR1", mani.defn = mani.defn,
 	mani.params = mani.params, solver.params = solver.params)

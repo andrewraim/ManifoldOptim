@@ -9,28 +9,19 @@ brockett <- function() {
 	.Call('roptlib_brockett', PACKAGE = 'roptlib')
 }
 
-default.grad <- function(x) {
-	stop("By default, numerical differentiation method was set. This cannot be called from R")
-}
-
-stiefel.optim <- function(X0, prob, method = "LRBFGS", solver.parms, H0 = NULL, verbose = FALSE)
-{
-	# TBD: Make sure that solver.parms is a map from strings to numerics
-	
-	if (is.null(H0)) {
-		H0 <- matrix(0, 0, 0)
-	}
-	
-	res <- .Call('roptlib_stiefel_optim', PACKAGE = 'roptlib', X0, H0, prob,
-		names(solver.parms), unlist(solver.parms), method, verbose)
-	class(res) <- "Roptim"
-	return(res)
-}
-
 manifold.optim <- function(X0 = NULL, prob, method = "LRBFGS", 
-	mani.defn, mani.params = list(), solver.params = list(), H0 = NULL,
+	mani.defn, mani.params = get.manifold.params(),
+	solver.params = get.solver.params(), H0 = NULL,
 	has.hhr = FALSE)
 {
+	if (class(mani.params) != "roptlib::manifold.params") {
+		stop("mani.params argument should be of class roptlib::manifold.params")
+	}
+	
+	if (class(solver.params) != "roptlib::solver.params") {
+		stop("solver.arams argument should be of class roptlib::solver.params")
+	}
+
 	if (is.null(X0)) {
 		X0 <- matrix(0, 0, 0)
 	}
@@ -45,44 +36,15 @@ manifold.optim <- function(X0 = NULL, prob, method = "LRBFGS",
 	if (length(mani.defn) == 0) { stop("mani.defn must specify at least one manifold") }
 
 	for (i in 1:length(mani.defn)) {
-
-		if (is.null(mani.defn[[i]]$name)) {
-			stop("All mani.defn entries must have a \'name\' key specifying manifold type")
+		if (class(mani.defn[[i]]) != "roptlib::manifold.defn") {
+			stop("Each entry of mani.defn argument should be of class roptlib::manifold.defn")
 		}
-		if (is.null(mani.defn[[i]]$n)) {
-			stop("All mani.defn entries must have a \'n\' key specifying main dimension")
-		}
-		if (is.null(mani.defn[[i]]$m)) { mani.defn[[i]]$m = 1 }
-		if (is.null(mani.defn[[i]]$p)) { mani.defn[[i]]$p = 1 }
-		if (is.null(mani.defn[[i]]$numofmani)) { mani.defn[[i]]$numofmani = 1 }
-		if (is.null(mani.defn[[i]]$ParamSet)) { mani.defn[[i]]$ParamSet = 1 }
 	}
 
 	res <- .Call('manifold_optim', PACKAGE = 'roptlib', X0, H0, prob,
 		mani.defn, mani.params, solver.params, method, has.hhr)
 	class(res) <- "Roptim"
 	return(res)
-}
-
-
-print.Roptim <- function(x)
-{
-	cat("-----", "Roptim result", "-----\n")
-	cat("xopt: <length ", length(x$xopt), ">\n", sep = "")
-	cat("fval:", x$fval, "\n")
-	cat("normgf:", x$normgf, "\n")
-	cat("normgfgf0:", x$normgfgf0, "\n")
-	cat("iter:", x$iter, "\n")
-	cat("num.obj.eval:", x$num.obj.eval, "\n")
-	cat("num.grad.eval:", x$num.grad.eval, "\n")
-	cat("nR:", x$nR, "\n")
-	cat("nV:", x$nV, "\n")
-	cat("nVp:", x$nVp, "\n")
-	cat("nH:", x$nH, "\n")
-	cat("elapsed:", x$elapsed, "\n")
-	# head(x$funSeries)
-	# head(x$gradSeries)
-	# head(x$timeSeries)
 }
 
 .onLoad <- function(libname, pkgname) {

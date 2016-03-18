@@ -34,29 +34,13 @@ x0 <- as.numeric(X0)
 
 # Test the obj and grad fn
 prob$objFun(x0)
-# head(prob$gradFun(x0))
+head(prob$gradFun(x0))
 
-mani.params <- list(
-	IsCheckParams = 1
-)
-solver.params <- list(
-	isconvex = 1,
-	DEBUG = 0,
-	Tolerance = 1e-4,
-	Max_Iteration = 1000,
-	IsCheckParams = 1,
-	IsCheckGradHess = 0
-)
-
+mani.params <- get.manifold.params(IsCheckParams = TRUE)
+solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-4,
+	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
 mani.defn <- list()
-mani.defn[[1]] <- list(
-	name = 'SPDManifold',
-	n = p,
-	p = p,
-	m = 1,
-	numofmani = 1,
-	ParamSet = 1
-)
+mani.defn[[1]] <- get.spd.defn(p)
 
 res <- manifold.optim(x0, prob, method = "LRBFGS", mani.defn = mani.defn,
 	mani.params = mani.params, solver.params = solver.params)
