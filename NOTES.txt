@@ -1,9 +1,8 @@
 *** Wish list ***
 
 MAJOR
-o We might be able to improve performance in ManifoldOptim if we recognize
-  that the problem is a simple manifold, and instantiate it directly rather
-  than using ProductManifold all the time.
+o Performance seems to be an order of magnitude slower now than with
+  earlier/simpler implementation.
 o Related to above, we could also make a MatrixValuedRProblem for the case
   when the point is a matrix. Classes like BrockettProblem would already
   have this knowledge built in.

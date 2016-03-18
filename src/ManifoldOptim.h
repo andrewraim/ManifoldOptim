@@ -26,7 +26,6 @@ Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
     int method,
     bool hasHHR, bool verbose);
 
-void ParseManiDefn(const Rcpp::List& maniParams, Manifold**& manifolds, Element**& elements,
-    integer*& powsinterval, integer& numoftype, integer& numoftotal);
+void ParseManiDefn(const Rcpp::List& maniDefn, Manifold*& oManifold, Element*& oElement);
 
 #endif

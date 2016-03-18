@@ -13,7 +13,7 @@ class BrockettProblem : public Problem
 {
 public:
 	BrockettProblem(const arma::mat& B, const arma::mat& D)
-	: _B(B), _D(D), _n(_B.n_rows), _p(_D.n_rows)//, _X(arma::mat(_n, _p))
+	: _B(B), _D(D), _n(_B.n_rows), _p(_D.n_rows)
 	{
 		arma::mat X(_n, _p);
 		_X = X;
@@ -23,27 +23,25 @@ public:
 
 	double f(Variable* x) const
 	{
-		//const arma::mat& X = this->ToArmaMat(x);
 		this->ToArmaMat(x);
-		return objFun();
+		return objFun(_X);
 	}
 
 	void EucGrad(Variable* x, Vector* egf) const
 	{
-		// const arma::mat& X = this->ToArmaMat(x);
 		this->ToArmaMat(x);
-		const arma::mat& G = gradFun();
+		const arma::mat& G = gradFun(_X);
 		CopyFrom(egf, G);
 	}
 
-	double objFun() const
+	double objFun(const arma::mat& X) const
 	{
-		return arma::trace(_X.t() * _B * _X * _D);
+		return arma::trace(X.t() * _B * X * _D);
 	}
 
-	arma::mat gradFun() const
+	arma::mat gradFun(const arma::mat& X) const
 	{
-		return 2 * _B * _X * _D;
+		return 2 * _B * X * _D;
 	}
 
 	const arma::mat& GetB() const
@@ -82,8 +80,6 @@ private:
 RCPP_MODULE(Brockett_module) {
 	class_<BrockettProblem>("BrockettProblem")
 	.constructor<mat,mat>()
-	//.field("B", &BrockettProblem::B )
-	//.field("D", &BrockettProblem::D)
 	.method("objFun", &BrockettProblem::objFun)
 	.method("gradFun", &BrockettProblem::gradFun)
 	.method("GetB", &BrockettProblem::GetB)

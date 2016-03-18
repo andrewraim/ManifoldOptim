@@ -29,15 +29,15 @@ g <- function(x) {
 # Take the problem above (defined in R) and make a Problem object for it.
 # The Problem can be passed to the optimizer in C++
 mod <- Module("roptlib_module", PACKAGE = "roptlib")
-# prob <- new(mod$RProblem, f, g)
+prob <- new(mod$RProblem, f, g)
 
 # This uses default numerical gradient. It's extremly slow for this problem
 # prob <- new(mod$RProblem, f)
-g.numeric <- function(x) { 
-	gg <- numDeriv::grad(func = f, x)
-	matrix(gg, n, p)
-}
-prob <- new(mod$RProblem, f, g = g.numeric)
+#g.numeric <- function(x) { 
+#	gg <- numDeriv::grad(func = f, x)
+#	matrix(gg, n, p)
+#}
+#prob <- new(mod$RProblem, f, g = g.numeric)
 
 X0 <- orthonorm(matrix(rnorm(n*p), nrow=n, ncol=p))
 x0 <- as.numeric(X0)
@@ -49,7 +49,7 @@ mani.params <- list(
 )
 solver.params <- list(
 	isconvex = 1,
-	DEBUG = 3,
+	DEBUG = 0,
 	Tolerance = 1e-4,
 	Max_Iteration = 1000,
 	IsCheckParams = 1,
