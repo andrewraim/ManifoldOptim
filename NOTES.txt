@@ -2,10 +2,10 @@
 
 MAJOR
 o Performance seems to be an order of magnitude slower now than with
-  earlier/simpler implementation.
-o Related to above, we could also make a MatrixValuedRProblem for the case
-  when the point is a matrix. Classes like BrockettProblem would already
-  have this knowledge built in.
+  earlier/simpler implementation. Try Sean's suggestion - advanced arma
+  constructor to avoid copying. How about "ArmaMatProblem"?
+o If the above works, try adding a general ArmaProblem that wraps Variables
+  with arma::vecs
 o Add ability to set Hessians or use numerical default. How to use
   "EucHessianEta"?
 
@@ -13,10 +13,7 @@ MINOR
 o 
 
 MERGE FROM AMR2
-o Can set up new C++ Problems without rebuilding the package.
-	Rename UserProblem to ArmaMatProblem?
-	Can user write class like BrockettProblem for product manifold problems?
-	Sean has a Brockett example built with sourceCpp
+o Stand up new C++ Problems without rebuilding the package.
 
 NOTE ON BUILD
 For now, we will include Wen's source code in this project. Hopefully Wen's
