@@ -12,14 +12,10 @@ o Add ability to set Hessians or use numerical default. How to use
 MINOR
 o 
 
-MERGE FROM AMR2
-o Stand up new C++ Problems without rebuilding the package.
-
 NOTE ON BUILD
 For now, we will include Wen's source code in this project. Hopefully Wen's
 project will become easier to build and install as a standalone library on
 Windows, Linux, and Mac in the future.
-
 
 
 ## Advanced arma constructors

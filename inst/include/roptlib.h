@@ -53,8 +53,8 @@
 #include <roptlib/Others/Spline.h>
 #include <roptlib/Others/Timer.h>
 #include <roptlib/Others/randgen.h>
-#include <roptlib/Problems/StieSoftICA/StieSoftICA.h>
 #include <roptlib/Problems/Problem.h>
+#include <roptlib/Problems/StieSoftICA/StieSoftICA.h>
 #include <roptlib/Problems/SPDTensorDL/SPDTensorDL.h>
 #include <roptlib/Problems/WeightedLowrank/WeightedLowRank.h>
 #include <roptlib/Problems/PreShapePathStraighten/PreShapePathStraighten.h>

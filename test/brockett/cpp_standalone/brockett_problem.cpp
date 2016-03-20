@@ -1,6 +1,6 @@
+//[[Rcpp::depends(RcppArmadillo,roptlib)]]
 #include <RcppArmadillo.h>
-//#include "Problems/Problem.h"
-//#include "Util.h"
+#include <roptlib.h>
 
 using namespace Rcpp;
 using namespace ROPTLIB;
