@@ -42,8 +42,8 @@ solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-4,
 mani.defn <- list()
 mani.defn[[1]] <- get.spd.defn(p)
 
-res <- manifold.optim(x0, prob, method = "LRBFGS", mani.defn = mani.defn,
-	mani.params = mani.params, solver.params = solver.params)
+res <- manifold.optim(prob, mani.defn, method = "LRBFGS", 
+	mani.params = mani.params, solver.params = solver.params, x0 = x0)
 print(res)
 head(tx(res$xopt))
 

@@ -154,7 +154,6 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 	delete[] elements;
 	*/
 
-
 	return ret;
 }
 

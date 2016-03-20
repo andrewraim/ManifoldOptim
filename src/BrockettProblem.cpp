@@ -1,6 +1,3 @@
-//#ifndef ARMA_PROBLEM_BROCKETT_H
-//#define ARMA_PROBLEM_BROCKETT_H
-
 #include <RcppArmadillo.h>
 #include "Problems/Problem.h"
 #include "Util.h"
@@ -23,13 +20,13 @@ public:
 
 	double f(Variable* x) const
 	{
-		this->ToArmaMat(x);
+		ToArmaMat(x);
 		return objFun(_X);
 	}
 
 	void EucGrad(Variable* x, Vector* egf) const
 	{
-		this->ToArmaMat(x);
+		ToArmaMat(x);
 		const arma::mat& G = gradFun(_X);
 		CopyFrom(egf, G);
 	}
@@ -61,17 +58,12 @@ private:
 	integer _n;
 	integer _p;
 
-	// When using ManifoldOptim, x is an element from a product manifold.
-	// For this problem, it only has a single element.
 	void ToArmaMat(Variable* x) const
 	{
-		const double* sptr = x->ObtainReadData();
-		// integer nn = x->Getlength();
-		// assert(nn == _n*_p);
-
+		const double* xptr = x->ObtainReadData();
 		for (int i = 0; i < _n; i++) {
 			for (int j = 0; j < _p; j++) {
-				_X(i,j) = sptr[i + j*_n];
+				_X(i,j) = xptr[i + j*_n];
 			}
 		}
 	}
@@ -88,4 +80,3 @@ RCPP_MODULE(Brockett_module) {
 	;
 }
 
-//#endif

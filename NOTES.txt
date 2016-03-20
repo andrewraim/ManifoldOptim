@@ -20,3 +20,20 @@ For now, we will include Wen's source code in this project. Hopefully Wen's
 project will become easier to build and install as a standalone library on
 Windows, Linux, and Mac in the future.
 
+
+
+## Advanced arma constructors
+## This was resulting in NaNs in incoming x values
+double f(Variable* x) const
+{
+	arma::mat X(x->ObtainWriteEntireData(), _n, _p, false, true);
+	return objFun(X);
+}
+
+void EucGrad(Variable* x, Vector* egf) const
+{
+	arma::mat X(x->ObtainWriteEntireData(), _n, _p, false, true);
+	const arma::mat& G = gradFun(X);
+	CopyFrom(egf, G);
+}
+

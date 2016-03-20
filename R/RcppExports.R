@@ -9,10 +9,9 @@ brockett <- function() {
 	.Call('roptlib_brockett', PACKAGE = 'roptlib')
 }
 
-manifold.optim <- function(X0 = NULL, prob, method = "LRBFGS", 
-	mani.defn, mani.params = get.manifold.params(),
-	solver.params = get.solver.params(), H0 = NULL,
-	has.hhr = FALSE)
+manifold.optim <- function(prob, mani.defn, method = "LRBFGS", 
+	mani.params = get.manifold.params(), solver.params = get.solver.params(),
+	x0 = NULL, H0 = NULL, has.hhr = FALSE)
 {
 	if (class(mani.params) != "roptlib::manifold.params") {
 		stop("mani.params argument should be of class roptlib::manifold.params")
@@ -22,8 +21,8 @@ manifold.optim <- function(X0 = NULL, prob, method = "LRBFGS",
 		stop("solver.arams argument should be of class roptlib::solver.params")
 	}
 
-	if (is.null(X0)) {
-		X0 <- matrix(0, 0, 0)
+	if (is.null(x0)) {
+		x0 <- matrix(0, 0, 0)
 	}
 
 	if (is.null(H0)) {
@@ -41,7 +40,7 @@ manifold.optim <- function(X0 = NULL, prob, method = "LRBFGS",
 		}
 	}
 
-	res <- .Call('manifold_optim', PACKAGE = 'roptlib', X0, H0, prob,
+	res <- .Call('manifold_optim', PACKAGE = 'roptlib', x0, H0, prob,
 		mani.defn, mani.params, solver.params, method, has.hhr)
 	class(res) <- "Roptim"
 	return(res)
