@@ -10,7 +10,7 @@ o Add ability to set Hessians or use numerical default. How to use
   "EucHessianEta"?
 
 MINOR
-o 
+o See if we can make sourceCpp version of Brockett nicer to build 
 
 NOTE ON BUILD
 For now, we will include Wen's source code in this project. Hopefully Wen's
