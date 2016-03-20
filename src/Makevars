@@ -1,13 +1,37 @@
 PKG_LIBS=$(LAPACK_LIBS) $(BLAS_LIBS) $(FLIBS) #-L${R_HOME}/lib 
-PKG_CPPFLAGS=-IManifolds/ -IManifolds/Euclidean/ -IManifolds/Grassmann -IManifolds/L2Sphere/ -IManifolds/LowRank/ -IManifolds/Oblique/ -IManifolds/OrthGroup/ -IManifolds/PreShapeCurves -IManifolds/Sphere/ -IManifolds/Stiefel/ -IOthers/ -IProblems/ -IProblems/ElasticCurvesRO/ -IProblems/EucFrechetMean/ -IProblems/EucQuadratic/ -IProblems/GrassRQ -IProblems/ObliqueTestSparsePCA/ -IProblems/PreShapePathStraighten -IProblems/SPDMean -IProblems/SPDTensorDL -IProblems/StieBrockett/ -IProblems/StieSoftICA/ -IProblems/StieSumBrockett/ -IProblems/WeightedLowrank/ -ISolvers/
-# -IManifolds/CpxNStQOrth/
-#PKG_CPPFLAGS= -I${R_HOME}/include -I.
-
+PKG_CPPFLAGS=-I../inst/include \
+  -I../inst/include/roptlib \
+  -I../inst/include/roptlib/Manifolds \
+  -I../inst/include/roptlib/Manifolds/Euclidean \
+  -I../inst/include/roptlib/Manifolds/Grassmann \
+  -I../inst/include/roptlib/Manifolds/L2Sphere \
+  -I../inst/include/roptlib/Manifolds/LowRank \
+  -I../inst/include/roptlib/Manifolds/Oblique \
+  -I../inst/include/roptlib/Manifolds/OrthGroup \
+  -I../inst/include/roptlib/Manifolds/PreShapeCurves \
+  -I../inst/include/roptlib/Manifolds/SPDManifold \
+  -I../inst/include/roptlib/Manifolds/SPDTensor \
+  -I../inst/include/roptlib/Manifolds/Sphere \
+  -I../inst/include/roptlib/Manifolds/Stiefel \
+  -I../inst/include/roptlib/Others \
+  -I../inst/include/roptlib/Problems \
+  -I../inst/include/roptlib/Problems/ElasticCurvesRO \
+  -I../inst/include/roptlib/Problems/EucFrechetMean \
+  -I../inst/include/roptlib/Problems/EucQuadratic \
+  -I../inst/include/roptlib/Problems/GrassRQ \
+  -I../inst/include/roptlib/Problems/ObliqueTestSparsePCA \
+  -I../inst/include/roptlib/Problems/PreShapePathStraighten \
+  -I../inst/include/roptlib/Problems/SPDMean \
+  -I../inst/include/roptlib/Problems/SPDTensorDL \
+  -I../inst/include/roptlib/Problems/StieBrockett \
+  -I../inst/include/roptlib/Problems/StieSoftICA \
+  -I../inst/include/roptlib/Problems/StieSumBrockett \
+  -I../inst/include/roptlib/Problems/WeightedLowrank \
+  -I../inst/include/roptlib/Solvers
 
 SOURCES=$(wildcard Manifolds/*.cpp Manifolds/Euclidean/*.cpp Manifolds/Grassmann/*.cpp Manifolds/L2Sphere/*.cpp Manifolds/LowRank/*.cpp Manifolds/Oblique/*.cpp Manifolds/OrthGroup/*.cpp Manifolds/PreShapeCurves/*.cpp Manifolds/Sphere/*.cpp Manifolds/Stiefel/*.cpp Others/*.cpp Problems/*.cpp Problems/ElasticCurvesRO/*.cpp Problems/EucFrechetMean/*.cpp Problems/EucQuadratic/*.cpp Problems/GrassRQ/*.cpp Problems/ObliqueTestSparsePCA/*.cpp Problems/PreShapePathStraighten/*.cpp Problems/StieBrockett/*.cpp Problems/StieSoftICA/*.cpp Problems/StieSumBrockett/*.cpp Problems/WeightedLowrank/*.cpp Solvers/*.cpp)
 # Manifolds/CpxNStQOrth/*.cpp
 
-#OBJECTS = RcppExports.o sopt.o sopt_rcg.o gopt.o spdopt.o blas_test.o $(SOURCES:.cpp=.o) brockett.o
 OBJECTS = ManifoldOptim.o RcppExports.o blas_test.o SolverFactory.o ManifoldFactory.o VariableFactory.o Util.o RProblem.o ManifoldOptimProblem.o BrockettProblem.o RoptlibModule.o $(SOURCES:.cpp=.o) brockett.o
 
 #clean:
