@@ -19,8 +19,8 @@ tx <- function(x) {
 	list(mu = mu, Sigma = S)
 }
 f <- function(x) {
-	a <- tx(x)
-	-sum(dmvnorm(y, mean = a$mu, sigma = a$Sigma, log = TRUE))
+	par <- tx(x)
+	-sum(dmvnorm(y, mean = par$mu, sigma = par$Sigma, log = TRUE))
 }
 
 # Take the problem above (defined in R) and make a Problem object for it.
