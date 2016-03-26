@@ -6,4 +6,4 @@ manual:
 	R -e 'library(devtools); document(roclets = c("collate", "rd"))'
 
 pdf: doc
-	R CMD Rd2pdf --force --no-preview .
+	R CMD Rd2pdf --force --no-preview --output=$(PROJNAME).pdf .
