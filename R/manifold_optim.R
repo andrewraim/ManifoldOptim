@@ -24,12 +24,12 @@ manifold.optim <- function(prob, mani.defn, method = "LRBFGS",
 	mani.params = get.manifold.params(), solver.params = get.solver.params(),
 	x0 = NULL, H0 = NULL, has.hhr = FALSE)
 {
-	if (class(mani.params) != "roptlib::manifold.params") {
-		stop("mani.params argument should be of class roptlib::manifold.params")
+	if (class(mani.params) != "Roptlib::manifold.params") {
+		stop("mani.params argument should be of class Roptlib::manifold.params")
 	}
 	
-	if (class(solver.params) != "roptlib::solver.params") {
-		stop("solver.arams argument should be of class roptlib::solver.params")
+	if (class(solver.params) != "Roptlib::solver.params") {
+		stop("solver.arams argument should be of class Roptlib::solver.params")
 	}
 
 	if (is.null(x0)) {
@@ -46,12 +46,12 @@ manifold.optim <- function(prob, mani.defn, method = "LRBFGS",
 	if (length(mani.defn) == 0) { stop("mani.defn must specify at least one manifold") }
 
 	for (i in 1:length(mani.defn)) {
-		if (class(mani.defn[[i]]) != "roptlib::manifold.defn") {
-			stop("Each entry of mani.defn argument should be of class roptlib::manifold.defn")
+		if (class(mani.defn[[i]]) != "Roptlib::manifold.defn") {
+			stop("Each entry of mani.defn argument should be of class Roptlib::manifold.defn")
 		}
 	}
 
-	res <- .Call('manifold_optim', PACKAGE = 'roptlib', x0, H0, prob,
+	res <- .Call('manifold_optim', PACKAGE = 'Roptlib', x0, H0, prob,
 		mani.defn, mani.params, solver.params, method, has.hhr)
 	class(res) <- "Roptim"
 	return(res)

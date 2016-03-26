@@ -51,7 +51,7 @@
 #' Technical Report, 2012.
 #'
 #' @docType package
-#' @name roptlib-package
+#' @name Roptlib-package
 #'
 #' @examples
 #' data(breastpump)

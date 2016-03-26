@@ -16,7 +16,7 @@ Then from R install the software in this repository:
 > library('roptlib')
 
 Test routines to evaluate functionality are located in this repository under:
-roptlib/roptlib/testing
+Roptlib/test
 
 ### Who do I talk to? ###
 

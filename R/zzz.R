@@ -1,3 +1,3 @@
-#.onLoad <- function(libname = find.package("roptlib"), pkgname = "roptlib") {
+#.onLoad <- function(libname = find.package("Roptlib"), pkgname = "Roptlib") {
 #	loadRcppModules()
 #}

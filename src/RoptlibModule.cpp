@@ -1,7 +1,7 @@
 #include <RcppArmadillo.h>
 #include "RProblem.h"
 
-RCPP_MODULE(roptlib_module) {
+RCPP_MODULE(Roptlib_module) {
 	class_<RProblem>("RProblem")
 	.constructor<Function,Function>()
 	.constructor<Function>()

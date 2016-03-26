@@ -31,14 +31,14 @@ get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
 			 Max_Iteration = as.integer(Max_Iteration),
 			 IsCheckParams = as.integer(IsCheckParams),
 			 IsCheckGradHess = as.integer(IsCheckGradHess)),
-		class = c("roptlib::solver.params")
+		class = c("Roptlib::solver.params")
 	)
 }
 
 get.manifold.params <- function(IsCheckParams = FALSE) {
 	structure(
 		list(IsCheckParams = as.integer(IsCheckParams)),
-		class = c("roptlib::manifold.params")
+		class = c("Roptlib::manifold.params")
 	)
 }
 
@@ -50,7 +50,7 @@ get.stiefel.defn <- function(n, p, m = 1, numofmani = 1, ParamSet = 1) {
 			 m = 1,
 			 numofmani = numofmani,
 			 ParamSet = ParamSet),
-		class = c("roptlib::manifold.defn")
+		class = c("Roptlib::manifold.defn")
 	)
 }
 
@@ -62,7 +62,7 @@ get.grassmann.defn <- function(n, p, numofmani = 1, ParamSet = 1) {
 			 m = 1,
 			 numofmani = numofmani,
 			 ParamSet = ParamSet),
-		class = c("roptlib::manifold.defn")
+		class = c("Roptlib::manifold.defn")
 	)
 }
 
@@ -74,7 +74,7 @@ get.spd.defn <- function(n, numofmani = 1, ParamSet = 1) {
 			 m = 1,
 			 numofmani = numofmani,
 			 ParamSet = ParamSet),
-		class = c("roptlib::manifold.defn")
+		class = c("Roptlib::manifold.defn")
 	)
 }
 
@@ -86,7 +86,7 @@ get.sphere.defn <- function(n, numofmani = 1, ParamSet = 1) {
 			 m = 1,
 			 numofmani = numofmani,
 			 ParamSet = ParamSet),
-		class = c("roptlib::manifold.defn")
+		class = c("Roptlib::manifold.defn")
 	)
 }
 
@@ -98,7 +98,7 @@ get.oblique.defn <- function(n, m, numofmani = 1, ParamSet = 1) {
 			 m = m,
 			 numofmani = numofmani,
 			 ParamSet = ParamSet),
-		class = c("roptlib::manifold.defn")
+		class = c("Roptlib::manifold.defn")
 	)
 }
 
@@ -110,7 +110,7 @@ get.euclidean.defn <- function(n, m, numofmani = 1, ParamSet = 1) {
 			 m = m,
 			 numofmani = numofmani,
 			 ParamSet = ParamSet),
-		class = c("roptlib::manifold.defn")
+		class = c("Roptlib::manifold.defn")
 	)
 }
 
@@ -122,7 +122,7 @@ get.lowrank.defn <- function(n, m, p, numofmani = 1, ParamSet = 1) {
 			 m = m,
 			 numofmani = numofmani,
 			 ParamSet = ParamSet),
-		class = c("roptlib::manifold.defn")
+		class = c("Roptlib::manifold.defn")
 	)
 }
 
@@ -134,7 +134,7 @@ get.orthgroup.defn <- function(n, numofmani = 1, ParamSet = 1) {
 			 m = 1,
 			 numofmani = numofmani,
 			 ParamSet = ParamSet),
-		class = c("roptlib::manifold.defn")
+		class = c("Roptlib::manifold.defn")
 	)
 }
 
@@ -146,6 +146,6 @@ get.l2sphere.defn <- function(n, numofmani = 1, ParamSet = 1) {
 			 m = 1,
 			 numofmani = numofmani,
 			 ParamSet = ParamSet),
-		class = c("roptlib::manifold.defn")
+		class = c("Roptlib::manifold.defn")
 	)
 }

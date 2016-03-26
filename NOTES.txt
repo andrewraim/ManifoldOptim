@@ -22,6 +22,11 @@ project will become easier to build and install as a standalone library on
 Windows, Linux, and Mac in the future.
 
 
+## A Perfomance Issue
+## The following Makevar flags helped to stop all the warnings, but
+## they seem to degrade the performance significantly - by 2x to 3x
+-DARMA_DONT_USE_BLAS -DARMA_DONT_USE_LAPACK
+
 ## Advanced arma constructors
 ## This was resulting in NaNs in incoming x values
 double f(Variable* x) const

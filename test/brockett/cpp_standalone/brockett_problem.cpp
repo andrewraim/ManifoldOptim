@@ -1,6 +1,6 @@
-//[[Rcpp::depends(RcppArmadillo,roptlib)]]
+//[[Rcpp::depends(RcppArmadillo,Roptlib)]]
 #include <RcppArmadillo.h>
-#include <roptlib.h>
+#include <Roptlib.h>
 
 using namespace Rcpp;
 using namespace ROPTLIB;

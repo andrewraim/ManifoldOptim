@@ -1,8 +1,4 @@
-library(Rcpp)
-library(RcppArmadillo)
-library(roptlib)
-
-# source("util.R")
+library(Roptlib)
 
 set.seed(1234)
 
@@ -16,44 +12,45 @@ tx <- function(x) { matrix(x, n, p) }
 
 # This is currently necessary to compile from outside of the project.
 # Is there a nicer way to do this, without changing the source code too much?
-# base.dir should point to the area where the roptlib package is installed. For
+# base.dir should point to the area where the Roptlib package is installed. For
 # example, my R packages are installed in
 # /home/araim/R/x86_64-pc-linux-gnu-library/3.2
 base.dir <- .libPaths()[1]
 Sys.setenv(PKG_CPPFLAGS =
 	paste(
-		sprintf("-I%s/roptlib/include", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Manifolds", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Manifolds/Euclidean", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Manifolds/Grassmann", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Manifolds/L2Sphere", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Manifolds/LowRank", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Manifolds/Oblique", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Manifolds/OrthGroup", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Manifolds/PreShapeCurves", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Manifolds/SPDManifold", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Manifolds/SPDTensor", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Manifolds/Sphere", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Manifolds/Stiefel", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Others", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Problems", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Problems/ElasticCurvesRO", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Problems/EucFrechetMean", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Problems/EucQuadratic", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Problems/GrassRQ", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Problems/ObliqueTestSparsePCA", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Problems/PreShapePathStraighten", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Problems/SPDMean", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Problems/SPDTensorDL", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Problems/StieBrockett", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Problems/StieSoftICA", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Problems/StieSumBrockett", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Problems/WeightedLowrank", base.dir),
-		sprintf("-I%s/roptlib/include/roptlib/Solvers", base.dir)
+		sprintf("-I%s/Roptlib/include", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Manifolds", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Manifolds/Euclidean", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Manifolds/Grassmann", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Manifolds/L2Sphere", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Manifolds/LowRank", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Manifolds/Oblique", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Manifolds/OrthGroup", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Manifolds/PreShapeCurves", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Manifolds/SPDManifold", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Manifolds/SPDTensor", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Manifolds/Sphere", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Manifolds/Stiefel", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Others", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Problems", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Problems/ElasticCurvesRO", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Problems/EucFrechetMean", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Problems/EucQuadratic", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Problems/GrassRQ", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Problems/ObliqueTestSparsePCA", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Problems/PreShapePathStraighten", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Problems/SPDMean", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Problems/SPDTensorDL", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Problems/StieBrockett", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Problems/StieSoftICA", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Problems/StieSumBrockett", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Problems/WeightedLowrank", base.dir),
+		sprintf("-I%s/Roptlib/include/Roptlib/Solvers", base.dir),
+		"-DR_BUILD -DARMA_DONT_USE_BLAS -DARMA_DONT_USE_LAPACK"
 	)
 )
-Sys.setenv(PKG_LIBS = sprintf("%s/roptlib/libs/roptlib.so", base.dir))
+Sys.setenv(PKG_LIBS = sprintf("%s/Roptlib/libs/Roptlib.so", base.dir))
 
 Sys.getenv("PKG_CPPFLAGS")
 Sys.getenv("PKG_LIBS")

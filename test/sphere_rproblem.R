@@ -1,6 +1,4 @@
-#library(Rcpp)
-#library(RcppArmadillo)
-library(roptlib)
+library(Roptlib)
 library(mvtnorm)
 
 set.seed(1234)
@@ -18,7 +16,7 @@ f <- function(x) {
 
 # Take the problem above (defined in R) and make a Problem object for it.
 # The Problem can be passed to the optimizer in C++
-mod <- Module("roptlib_module", PACKAGE = "roptlib")
+mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
 prob <- new(mod$RProblem, f)
 
 x0 <- diag(1, p)[,1]

@@ -5,7 +5,7 @@
 // This function informs the R user that they can't access gradFun from there.
 // TBD: Is this better than asking for the user to set up numDeriv themselves?
 RProblem::RProblem(const Rcpp::Function& objFun)
-: _objFun(objFun), _gradFun(Environment::namespace_env("roptlib")["default.grad"]),
+: _objFun(objFun), _gradFun(Environment::namespace_env("Roptlib")["default.grad"]),
   _useNumericalGrad(true), ManifoldOptimProblem()
 {
 }

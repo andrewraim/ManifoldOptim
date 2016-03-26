@@ -1,8 +1,4 @@
-library(Rcpp)
-library(RcppArmadillo)
-library(roptlib)
-
-source("util.R")
+library(Roptlib)
 
 set.seed(1234)
 
@@ -15,7 +11,7 @@ D <- diag(p:1, p)
 tx <- function(x) { matrix(x, n, p) }
 
 # The Problem class is written in C++. Get a handle to it and set it up from R
-mod <- Module("Brockett_module", PACKAGE = "roptlib")
+mod <- Module("Brockett_module", PACKAGE = "Roptlib")
 prob <- new(mod$BrockettProblem, B, D)
 
 X0 <- orthonorm(matrix(rnorm(n*p), nrow=n, ncol=p))

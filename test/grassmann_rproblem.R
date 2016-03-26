@@ -1,10 +1,6 @@
 # AMR: I'm not sure if I understand this problem correctly...
+library(Roptlib)
 
-library(Rcpp)
-library(RcppArmadillo)
-library(roptlib)
-
-source("util.R")
 set.seed(1234)
 
 p <- 25
@@ -26,7 +22,7 @@ g <- function(x) {
 }
 
 # Create an RProblem for the above
-mod <- Module("roptlib_module", PACKAGE = "roptlib")
+mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
 prob <- new(mod$RProblem, f, g)
 
 # Random starting matrix
