@@ -40,7 +40,8 @@
 #include <cmath>
 /*If ROPTLIB is not compiled in Matlab, then the following wrapper functions of blas and lapack
   are included.*/
-#ifndef MATLAB_MEX_FILE
+// #ifndef MATLAB_MEX_FILE
+#if !defined(MATLAB_MEX_FILE) && !defined(R_BUILD)
 
 // blas and lapack related
 #include <R_ext/BLAS.h>
@@ -61,7 +62,7 @@
 #define zunmqr_ zunmqr
 
 
-/*#include <dgemm.h>
+#include <dgemm.h>
 #include <dgetrf.h>
 #include <dgetrs.h>
 #include <dgemv.h>
@@ -100,8 +101,99 @@
 #include <zgemm.h>
 #include <zscal.h>
 #include <zgeqp3.h>
-#include <zunmqr.h>*/
+#include <zunmqr.h>
 #endif // end of ifndef MATLAB_MEX_FILE
+
+
+#if defined(R_BUILD)
+
+// blas and lapack related
+//#include <RcppArmadillo.h>
+//#include <Rmath.h>
+#include <R_ext/BLAS.h>
+#include <R_ext/Lapack.h>
+#include <cstdio>
+//#include <R_ext/RS.h>
+
+#define integer int
+#define doublecomplex Rcomplex
+
+//using namespace arma;
+
+/*
+extern "C"
+{
+
+// From BLAS
+// <R_ext/BLAS.h 
+extern void dscal(const int *n, const double *alpha, double *dx, const int *incx);
+extern void daxpy(const int *n, const double *alpha,
+                const double *dx, const int *incx,
+                double *dy, const int *incy);
+extern void dcopy(const int *n, const double *dx, const int *incx,
+                double *dy, const int *incy);
+extern void dger(const int *m, const int *n, const double *alpha,
+               const double *x, const int *incx,
+               const double *y, const int *incy,
+               double *a, const int *lda);
+extern void dtrsm(const char *side, const char *uplo,
+                const char *transa, const char *diag,
+                const int *m, const int *n, const double *alpha,
+                const double *a, const int *lda,
+                double *b, const int *ldb);
+extern void dsymv(const char *uplo, const int *n, const double *alpha,
+                const double *a, const int *lda,
+                const double *x, const int *incx,
+                const double *beta, double *y, const int *incy);
+
+// From LAPACK
+// <R_ext/Lapack.h>
+extern void dlarfx(const char* side, const int* m, const int* n,
+                 const double* v, const double* tau,
+                 double* c, const int* ldc, double* work);
+extern void dgeqp3(const int* m, const int* n, double* a, const int* lda,
+                 int* jpvt, double* tau, double* work, const int* lwork,
+                 int* info);
+extern void dormqr(const char* side, const char* trans,
+                 const int* m, const int* n, const int* k,
+                 const double* a, const int* lda,
+                 const double* tau, double* c, const int* ldc,
+                 double* work, const int* lwork, int* info);
+extern void dgetrs(const char* trans, const int* n, const int* nrhs,
+                 const double* a, const int* lda, const int* ipiv,
+                 double* b, const int* ldb, int* info);
+
+#define dscal_ dscal
+#define daxpy_ daxpy
+#define dcopy_ dcopy
+#define dger_ dger
+#define dlarfx_ dlarfx
+#define dgeqp3_ dgeqp3
+#define dtrsm_ dtrsm
+#define dormqr_ dormqr
+#define dsymv_ dsymv
+#define dgetrs_ dgetrs
+}
+*/
+
+//#define DGEMM_ dgemm
+
+//#define ddot arma::ddot
+//#define ddot_ ddot
+
+//#define daxpy_ daxpy
+//#define dgemv_ dgemv
+
+//#define zdotc_ zdotc
+//#define zgegs_ zgegs
+//#define ztgsyl_ ztgsyl
+//#define zgees_ zgees
+//#define ztrtrs_ ztrtrs
+//#define zgemm_ zgemm
+//#define zscal_ zscal
+//#define zgeqp3_ zgeqp3
+//#define zunmqr_ zunmqr
+#endif
 
 #ifdef _WIN64 // The following code is compiled only when this library is compiled in Windows (64-bit only)
 /*If the code is compile under DEBUG mode, then test wheter there is memory leakage or not*/
@@ -224,6 +316,8 @@ const class {
 typedef std::map<std::string, double> PARAMSMAP;
 
 /*Define the number PI*/
+#ifndef PI
 #define PI 3.14159265358979323846264
+#endif
 
 #endif // end of DEF_H

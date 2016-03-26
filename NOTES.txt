@@ -6,11 +6,17 @@ o Performance seems to be an order of magnitude slower now than with
   constructor to avoid copying. How about "ArmaMatProblem"?
 o If the above works, try adding a general ArmaProblem that wraps Variables
   with arma::vecs
+o Try Sean's user_interface.h idea to avoid huge #include block in sourceCpp
+  example.
 o Add ability to set Hessians or use numerical default. How to use
   "EucHessianEta"?
 
 MINOR
 o See if we can make sourceCpp version of Brockett nicer to build 
+o Hide some of the manifolds and solvers that we don't have under control?
+o Try a small Sphere manifold example
+o Stop warnings on compilation
+o Add documentation for functions
 
 NOTE ON BUILD
 For now, we will include Wen's source code in this project. Hopefully Wen's

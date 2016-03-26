@@ -7,6 +7,7 @@
 
 using namespace Rcpp;
 
+/*
 // blas_test
 List blas_test();
 RcppExport SEXP roptlib_blas_test() {
@@ -28,6 +29,7 @@ BEGIN_RCPP
 	return __result;
 END_RCPP
 }
+*/
 
 // The Problem object is passed from R, but it actually represents a C++ class.
 // We want to take the Problem object back to C++ now. The solution below was
