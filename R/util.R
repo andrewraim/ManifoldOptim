@@ -16,6 +16,8 @@ print.Roptim <- function(x)
 	# head(x$funSeries)
 	# head(x$gradSeries)
 	# head(x$timeSeries)
+
+	return(x)
 }
 
 default.grad <- function(x) {

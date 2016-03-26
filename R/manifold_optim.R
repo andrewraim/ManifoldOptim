@@ -1,6 +1,6 @@
 #' Manifold optimization
 #'
-#' Optimizes a function on a manifold
+#' Optimize a function on a manifold
 #'
 #' @param prob Problem definition
 #' @param mani.defn Manifold definition

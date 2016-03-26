@@ -1,3 +1,14 @@
+#' Get parameters to initialize solver
+#'
+#' @param isconvex Indicator for whether the function is convex
+#' @param DEBUG TBD
+#' @param Tolerance TBD
+#' @param Max_Iteration TBD
+#' @param IsCheckParams TBD
+#' @param IsCheckGradHess TBD
+#'
+#' @return List containing input arguments for solver
+#'
 get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
 	Max_Iteration = 1000, IsCheckParams = FALSE, IsCheckGradHess = FALSE) {
 	structure(
@@ -11,6 +22,12 @@ get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
 	)
 }
 
+#' Get parameters to initialize manifold
+#'
+#' @param IsCheckParams TBD
+#'
+#' @return List containing input arguments for manifold
+#'
 get.manifold.params <- function(IsCheckParams = FALSE) {
 	structure(
 		list(IsCheckParams = as.integer(IsCheckParams)),
