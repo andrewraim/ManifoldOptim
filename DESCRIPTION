@@ -9,4 +9,5 @@ Description: More about what it does (maybe more than one line)
 License: What license is it under?
 Imports: Rcpp (>= 0.12.0), RcppArmadillo
 LinkingTo: Rcpp, RcppArmadillo
+Depends: Rcpp, RcppArmadillo
 RcppModules: roptlib_module

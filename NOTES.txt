@@ -14,8 +14,6 @@ o Add ability to set Hessians or use numerical default. How to use
 MINOR
 o See if we can make sourceCpp version of Brockett nicer to build 
 o Hide some of the manifolds and solvers that we don't have under control?
-o Try a small Sphere manifold example
-o Stop warnings on compilation
 o Add documentation for functions
 
 NOTE ON BUILD
