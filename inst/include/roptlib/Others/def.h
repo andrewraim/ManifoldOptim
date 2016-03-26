@@ -118,6 +118,9 @@
 #define integer int
 #define doublecomplex Rcomplex
 
+#undef ARMA_USE_BLAS
+#undef ARMA_USE_LAPACK
+
 //using namespace arma;
 
 /*
