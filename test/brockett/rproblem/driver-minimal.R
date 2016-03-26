@@ -1,0 +1,24 @@
+set.seed(1234)
+
+p <- 5; n <- 150
+B <- matrix(rnorm(n*n), nrow=n)
+B <- B + t(B)
+D <- diag(p:1, p)
+
+tx <- function(x) { matrix(x, n, p) }
+f <- function(x) { X <- tx(x); Trace( t(X) %*% B %*% X %*% D ) }
+g <- function(x) { X <- tx(x); 2 * B %*% X %*% D }
+
+mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
+prob <- new(mod$RProblem, f, g)
+
+X0 <- as.numeric(orthonorm(matrix(rnorm(n*p), nrow=n, ncol=p)))
+mani.params <- get.manifold.params(IsCheckParams = TRUE)
+solver.params <- get.solver.params(isconvex = TRUE, IsCheckParams = TRUE)
+mani.defn <- list()
+mani.defn[[1]] <- get.stiefel.defn(n, p)
+
+res <- manifold.optim(prob, mani.defn, method = "RTRSR1",
+	mani.params = mani.params, solver.params = solver.params, x0 = x0)
+print(res)
+head(tx(res$xopt))

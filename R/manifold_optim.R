@@ -1,24 +1,41 @@
-#' Illustration of crayon colors
+#' Manifold optimization
 #'
-#' Creates a plot of the crayon colors in \code{\link{brocolors}}
+#' Optimizes a function on a manifold
 #'
-#' @param method2order method to order colors (\code{"hsv"} or \code{"cluster"})
-#' @param cex character expansion for the text
-#' @param mar margin paramaters; vector of length 4 (see \code{\link[graphics]{par}})
+#' @param prob Problem definition
+#' @param mani.defn Manifold definition
+#' @param method Name of optimization method
+#' @param mani.params Arguments to configure the manifold
+#' @param solver.params Arguments to configure the solver
+#' @param x0 Starting point for optimization
+#' @param H0 Initial value of Hessian
+#' @param has.hhr TBD
 #'
-#' @return None
+#' @return
+#' \item{xopt}{Point returned by the solver}
+#' \item{fval}{Value of the function evaluated at \code{xopt}}
+#' \item{normgf}{0.01388839}
+#' \item{normgfgf0}{5.768093e-05}
+#' \item{iter}{Number of iterations taken by the solver}
+#' \item{num.obj.eval}{349}
+#' \item{num.grad.eval}{349}
+#' \item{nR}{349}
+#' \item{nV}{349}
+#' \item{nVp}{0}
+#' \item{nH}{1939}
+#' \item{elapsed}{Elapsed time of the solve (in seconds)}
 #'
-#' @author Karl W Broman, \email{kbroman@@biostat.wisc.edu}
-#' @references \url{http://en.wikipedia.org/wiki/List_of_Crayola_crayon_colors}
-#' @seealso \code{\link{brocolors}}
-#' @keywords hplot
+# @author Karl W Broman, \email{kbroman@@biostat.wisc.edu}
+# @references \url{http://en.wikipedia.org/wiki/List_of_Crayola_crayon_colors}
+# @seealso \code{\link{brocolors}}
+# @keywords hplot
 #'
 #' @examples
-#' plot_crayons()
+#' @example test/brockett/rproblem/driver-minimal.R
 #'
-#' @export
-#' @importFrom grDevices rgb2hsv
-#' @importFrom graphics par plot rect text
+# @export
+# @importFrom grDevices rgb2hsv
+# @importFrom graphics par plot rect text
 #'
 manifold.optim <- function(prob, mani.defn, method = "LRBFGS", 
 	mani.params = get.manifold.params(), solver.params = get.solver.params(),

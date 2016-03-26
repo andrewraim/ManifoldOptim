@@ -1,12 +1,12 @@
 Package: Roptlib
 Type: Package
-Title: What the package does (short line)
-Version: 1.0
-Date: 2015-12-01
+Title: Optimization of real-valued functions on Riemannian manifolds
+Version: 0.0.1
+Date: 2016-03-26
 Author: Sean Martin, Andrew M. Raim, Kofi P. Adragni
 Maintainer: Kofi Adragni <kofi@umbc.edu>
-Description: More about what it does (maybe more than one line)
-License: What license is it under?
+Description: TBD (>= one line)
+License: GPL (>= 2)
 Imports: Rcpp (>= 0.12.0), RcppArmadillo
 LinkingTo: Rcpp, RcppArmadillo
 Depends: Rcpp, RcppArmadillo
