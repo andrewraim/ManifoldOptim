@@ -28,8 +28,7 @@ head(prob$gradFun(x0))
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
 solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-4,
 	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
-mani.defn <- list()
-mani.defn[[1]] <- get.sphere.defn(p)
+mani.defn <- get.sphere.defn(p)
 
 res <- manifold.optim(prob, mani.defn, method = "LRBFGS", 
 	mani.params = mani.params, solver.params = solver.params, x0 = x0)

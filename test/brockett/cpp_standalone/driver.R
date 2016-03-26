@@ -68,8 +68,7 @@ head(prob$gradFun(X0))	# Test the grad fn
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
 solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-4,
 	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
-mani.defn <- list()
-mani.defn[[1]] <- get.stiefel.defn(n, p)
+mani.defn <- get.stiefel.defn(n, p)
 
 res <- manifold.optim(prob, mani.defn, method = "RTRSR1",
 	mani.params = mani.params, solver.params = solver.params, x0 = x0)

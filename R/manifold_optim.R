@@ -14,16 +14,16 @@
 #' @return
 #' \item{xopt}{Point returned by the solver}
 #' \item{fval}{Value of the function evaluated at \code{xopt}}
-#' \item{normgf}{0.01388839}
-#' \item{normgfgf0}{5.768093e-05}
+#' \item{normgf}{TBD}
+#' \item{normgfgf0}{TBD}
 #' \item{iter}{Number of iterations taken by the solver}
-#' \item{num.obj.eval}{349}
-#' \item{num.grad.eval}{349}
-#' \item{nR}{349}
-#' \item{nV}{349}
-#' \item{nVp}{0}
-#' \item{nH}{1939}
-#' \item{elapsed}{Elapsed time of the solve (in seconds)}
+#' \item{num.obj.eval}{TBD}
+#' \item{num.grad.eval}{TBD}
+#' \item{nR}{TBD}
+#' \item{nV}{TBD}
+#' \item{nVp}{TBD}
+#' \item{nH}{TBD}
+#' \item{elapsed}{Elapsed time for the solver (in seconds)}
 #'
 # @author Karl W Broman, \email{kbroman@@biostat.wisc.edu}
 # @references \url{http://en.wikipedia.org/wiki/List_of_Crayola_crayon_colors}
@@ -60,16 +60,17 @@ manifold.optim <- function(prob, mani.defn, method = "LRBFGS",
 	if (is.null(solver.params$IsCheckParams)) { solver.params$IsCheckParams = 0 }
 	if (is.null(solver.params$IsCheckGradHess)) { solver.params$IsCheckGradHess = 0 }
 	if (is.null(mani.params$IsCheckParams)) { mani.params$IsCheckParams = 0 }
-	if (length(mani.defn) == 0) { stop("mani.defn must specify at least one manifold") }
 
-	for (i in 1:length(mani.defn)) {
-		if (class(mani.defn[[i]]) != "Roptlib::manifold.defn") {
-			stop("Each entry of mani.defn argument should be of class Roptlib::manifold.defn")
-		}
+	if (class(mani.defn) == "Roptlib::manifold.defn") {
+		mani.defn.list <- get.product.defn(mani.defn)
+	} else if (class(mani.defn) == "Roptlib::product.manifold.defn") {
+		mani.defn.list <- mani.defn
+	} else {
+		stop("mani.defn is not a valid manifold definition")
 	}
 
 	res <- .Call('manifold_optim', PACKAGE = 'Roptlib', x0, H0, prob,
-		mani.defn, mani.params, solver.params, method, has.hhr)
+		mani.defn.list, mani.params, solver.params, method, has.hhr)
 	class(res) <- "Roptim"
 	return(res)
 }

@@ -2,8 +2,7 @@
 
 MAJOR
 o Performance seems to be an order of magnitude slower now than with
-  earlier/simpler implementation. Try Sean's suggestion - advanced arma
-  constructor to avoid copying. How about "ArmaMatProblem"?
+  earlier/simpler implementation.
 o If the above works, try adding a general ArmaProblem that wraps Variables
   with arma::vecs
 o Try Sean's user_interface.h idea to avoid huge #include block in sourceCpp
@@ -16,14 +15,14 @@ o See if we can make sourceCpp version of Brockett nicer to build
 o Hide some of the manifolds and solvers that we don't have under control?
 o Add documentation for functions
 
-NOTE ON BUILD
+
+## NOTE ON BUILD
 For now, we will include Wen's source code in this project. Hopefully Wen's
 project will become easier to build and install as a standalone library on
 Windows, Linux, and Mac in the future.
 
-
 ## A Perfomance Issue
-## The following Makevar flags helped to stop all the warnings, but
+## The following Makevars flags helped to stop all the warnings, but
 ## they seem to degrade the performance significantly - by 2x to 3x
 -DARMA_DONT_USE_BLAS -DARMA_DONT_USE_LAPACK
 

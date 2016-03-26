@@ -1,3 +1,28 @@
+#' Product manifold definition
+#'
+#' Define a product manifold composed of simple manifolds
+#'
+#' @param ... One or more simple manifold objects
+#'
+#' @return List containing manifold definitions for the product manifold
+#'
+# @examples
+# plot_crayons()
+#'
+get.product.defn <- function(...) {
+	x <- list(...)
+	L <- length(x)
+	if (L == 0) { stop("Must provide at least one simple manifold") }
+	
+	for (i in 1:L) {
+		if (class(x[[i]]) != "Roptlib::manifold.defn") {
+			stop("Each entry of mani.defn argument should be of class Roptlib::manifold.defn")
+		}
+	}
+	
+	structure(x, class = c("Roptlib::product.manifold.defn"))
+}
+
 #' Simple manifold definitions
 #'
 #' Get definitions for simple manifolds
@@ -8,7 +33,7 @@
 #' @param numofmani Multiplicity of the space
 #' @param ParamSet TBD
 #'
-#' @return List of containing input arguments and name field denoting the type of manifold
+#' @return List containing input arguments and name field denoting the type of manifold
 #'
 # @examples
 # plot_crayons()

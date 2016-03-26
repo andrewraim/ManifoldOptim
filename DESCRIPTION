@@ -5,7 +5,7 @@ Version: 0.0.1
 Date: 2016-03-26
 Author: Sean Martin, Andrew M. Raim, Kofi P. Adragni
 Maintainer: Kofi Adragni <kofi@umbc.edu>
-Description: TBD (>= one line)
+Description: TBD (can be multiple lines)
 License: GPL (>= 2)
 Imports: Rcpp (>= 0.12.0), RcppArmadillo
 LinkingTo: Rcpp, RcppArmadillo
