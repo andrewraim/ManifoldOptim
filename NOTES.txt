@@ -3,17 +3,18 @@
 MAJOR
 o Performance seems to be an order of magnitude slower now than with
   earlier/simpler implementation.
-o If the above works, try adding a general ArmaProblem that wraps Variables
-  with arma::vecs
 o Try Sean's user_interface.h idea to avoid huge #include block in sourceCpp
   example.
 o Add ability to set Hessians or use numerical default. How to use
   "EucHessianEta"?
 
 MINOR
+o Merge in Sean's changes in srm2 branch
+	He coded up a base class for our Problems.
+	He might have also done something with user_interface.h
 o See if we can make sourceCpp version of Brockett nicer to build 
 o Hide some of the manifolds and solvers that we don't have under control?
-o Add documentation for functions
+o Document all public functions
 
 
 ## NOTE ON BUILD
@@ -21,13 +22,13 @@ For now, we will include Wen's source code in this project. Hopefully Wen's
 project will become easier to build and install as a standalone library on
 Windows, Linux, and Mac in the future.
 
-## A Perfomance Issue
+## A Performance Issue
 ## The following Makevars flags helped to stop all the warnings, but
 ## they seem to degrade the performance significantly - by 2x to 3x
 -DARMA_DONT_USE_BLAS -DARMA_DONT_USE_LAPACK
 
 ## Advanced arma constructors
-## This was resulting in NaNs in incoming x values
+## This was resulting in NaNs in incoming x values, so couldn't use it
 double f(Variable* x) const
 {
 	arma::mat X(x->ObtainWriteEntireData(), _n, _p, false, true);
