@@ -1,4 +1,4 @@
-useDynLib(Roptlib)
+useDynLib(Roptlib, .registration = TRUE)
 # importFrom(Rcpp, evalCpp)
 import(Rcpp)
 exportPattern("^[[:alpha:]]+")

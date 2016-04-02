@@ -1,7 +1,7 @@
 #ifndef MANIFOLD_OPTIM_PROBLEM_H
 #define MANIFOLD_OPTIM_PROBLEM_H
 
-#include "Problems/Problem.h"
+#include "Problem.h"
 //#include "Util.h"
 #include <cstring>
 #include <def.h>

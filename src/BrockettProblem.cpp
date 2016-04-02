@@ -1,5 +1,5 @@
 #include <RcppArmadillo.h>
-#include "Problems/Problem.h"
+#include "Problem.h"
 #include "Util.h"
 
 using namespace Rcpp;

@@ -1,7 +1,7 @@
 // [[Rcpp::depends(RcppArmadillo)]]
 #include <RcppArmadillo.h>
 #include <Rcpp.h>
-#include "Problems/Problem.h"
+#include "Problem.h"
 
 using namespace Rcpp;
 

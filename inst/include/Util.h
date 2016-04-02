@@ -3,8 +3,8 @@
 
 // [[Rcpp::depends(RcppArmadillo)]]
 #include <RcppArmadillo.h>
-#include "Manifolds/SmartSpace.h"
-#include "Manifolds/ProductElement.h"
+#include "SmartSpace.h"
+#include "ProductElement.h"
 #include "def.h"
 #include <exception>
 
