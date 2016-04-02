@@ -19,6 +19,3 @@ SOURCES=$(wildcard Manifolds/*.cpp Manifolds/Euclidean/*.cpp \
 OBJECTS = ManifoldOptim.o RcppExports.o SolverFactory.o ManifoldFactory.o \
   VariableFactory.o Util.o RProblem.o ManifoldOptimProblem.o \
   BrockettProblem.o RoptlibModule.o $(SOURCES:.cpp=.o)
-
-#clean:
-#	@rm -f $(OBJECTS)

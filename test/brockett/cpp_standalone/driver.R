@@ -10,14 +10,9 @@ D <- diag(p:1, p)
 
 tx <- function(x) { matrix(x, n, p) }
 
-# This is currently necessary to compile from outside of the project.
-# Is there a nicer way to do this, without changing the source code too much?
-# base.dir should point to the area where the Roptlib package is installed. For
-# example, my R packages are installed in
-# /home/araim/R/x86_64-pc-linux-gnu-library/3.2
-base.dir <- .libPaths()[1]
+# This is currently necessary to compile a problem from outside of the project.
 Sys.setenv(PKG_CPPFLAGS = "-DR_BUILD -DARMA_DONT_USE_BLAS -DARMA_DONT_USE_LAPACK")
-Sys.setenv(PKG_LIBS = sprintf("%s/Roptlib/libs/Roptlib.so", base.dir))
+Sys.setenv(PKG_LIBS = Roptlib.LdFlags())
 
 # The Problem class is written in C++. Get a handle to it and set it up from R
 # Rcpp::sourceCpp("brockett_problem.cpp", verbose = TRUE, showOutput = TRUE, rebuild = TRUE)
