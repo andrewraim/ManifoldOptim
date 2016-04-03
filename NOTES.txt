@@ -5,7 +5,6 @@ o Add ability to set Hessians or use numerical default. How to use
   "EucHessianEta"?
 
 MINOR
-o See if we can make sourceCpp version of Brockett nicer to build 
 o Hide some of the manifolds and solvers that we don't have under control?
 o Document all public functions
 
@@ -19,8 +18,6 @@ Windows, Linux, and Mac in the future.
 ## The following Makevars flags helped to stop all the warnings, but
 ## they seem to degrade the performance significantly - by ~50%
 ## -DARMA_DONT_USE_BLAS -DARMA_DONT_USE_LAPACK
-##
-## 
 
 ## Advanced arma constructors
 ## This was resulting in NaNs in incoming x values, so couldn't use it
