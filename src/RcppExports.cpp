@@ -1,7 +1,7 @@
 // [[Rcpp::depends(RcppArmadillo)]]
 #include <RcppArmadillo.h>
 #include <Rcpp.h>
-#include "Problem.h"
+#include "ManifoldOptimProblem.h"
 
 using namespace Rcpp;
 
@@ -12,7 +12,7 @@ using namespace Rcpp;
 //	rcpp-modules-passing-object-pointer-back-to-c
 
 Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
-	ROPTLIB::Problem& prob, const Rcpp::List& maniDefn, const Rcpp::List& maniParams,
+	ManifoldOptimProblem& prob, const Rcpp::List& maniDefn, const Rcpp::List& maniParams,
 	const Rcpp::List& solverParams, const std::string&  method, bool hasHHR);
 RcppExport SEXP manifold_optim(SEXP sexp_initX, SEXP sexp_initH,
     SEXP sexp_prob, SEXP sexp_maniDefn, SEXP sexp_maniParams,
@@ -24,11 +24,12 @@ BEGIN_RCPP
 	Rcpp::traits::input_parameter<const arma::vec&>::type initX(sexp_initX);
 	Rcpp::traits::input_parameter<const arma::mat&>::type initH(sexp_initH);
 
-	std::string rtypename("Problem");
+	//std::string rtypename("Problem");
+	std::string rtypename("ManifoldOptimProblem");
 	Rcpp::S4 s4obj(sexp_prob);
 	Rcpp::Environment env(s4obj);
-	Rcpp::XPtr<ROPTLIB::Problem> xptr( env.get(".pointer") );
-	ROPTLIB::Problem* prob_ptr = static_cast<ROPTLIB::Problem*> (R_ExternalPtrAddr(xptr));
+	Rcpp::XPtr<ManifoldOptimProblem> xptr( env.get(".pointer") );
+	ManifoldOptimProblem* prob_ptr = static_cast<ManifoldOptimProblem*> (R_ExternalPtrAddr(xptr));
 
 	Rcpp::traits::input_parameter<const List&>::type maniDefn(sexp_maniDefn);
 	Rcpp::traits::input_parameter<const List&>::type maniParams(sexp_maniParams);

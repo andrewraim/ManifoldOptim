@@ -1,29 +1,26 @@
 #ifndef MANIFOLD_OPTIM_PROBLEM_H
 #define MANIFOLD_OPTIM_PROBLEM_H
 
-#include "Problem.h"
-//#include "Util.h"
+#include <RcppArmadillo.h>
 #include <cstring>
-#include <def.h>
 #include <assert.h>
 #include <iostream>
 
-using namespace ROPTLIB;
-
-class ManifoldOptimProblem : public Problem
+class ManifoldOptimProblem
 {
 
 public:
-	ManifoldOptimProblem() { _eps = 1e-8; }
-	virtual ~ManifoldOptimProblem() {}
-
-	virtual void EucGrad(Variable *x, Vector *egf) const;
+	ManifoldOptimProblem(bool useNumericalGrad)
+	: _useNumericalGrad(useNumericalGrad)
+	{
+	}
+	//virtual ~ManifoldOptimProblem() = 0;
+	virtual ~ManifoldOptimProblem() {};
+	bool UseNumericalGrad() const { return _useNumericalGrad; }
+	//bool UseNumericalGrad() const;
 
 protected:
-	double GetEps() const { return _eps; }
-	void GetEps(double eps) { _eps = eps; }
-
-	double _eps;
+	bool _useNumericalGrad;
 };
 
 #endif

@@ -28,14 +28,6 @@ g <- function(x) {
 mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
 prob <- new(mod$RProblem, f, g)
 
-# This uses default numerical gradient. It's extremly slow for this problem
-# prob <- new(mod$RProblem, f)
-#g.numeric <- function(x) { 
-#	gg <- numDeriv::grad(func = f, x)
-#	matrix(gg, n, p)
-#}
-#prob <- new(mod$RProblem, f, g = g.numeric)
-
 X0 <- orthonorm(matrix(rnorm(n*p), nrow=n, ncol=p))
 x0 <- as.numeric(X0)
 prob$objFun(x0)			# Test the obj fn
@@ -50,4 +42,3 @@ res <- manifold.optim(prob, mani.defn, method = "RTRSR1",
 	mani.params = mani.params, solver.params = solver.params, x0 = x0)
 print(res)
 head(tx(res$xopt))
-

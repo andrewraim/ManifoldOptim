@@ -86,7 +86,10 @@
 #include <ManifoldFactory.h>
 #include <ManifoldOptim.h>
 #include <ManifoldOptimProblem.h>
+#include <MatrixManifoldOptimProblem.h>
+#include <VectorManifoldOptimProblem.h>
 #include <RProblem.h>
+#include <ProblemAdapter.h>
 #include <SolverFactory.h>
 #include <VariableFactory.h>
 #include <Util.h>

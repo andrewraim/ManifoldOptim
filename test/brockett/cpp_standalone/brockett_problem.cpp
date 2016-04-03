@@ -3,33 +3,17 @@
 #include <Roptlib.h>
 
 using namespace Rcpp;
-using namespace ROPTLIB;
 using namespace arma;
 
-class BrockettProblem : public Problem
+class BrockettProblem : public MatrixManifoldOptimProblem
 {
 public:
 	BrockettProblem(const arma::mat& B, const arma::mat& D)
-	: _B(B), _D(D), _n(_B.n_rows), _p(_D.n_rows)
+	: _B(B), _D(D), MatrixManifoldOptimProblem(false)
 	{
-		arma::mat X(_n, _p);
-		_X = X;
 	}
 
 	virtual ~BrockettProblem() { }
-
-	double f(Variable* x) const
-	{
-		ToArmaMat(x);
-		return objFun(_X);
-	}
-
-	void EucGrad(Variable* x, Vector* egf) const
-	{
-		ToArmaMat(x);
-		const arma::mat& G = gradFun(_X);
-		CopyFrom(egf, G);
-	}
 
 	double objFun(const arma::mat& X) const
 	{
@@ -52,21 +36,8 @@ public:
 	}
 
 private:
-	mutable arma::mat _X;
 	arma::mat _B;
 	arma::mat _D;
-	integer _n;
-	integer _p;
-
-	void ToArmaMat(Variable* x) const
-	{
-		const double* xptr = x->ObtainReadData();
-		for (int i = 0; i < _n; i++) {
-			for (int j = 0; j < _p; j++) {
-				_X(i,j) = xptr[i + j*_n];
-			}
-		}
-	}
 };
 
 RCPP_MODULE(Brockett_module) {

@@ -6,7 +6,8 @@
 #include <iostream>
 #include "randgen.h"
 #include "Manifold.h"
-#include "Problem.h"
+#include "ManifoldOptimProblem.h"
+#include "ProblemAdapter.h"
 #include "SolversLS.h"
 #include <ctime>
 
@@ -18,8 +19,8 @@
 #include "VariableFactory.h"
 #include "SolverFactory.h"
 
-Rcpp::List ManifoldOptim(const arma::mat& initX, const arma::mat& initH,
-    Problem& prob,
+Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
+    ManifoldOptimProblem& prob,
     const Rcpp::List& maniDefn,
     const Rcpp::List& maniParams,
     const Rcpp::List& solverParams,

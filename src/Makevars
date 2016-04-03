@@ -1,4 +1,4 @@
-PKG_LIBS=$(LAPACK_LIBS) $(BLAS_LIBS) $(FLIBS)
+PKG_LIBS=$(LAPACK_LIBS) $(BLAS_LIBS) $(FLIBS) #~/R/x86_64-pc-linux-gnu-library/3.2/Roptlib/libs/Roptlib.so
 PKG_CPPFLAGS=-I../inst/include \
   -DR_BUILD -DARMA_DONT_USE_BLAS -DARMA_DONT_USE_LAPACK
 
@@ -16,6 +16,10 @@ SOURCES=$(wildcard Manifolds/*.cpp Manifolds/Euclidean/*.cpp \
   Solvers/*.cpp)
 # Manifolds/CpxNStQOrth/*.cpp
 
-OBJECTS = ManifoldOptim.o RcppExports.o SolverFactory.o ManifoldFactory.o \
-  VariableFactory.o Util.o RProblem.o ManifoldOptimProblem.o \
+OBJECTS = ManifoldOptim.o ProblemAdapter.o RcppExports.o \
+  SolverFactory.o ManifoldFactory.o \
+  VariableFactory.o Util.o RProblem.o \
   BrockettProblem.o RoptlibModule.o $(SOURCES:.cpp=.o)
+
+
+#  ManifoldOptimProblem.o \

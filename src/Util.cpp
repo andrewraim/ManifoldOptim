@@ -28,8 +28,10 @@ arma::vec ToArmaVec(const SmartSpace* s)
 
 arma::mat ToArmaMat(const SmartSpace* s)
 {
-	if (s->Getls() != 2) {
-		throw ManifoldOptimException("Expect Element to have exactly two dimensions");
+	if (s->Getls() == 1) {
+		throw ManifoldOptimException("Expect Element to have exactly two dimensions (it has one)");
+	} else if (s->Getls() > 2 && s->Getsize()[2] > 1) {
+		throw ManifoldOptimException("Expect Element to have exactly two dimensions (has a non-trival third dimension)");
 	}
 
 	integer n = s->Getsize()[0];

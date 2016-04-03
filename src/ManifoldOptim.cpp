@@ -1,7 +1,7 @@
 #include "ManifoldOptim.h"
 
 Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
-	Problem& prob, const Rcpp::List& maniDefn, const Rcpp::List& maniParams,
+	ManifoldOptimProblem& prob, const Rcpp::List& maniDefn, const Rcpp::List& maniParams,
 	const Rcpp::List& solverParams, const std::string& method, bool hasHHR)
 {
 	 // Rprintf("Checkpoint 1\n");
@@ -43,7 +43,24 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 
 	// Rprintf("Checkpoint 8\n");
 	// Set up the problem
-	prob.SetDomain(domain);
+
+	// There has to be a better way to set up ProblemAdapter
+	// with the right type of ManifoldOptimProblem (matrix or vector
+	// valued) ...
+	ProblemAdapter* probAdapter;
+	VectorManifoldOptimProblem* vPtr =
+		dynamic_cast<VectorManifoldOptimProblem*>(&prob);
+	MatrixManifoldOptimProblem* mPtr =
+		dynamic_cast<MatrixManifoldOptimProblem*>(&prob);
+	if (vPtr) {
+		probAdapter = new ProblemAdapter(vPtr);
+	} else if (mPtr) {
+		probAdapter = new ProblemAdapter(mPtr);
+	} else {
+		stop("Type of ManifoldOptimProblem could not be determined");
+	}
+
+	probAdapter->SetDomain(domain);
 
 	// Rprintf("Checkpoint 9\n");
 	// Set up the solver
@@ -57,7 +74,7 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 
 	// AMR: Get the solver here
 	// Rprintf("Checkpoint 10\n");
-	Solvers* solver = SolverFactory::GetSolver(method, &prob, x, linearOPE);
+	Solvers* solver = SolverFactory::GetSolver(method, probAdapter, x, linearOPE);
 	solver->SetParams(solver_params);
 
 	/*
@@ -127,14 +144,14 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 	{
 		if (fabs(mxGetScalar(tmp)) > std::numeric_limits<double>::epsilon()) // if the value is nonzero
 		{
-			prob.CheckGradHessian(initialX);
+			probAdapter->CheckGradHessian(initialX);
 
 			// Check gradient and Hessian
 			const Variable *xopt = solver->GetXopt();
 			Variable *xoptcopy = xopt->ConstructEmpty();
 			xopt->CopyTo(xoptcopy);
 			xoptcopy->RemoveAllFromTempData();
-			prob.CheckGradHessian(xoptcopy);
+			probAdapter->CheckGradHessian(xoptcopy);
 		}
 	}
 	*/
@@ -143,6 +160,7 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 	delete solver;
 	delete x;
 	delete domain;
+	delete probAdapter;
 
 	// TBD: Do we need to do more work to clean up domain and x if they are for product manifold?
 	/*
