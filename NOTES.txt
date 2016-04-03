@@ -1,8 +1,7 @@
 *** Wish list ***
 
 MAJOR
-o Add ability to set Hessians or use numerical default. How to use
-  "EucHessianEta"?
+o Add ability to set Hessians or use numerical default. "EucHessianEta"?
 
 MINOR
 o Hide some of the manifolds and solvers that we don't have under control?
