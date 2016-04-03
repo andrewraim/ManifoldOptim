@@ -4,7 +4,6 @@ using namespace Rcpp;
 using namespace ROPTLIB;
 using namespace arma;
 
-
 ProblemAdapter::ProblemAdapter(VectorManifoldOptimProblem* up)
 : _upVec(up), _upMat(NULL), _useMatrix(false)
 {
@@ -33,40 +32,21 @@ void ProblemAdapter::EucGrad(Variable* x, Vector* egf) const
 	if (_useMatrix) {
 		if (_upMat->UseNumericalGrad()) {
 			NumericalEucGrad(x, egf);
+		} else {
+			arma::mat X = ToArmaMat(x);
+			const arma::mat& G = _upMat->gradFun(X);
+			CopyFrom(egf, G);
 		}
-
-		arma::mat X = ToArmaMat(x);
-		const arma::mat& G = _upMat->gradFun(X);
-		CopyFrom(egf, G);
 	} else {
 		if (_upVec->UseNumericalGrad()) {
 			NumericalEucGrad(x, egf);
+		} else {
+			arma::vec X = ToArmaVec(x);
+			const arma::mat& G = _upVec->gradFun(X);
+			CopyFrom(egf, G);
 		}
-
-		arma::vec X = ToArmaVec(x);
-		const arma::mat& G = _upVec->gradFun(X);
-		CopyFrom(egf, G);
 	}
 }
-
-// // When using ManifoldOptim, x is an element from a product manifold.
-// // For this problem, it only has a single element.
-// void ProblemAdapter::ToArmaMat(Variable* x) const
-// {
-//	 const double* sptr = x->ObtainReadData();
-
-//	 size_t n = up->getN(); 
-//	 size_t p = up->getP(); 
-
-//	 _X.resize(n,p);
-
-//	 for (int i = 0; i < n; i++) {
-//		 for (int j = 0; j < p; j++) {
-//			 _X(i,j) = sptr[i + j*n];
-//		 }
-//	 }
-// }
-
 
 // Calculate a numerical approximation to the Jacobian (Euclidean Gradient)
 // Reference:

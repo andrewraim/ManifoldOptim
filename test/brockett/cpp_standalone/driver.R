@@ -10,12 +10,7 @@ D <- diag(p:1, p)
 
 tx <- function(x) { matrix(x, n, p) }
 
-# This is currently necessary to compile a problem from outside of the project.
-Sys.setenv(PKG_CPPFLAGS = "-DR_BUILD -DARMA_DONT_USE_BLAS -DARMA_DONT_USE_LAPACK")
-Sys.setenv(PKG_LIBS = Roptlib.LdFlags())
-
 # The Problem class is written in C++. Get a handle to it and set it up from R
-# Rcpp::sourceCpp("brockett_problem.cpp", verbose = TRUE, showOutput = TRUE, rebuild = TRUE)
 Rcpp::sourceCpp("brockett_problem.cpp")
 prob <- new(BrockettProblem, B, D)
 

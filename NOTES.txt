@@ -1,15 +1,10 @@
 *** Wish list ***
 
 MAJOR
-o Try Sean's user_interface.h idea to avoid huge #include block in sourceCpp
-  example.
 o Add ability to set Hessians or use numerical default. How to use
   "EucHessianEta"?
 
 MINOR
-o Merge in Sean's changes in srm2 branch
-	He coded up a base class for our Problems.
-	He might have also done something with user_interface.h
 o See if we can make sourceCpp version of Brockett nicer to build 
 o Hide some of the manifolds and solvers that we don't have under control?
 o Document all public functions
