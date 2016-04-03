@@ -27,6 +27,7 @@ PKG_CPPFLAGS=-I../inst/include \
   -IProblems/StieSumBrockett \
   -IProblems/WeightedLowrank \
   -ISolvers \
+  -IManifoldOptim \
   -DR_BUILD -DARMA_DONT_USE_BLAS -DARMA_DONT_USE_LAPACK
 
 SOURCES=$(wildcard Manifolds/*.cpp Manifolds/Euclidean/*.cpp \
@@ -40,13 +41,8 @@ SOURCES=$(wildcard Manifolds/*.cpp Manifolds/Euclidean/*.cpp \
   Problems/PreShapePathStraighten/*.cpp \
   Problems/StieBrockett/*.cpp Problems/StieSoftICA/*.cpp \
   Problems/StieSumBrockett/*.cpp Problems/WeightedLowrank/*.cpp \
-  Solvers/*.cpp)
+  Solvers/*.cpp ManifoldOptim/*.cpp)
 # Manifolds/CpxNStQOrth/*.cpp
 
-OBJECTS = ManifoldOptim.o ProblemAdapter.o RcppExports.o \
-  SolverFactory.o ManifoldFactory.o \
-  VariableFactory.o Util.o RProblem.o \
-  BrockettProblem.o RoptlibModule.o $(SOURCES:.cpp=.o)
+OBJECTS = RcppExports.o $(SOURCES:.cpp=.o)
 
-
-#  ManifoldOptimProblem.o \
