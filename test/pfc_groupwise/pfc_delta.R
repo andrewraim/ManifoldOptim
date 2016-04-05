@@ -2,9 +2,11 @@ require(MASS)
 require(ldr)
 library(Rcpp)
 library(RcppArmadillo)
-library(roptlib)
+library(Roptlib)
 library(mvtnorm)
 source("MainFunctions_P.R")
+
+set.seed(1234)
 
 # ---- Start data generation ----
 
@@ -103,14 +105,13 @@ mod <- Module("roptlib_module", PACKAGE = "roptlib")
 prob <- new(mod$RProblem, f)
 
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
-solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-20,
+solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-12,
 	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
 mani.defn <- list()
 mani.defn[[1]] <- get.spd.defn(p)
 
 # -- optimization --
-res <- manifold.optim(fit0$Deltahat, prob, method = "LRBFGS", mani.defn = mani.defn,
-	mani.params = mani.params, solver.params = solver.params)
+res <- manifold.optim(x0 = fit0$Deltahat, prob, method = "LRBFGS", mani.defn = mani.defn, mani.params = mani.params, solver.params = solver.params)
 
 
 heatmap(Delta)
@@ -130,9 +131,9 @@ heatmap(tx(res$xopt))
 
 # -- with cov(X) as initialization --
 #> f(tx(res$xopt))
-#[1] 4156.18
+#[1] 4149.202
 
 # -- with fit0$Deltahat as initialization --
 #> f(tx(res$xopt))
-#[1] 3791.078
+#[1] 3774.569
 
