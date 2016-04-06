@@ -103,7 +103,15 @@ f <- function(x) {
 	InvDeltahatSqrt <- chol(InvDeltahat)
 	temp0 <- -(n*p/2)*log(2*pi);
 	temp1 <- -(n/2)*log(det(Deltahat)); 
-	temp2 <- -(n/2)*trace(InvDeltahatSqrt %*% Sigmahat %*% InvDeltahatSqrt - Gammahat %*% solve(t(Gammahat) %*% InvDeltahatSqrt %*% Gammahat) %*% t(Gammahat) %*% InvDeltahatSqrt %*% InvDeltahatSqrt %*% Sfit %*% InvDeltahatSqrt)
+
+	#print(t(Gammahat) %*% InvDeltahatSqrt %*% (InvDeltahatSqrt %*% Sfit %*% InvDeltahatSqrt) %*% InvDeltahatSqrt %*% Gammahat)
+	#temp2 <- -(n/2)*Trace(InvDeltahatSqrt %*% Sigmahat %*% InvDeltahatSqrt -  InvDeltahatSqrt %*% Gammahat %*% t(Gammahat) %*% InvDeltahatSqrt %*% (InvDeltahatSqrt %*% Sfit %*% InvDeltahatSqrt))
+
+	temp2 <- -(n/2)*Trace(InvDeltahat %*% Sres) - (n/2)*Trace(Gammahat)
+
+	loglik <- Re(temp0 + temp1 + temp2);
+	return(-loglik)
+
 }
 
 
@@ -123,24 +131,37 @@ prob$objFun(x0)
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
 solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-4,
 	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
-mani.defn <- get.product.defn(get.spd.defn(p), get.grassman.defn(p,2))
+mani.defn <- get.product.defn(get.spd.defn(p), get.grassmann.defn(p,2))
 
 res <- manifold.optim(prob, mani.defn, method = "LRBFGS", 
 	mani.params = mani.params, solver.params = solver.params, 
 	x0 = x0)
+
 print(res)
 print(tx(res$xopt))
 
 
+# examine likelihood
+prob$objFun(res$xopt)
+
+#[1] 2949.486
 
 
-	# calculate eq 4. value for comparison
-	#Deltahat <- fit0$Deltahat
-	InvDeltahat <- solve(Deltahat)
-	temp0 <- -(n*p/2)*log(2*pi);
-	temp1 <- -(n/2)*log(det(Deltahat)); 
-	temp2 <- -(n/2)*Trace(InvDeltahat%*%Sres);
-	numdir = 2
-	if (numdir < p) temp3 <- -(n/2)*sum(eigen(InvDeltahat%*%Sres)$values[(numdir+1):p]);
-	loglik <- Re(temp0 + temp1 + temp2 + temp3);
-	return(-loglik)
+
+# examine heatmap
+heatmap(tx(res$xopt)$deltahat, Rowv=NA, Colv=NA)
+
+
+
+# calculate eq 4. value for comparison
+Deltahat = tx(res$xopt)$deltahat
+InvDeltahat <- solve(Deltahat)
+temp0 <- -(n*p/2)*log(2*pi);
+temp1 <- -(n/2)*log(det(Deltahat)); 
+temp2 <- -(n/2)*Trace(InvDeltahat%*%Sres);
+numdir = 2
+if (numdir < p) temp3 <- -(n/2)*sum(eigen(InvDeltahat%*%Sres)$values[(numdir+1):p]);
+loglik <- Re(temp0 + temp1 + temp2 + temp3);
+print(-loglik)
+
+# [1] 4062.263

@@ -114,11 +114,9 @@ mani.defn[[1]] <- get.spd.defn(p)
 res <- manifold.optim(x0 = fit0$Deltahat, prob, method = "LRBFGS", mani.defn = mani.defn, mani.params = mani.params, solver.params = solver.params)
 
 
-heatmap(Delta)
-heatmap(fit0$Deltahat)
-heatmap(tx(res$xopt))
-
-
+heatmap(Delta, Rowv=NA, Colv=NA)
+heatmap(fit0$Deltahat, Rowv=NA, Colv=NA)
+heatmap(tx(res$xopt), Rowv=NA, Colv=NA)
 
 #> f(cov(X))
 #[1] 4176.678
