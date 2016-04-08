@@ -101,14 +101,13 @@ f <- function(x) {
 
 # Take the problem above (defined in R) and make a Problem object for it.
 # The Problem can be passed to the optimizer in C++
-mod <- Module("roptlib_module", PACKAGE = "roptlib")
+mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
 prob <- new(mod$RProblem, f)
 
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
 solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-12,
 	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
-mani.defn <- list()
-mani.defn[[1]] <- get.spd.defn(p)
+mani.defn <- get.spd.defn(p)
 
 # -- optimization --
 res <- manifold.optim(x0 = fit0$Deltahat, prob, method = "LRBFGS", mani.defn = mani.defn, mani.params = mani.params, solver.params = solver.params)
