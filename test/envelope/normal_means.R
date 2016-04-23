@@ -18,18 +18,17 @@ beta = matrix(rep(sqrt(10),r),nr=r)
 # Create a Gamma and Gamma_0
 A = matrix(rnorm(r^2), nc=r); D = t(A)%*%A;
 evals = eigen(D);
-Gamma = evals$vectors[,u];
+Gamma = matrix(evals$vectors[,u],nr=r);
 Gamma_0 = evals$vectors[,(u+1):r];
 
 # Create Omega and Omega_0
 sigma = 10;
 sigma_0 = 30;
-Omega = sigma * diag(r);
-Omega_0 = sigma_0 * diag(r);
+Omega = sigma * diag(u);
+Omega_0 = sigma_0 * diag(r-u);
 
 # Create Sigma
 Sigma = Gamma %*% Omega %*% t(Gamma) + Gamma_0 %*% Omega_0 %*% t(Gamma_0);
-
 
 # Generate simulated data from population 1
 y1 <- t(mvrnorm(n=n/2, mu=c(rep(0, r)), Sigma=Sigma));
@@ -37,7 +36,24 @@ y1 <- t(mvrnorm(n=n/2, mu=c(rep(0, r)), Sigma=Sigma));
 # Generate simulated data from population 2
 y2 <- t(mvrnorm(n=n/2, mu=beta, Sigma=Sigma));
 
+# combine populations for total response
+y <- t(cbind(y1,y2));
 
+# combine predictors
+x <- matrix(c(rep(0,n/2),rep(1,n/2)),nc=1)
+
+# fit an OLS linear model
+m1 <- lm(y ~ as.factor(x))
+summary(m1)
+
+# look at estimates of beta
+m1$coefficients[2,]
+
+# calculate residual covariance
+Sres <- cov(m1$residuals)
+
+# calculate response marginal covariance
+Sy <- cov(y)
 
 # It looks like optimizer can return matrices that are not quite symmetric.
 # So let's symmetrize before we evaluate.
@@ -49,14 +65,16 @@ tx <- function(x) {
 	list(gammahat = gammahat)
 }
 
+# objective function from equation 20
 f <- function(x) {
 
         # get Gammahat 
         par <- tx(x)
 	Gammahat <- par$gammahat
 
-	# calculate Gammahat_0
-	Gammahat_0 = chol(I-Gammahat %*% t(Gammahat))
+	# calculate Gammahat_0 (SRM NOTE: do spectral decomp here to 
+	# force positive definite)
+	Gammahat_0 = chol((diag(r)-Gammahat %*% t(Gammahat)) + 1e-6*diag(r))
 
 	# calculate eq 20.
 	logD = log(det(t(Gammahat) %*% Sres %*% Gammahat)) + 
@@ -74,7 +92,9 @@ mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
 prob <- new(mod$RProblem, f)
 
 # initialize randomly
-x0 = 
+A = matrix(rnorm(r^2), nc=r); D = t(A)%*%A;
+evals = eigen(D);
+x0 = matrix(evals$vectors[,u],nr=r);
 
 # Test the obj and grad fn
 prob$objFun(x0)
@@ -91,3 +111,7 @@ res <- manifold.optim(prob, mani.defn, method = "LRBFGS",
 
 print(res)
 print(tx(res$xopt))
+
+# Calculate new beta estimate
+result <- tx(res$xopt)
+result$gammahat %*% m1$coefficients[2,]
