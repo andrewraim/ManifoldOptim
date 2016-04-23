@@ -12,18 +12,30 @@ library(mvtnorm)
 
 set.seed(1234)
 
-n = 20; p = 1; r = 10; u = 1
+n = 200; p = 1; r = 10; u = 1
 beta = matrix(rep(sqrt(10),r),nr=r)
 
-# Create a Gamma
-A = matrix(rnorm(p^2), nc=p); D = t(A)%*%A
-Gamma = eigen(D)$vectors[,1]
+# Create a Gamma and Gamma_0
+A = matrix(rnorm(r^2), nc=r); D = t(A)%*%A;
+evals = eigen(D);
+Gamma = evals$vectors[,u];
+Gamma_0 = evals$vectors[,(u+1):r];
 
-# Generate simulated data
-Err <- t(mvrnorm(n=n, mu=c(rep(0, p)), Sigma=Delta));
-X <- t(Gamma%*%t(fy) + Err); 
+# Create Omega and Omega_0
+sigma = 10;
+sigma_0 = 30;
+Omega = sigma * diag(r);
+Omega_0 = sigma_0 * diag(r);
+
+# Create Sigma
+Sigma = Gamma %*% Omega %*% t(Gamma) + Gamma_0 %*% Omega_0 %*% t(Gamma_0);
 
 
+# Generate simulated data from population 1
+y1 <- t(mvrnorm(n=n/2, mu=c(rep(0, r)), Sigma=Sigma));
+
+# Generate simulated data from population 2
+y2 <- t(mvrnorm(n=n/2, mu=beta, Sigma=Sigma));
 
 
 
