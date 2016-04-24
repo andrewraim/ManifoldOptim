@@ -1,10 +1,11 @@
 #' Get parameters to initialize solver
 #'
 #' @param isconvex Indicator for whether the function is convex
-#' @param DEBUG TBD
+#' @param DEBUG 0,1,2, or 3; 0 = no messages printed, 3 = most verbose
 #' @param Tolerance TBD
-#' @param Max_Iteration TBD
-#' @param IsCheckParams TBD
+#' @param Max_Iteration Maximum iterations to be used by the solver
+#' @param IsCheckParams Should solver check inputs and print summary message
+#'        before solving.
 #' @param IsCheckGradHess TBD
 #'
 #' @return List containing input arguments for solver
