@@ -26,9 +26,10 @@
 #'        \link{get.solver.params}
 #' @param x0 Starting point for optimization. A numeric vector whose dimension
 #'        matches the total dimension of the overall problem
-#' @param H0 Initial value of Hessian
+#' @param H0 Initial value of Hessian. A \eqn{d \times d} matrix, where \eqn{d}
+#'        is the dimension of \code{x0}
 #' @param has.hhr Indicates whether to apply the idea in Huang et al
-#'        (2015b) section 4.1
+#'        (2015b) section 4.1 (TRUE or FALSE)
 #'
 #' @return
 #' \item{xopt}{Point returned by the solver}
