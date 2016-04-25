@@ -2,33 +2,46 @@
 #'
 #' Optimize a function on a manifold
 #'
-#' @param prob Problem definition
-#' @param mani.defn Manifold definition
-#' @param method Name of optimization method
-#' @param mani.params Arguments to configure the manifold
-#' @param solver.params Arguments to configure the solver
-#' @param x0 Starting point for optimization
+#' @param prob \link{Problem definition}
+#' @param mani.defn Either a \link{Product manifold definition} or one of the
+#'        \link{Manifold definitions}
+#' @param method Name of optimization method. Currently supported methods are:
+#' \itemize{
+#' \item{\code{"LRBFGS"}}
+#' \item{\code{"LRTRSR1"}}
+#' \item{\code{"RBFGS"}}
+#' \item{\code{"RBroydenFamily"}}
+#' \item{\code{"RCG"}}
+#' \item{\code{"RNewton"}}
+#' \item{\code{"RSD"}}
+#' \item{\code{"RTRNewton"}}
+#' \item{\code{"RTRSD"}}
+#' \item{\code{"RTRSR1"}}
+#' \item{\code{"RWRBFGS"}}
+#' }
+#' See Huang et al (2015) for details
+#' @param mani.params Arguments to configure the manifold. Construct with
+#'        \link{get.manifold.params}
+#' @param solver.params Arguments to configure the solver. Construct with
+#'        \link{get.solver.params}
+#' @param x0 Starting point for optimization. A numeric vector whose dimension
+#'        matches the total dimension of the overall problem
 #' @param H0 Initial value of Hessian
 #' @param has.hhr TBD
 #'
 #' @return
 #' \item{xopt}{Point returned by the solver}
 #' \item{fval}{Value of the function evaluated at \code{xopt}}
-#' \item{normgf}{TBD}
+#' \item{normgf}{Norm of the gradient}
 #' \item{normgfgf0}{TBD}
 #' \item{iter}{Number of iterations taken by the solver}
-#' \item{num.obj.eval}{TBD}
-#' \item{num.grad.eval}{TBD}
-#' \item{nR}{TBD}
-#' \item{nV}{TBD}
-#' \item{nVp}{TBD}
-#' \item{nH}{TBD}
+#' \item{num.obj.eval}{Number of function evaluations}
+#' \item{num.grad.eval}{Number of gradient evaluations}
+#' \item{nR}{Number of retraction evaluations}
+#' \item{nV}{Number of actions of vector transport}
+#' \item{nVp}{Number of actions of vector transport}
+#' \item{nH}{Number of actions of Hessian}
 #' \item{elapsed}{Elapsed time for the solver (in seconds)}
-#'
-# @author Karl W Broman, \email{kbroman@@biostat.wisc.edu}
-# @references \url{http://en.wikipedia.org/wiki/List_of_Crayola_crayon_colors}
-# @seealso \code{\link{brocolors}}
-# @keywords hplot
 #'
 #' @examples
 #' @example test/brockett/rproblem/driver-minimal.R
@@ -36,6 +49,10 @@
 # @export
 # @importFrom grDevices rgb2hsv
 # @importFrom graphics par plot rect text
+#'
+#' @references Wen Huang, Kyle A. Gallivan, and P. A. Absil (2015).
+#'   Riemannian Manifold Optimization Library.
+#'   URL \url{www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2015-11-30.pdf}
 #'
 manifold.optim <- function(prob, mani.defn, method = "LRBFGS", 
 	mani.params = get.manifold.params(), solver.params = get.solver.params(),

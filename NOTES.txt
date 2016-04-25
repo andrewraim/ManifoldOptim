@@ -4,9 +4,14 @@ MAJOR
 o Add ability to set Hessians or use numerical default. "EucHessianEta"?
 
 MINOR
-o Hide some of the manifolds and solvers that we don't have under control?
-o Document all public functions
+o ...
 
+## Note on parameters and return values
+Looks like other params can be passed to specific solvers. And other outputs
+can be gathered from specific solvers.
+	We shouldn't stop users from accessing these.
+	Although they have to be familiar with Wen's code to use them.
+We will just document the params and return values common to all the solvers
 
 ## NOTE ON BUILD
 For now, we will include Wen's source code in this project. Hopefully Wen's

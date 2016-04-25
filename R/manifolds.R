@@ -1,13 +1,12 @@
 #' Product manifold definition
 #'
-#' Define a product manifold composed of simple manifolds
+#' Define a product manifold composed of simpler manifolds
 #'
-#' @param ... One or more simple manifold objects
+#' @param ... One or more simpler \link{Manifold definitions}
 #'
 #' @return List containing manifold definitions for the product manifold
 #'
-# @examples
-# plot_crayons()
+#' @name Product manifold definition
 #'
 get.product.defn <- function(...) {
 	x <- list(...)
@@ -23,24 +22,42 @@ get.product.defn <- function(...) {
 	structure(x, class = c("Roptlib::product.manifold.defn"))
 }
 
-#' Simple manifold definitions
+#' Manifold definitions
 #'
 #' Get definitions for simple manifolds
 #'
-#' @param n First dimension for manifold objects
-#' @param p Second dimension for manifold objects
-#' @param m TBD
-#' @param numofmani Multiplicity of the space
+#' @details The functions define manifolds as follows:
+#' \itemize{
+#' \item{\code{get.stiefel.defn}}: Stiefel manifold
+#'    \eqn{\{X \in R^{n \times p} : X^T X = I\}}
+#' \item{\code{get.grassmann.defn}}: Grassmann manifold of \eqn{p}-dimensional
+#'   subspaces in \eqn{R^n}
+#' \item{\code{get.spd.defn}}: Manifold of \eqn{n \times n} symmetric positive
+#'    definite matrices
+#' \item{\code{get.sphere.defn}}: Manifold of \eqn{n}-dimensional vectors on
+#'    the unit sphere
+#' \item{\code{get.euclidean.defn}}: \eqn{R^{n \times m}}
+#' \item{\code{get.lowrank.defn}}:
+#'    \eqn{\{ X \in R^{n \times m} : \textrm{rank}(X) = p \}}
+#' \item{\code{get.orthgroup.defn}}:
+#'    \eqn{\{X \in R^{n \times n} : X^T X = I\}}
+#' }
+#'
+#' @param n Dimension for manifold object (see Details)
+#' @param p Dimension for manifold object (see Details)
+#' @param m Dimension for manifold object (see Details)
+#' @param numofmani Multiplicity of this space. For example, use
+#'        \code{numofmani = 2} if problem requires 2 points from this manifold
 #' @param ParamSet TBD
 #'
 #' @return List containing input arguments and name field denoting the type of manifold
 #'
-# @examples
-# plot_crayons()
-#'
 #' @name Manifold definitions
-#'
-get.stiefel.defn <- function(n, p, m = 1, numofmani = 1, ParamSet = 1) {
+NULL
+
+
+#' @name Manifold definitions
+get.stiefel.defn <- function(n, p, numofmani = 1, ParamSet = 1) {
 	structure(
 		list(name = "Stiefel",
 			 n = n,
@@ -91,18 +108,18 @@ get.sphere.defn <- function(n, numofmani = 1, ParamSet = 1) {
 	)
 }
 
-#' @name Manifold definitions
-get.oblique.defn <- function(n, m, numofmani = 1, ParamSet = 1) {
-	structure(
-		list(name = "Oblique",
-			 n = n,
-			 p = 1,
-			 m = m,
-			 numofmani = numofmani,
-			 ParamSet = ParamSet),
-		class = c("Roptlib::manifold.defn")
-	)
-}
+# @name Manifold definitions
+#get.oblique.defn <- function(n, m, numofmani = 1, ParamSet = 1) {
+#	structure(
+#		list(name = "Oblique",
+#			 n = n,
+#			 p = 1,
+#			 m = m,
+#			 numofmani = numofmani,
+#			 ParamSet = ParamSet),
+#		class = c("Roptlib::manifold.defn")
+#	)
+#}
 
 #' @name Manifold definitions
 get.euclidean.defn <- function(n, m, numofmani = 1, ParamSet = 1) {
@@ -143,16 +160,16 @@ get.orthgroup.defn <- function(n, numofmani = 1, ParamSet = 1) {
 	)
 }
 
-#' @name Manifold definitions
-get.l2sphere.defn <- function(n, numofmani = 1, ParamSet = 1) {
-	structure(
-		list(name = "L2Sphere",
-			 n = n,
-			 p = 1,
-			 m = 1,
-			 numofmani = numofmani,
-			 ParamSet = ParamSet),
-		class = c("Roptlib::manifold.defn")
-	)
-}
+# @name Manifold definitions
+#get.l2sphere.defn <- function(n, numofmani = 1, ParamSet = 1) {
+#	structure(
+#		list(name = "L2Sphere",
+#			 n = n,
+#			 p = 1,
+#			 m = 1,
+#			 numofmani = numofmani,
+#			 ParamSet = ParamSet),
+#		class = c("Roptlib::manifold.defn")
+#	)
+#}
 

@@ -5,10 +5,11 @@ Version: 0.0.1
 Date: 2016-03-26
 Author: Sean Martin, Andrew M. Raim, Kofi P. Adragni
 Maintainer: Kofi Adragni <kofi@umbc.edu>
-Description: TBD (can be multiple lines)
+Description: An R interface to the roptlib optimization library written by Huang et al (2015). Optimize real-valued functions over manifolds such as Stiefel, Grassmann, and Symmetric Positive Definite matrices.
 License: GPL (>= 2)
 Imports: Rcpp (>= 0.12.0), RcppArmadillo
 LinkingTo: Rcpp, RcppArmadillo
 Depends: Rcpp, RcppArmadillo
 RcppModules: Roptlib_module
 RoxygenNote: 5.0.1
+

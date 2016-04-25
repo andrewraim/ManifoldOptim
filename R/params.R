@@ -1,12 +1,15 @@
 #' Get parameters to initialize solver
 #'
-#' @param isconvex Indicator for whether the function is convex
-#' @param DEBUG 0,1,2, or 3; 0 = no messages printed, 3 = most verbose
-#' @param Tolerance TBD
+#' @param isconvex Indicator for whether the function is convex (TRUE or FALSE)
+#' @param DEBUG Verbosity level in \{0,1,2,3\}. Use 0 for quietest with no
+#'        messages printed. Use 3 for most verbose
+#' @param Tolerance Tolerance used to assess convergence. See \code{roptlib}
+#'        documentation for details on how this is used
 #' @param Max_Iteration Maximum iterations to be used by the solver
+#'        (a non-negative integer)
 #' @param IsCheckParams Should solver check inputs and print summary message
-#'        before solving.
-#' @param IsCheckGradHess TBD
+#'        before optimization (TRUE or FALSE)
+#' @param IsCheckGradHess TBD: Currently has no effect (TRUE or FALSE)
 #'
 #' @return List containing input arguments for solver
 #'
@@ -25,7 +28,8 @@ get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
 
 #' Get parameters to initialize manifold
 #'
-#' @param IsCheckParams TBD
+#' @param IsCheckParams Should internal manifold object check inputs and
+#'        print summary message before optimization (TRUE or FALSE)
 #'
 #' @return List containing input arguments for manifold
 #'
