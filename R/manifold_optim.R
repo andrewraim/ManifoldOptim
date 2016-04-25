@@ -33,8 +33,9 @@
 #' @return
 #' \item{xopt}{Point returned by the solver}
 #' \item{fval}{Value of the function evaluated at \code{xopt}}
-#' \item{normgf}{Norm of the gradient}
-#' \item{normgfgf0}{TBD}
+#' \item{normgf}{Norm of the final gradient}
+#' \item{normgfgf0}{Norm of the gradient at final iterate divided by norm of
+#'   the gradient at initiate iterate}
 #' \item{iter}{Number of iterations taken by the solver}
 #' \item{num.obj.eval}{Number of function evaluations}
 #' \item{num.grad.eval}{Number of gradient evaluations}
