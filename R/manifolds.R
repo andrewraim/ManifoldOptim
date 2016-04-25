@@ -36,10 +36,10 @@ get.product.defn <- function(...) {
 #'    definite matrices
 #' \item{\code{get.sphere.defn}}: Manifold of \eqn{n}-dimensional vectors on
 #'    the unit sphere
-#' \item{\code{get.euclidean.defn}}: \eqn{R^{n \times m}}
-#' \item{\code{get.lowrank.defn}}:
+#' \item{\code{get.euclidean.defn}}: Euclidean \eqn{R^{n \times m}} space
+#' \item{\code{get.lowrank.defn}}: Low-rank manifold
 #'    \eqn{\{ X \in R^{n \times m} : \textrm{rank}(X) = p \}}
-#' \item{\code{get.orthgroup.defn}}:
+#' \item{\code{get.orthgroup.defn}}: Orthonormal group
 #'    \eqn{\{X \in R^{n \times n} : X^T X = I\}}
 #' }
 #'
@@ -48,11 +48,17 @@ get.product.defn <- function(...) {
 #' @param m Dimension for manifold object (see Details)
 #' @param numofmani Multiplicity of this space. For example, use
 #'        \code{numofmani = 2} if problem requires 2 points from this manifold
-#' @param ParamSet TBD
+#' @param ParamSet A positive integer indicating a set of properties for the
+#'        manifold which can be used by the solver. See Huang et al (2015)
+#'        for details.
 #'
 #' @return List containing input arguments and name field denoting the type of manifold
 #'
 #' @name Manifold definitions
+#'
+#' @references Wen Huang, Kyle A. Gallivan, and P.A. Absil (2015).
+#'   Riemannian Manifold Optimization Library.
+#'   URL \url{www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2015-11-30.pdf}
 NULL
 
 

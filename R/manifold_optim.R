@@ -7,17 +7,17 @@
 #'        \link{Manifold definitions}
 #' @param method Name of optimization method. Currently supported methods are:
 #' \itemize{
-#' \item{\code{"LRBFGS"}}
-#' \item{\code{"LRTRSR1"}}
-#' \item{\code{"RBFGS"}}
-#' \item{\code{"RBroydenFamily"}}
-#' \item{\code{"RCG"}}
-#' \item{\code{"RNewton"}}
-#' \item{\code{"RSD"}}
-#' \item{\code{"RTRNewton"}}
-#' \item{\code{"RTRSD"}}
-#' \item{\code{"RTRSR1"}}
-#' \item{\code{"RWRBFGS"}}
+#' \item{\code{"LRBFGS"}}: Limited-memory RBFGS
+#' \item{\code{"LRTRSR1"}}: Limited-memory RTRSR1
+#' \item{\code{"RBFGS"}}: Riemannian BFGS
+#' \item{\code{"RBroydenFamily"}}: Riemannian Broyden family
+#' \item{\code{"RCG"}}: Riemannian conjugate gradients
+#' \item{\code{"RNewton"}}: Riemannian line-search Newton
+#' \item{\code{"RSD"}}: Riemannian steepest descent
+#' \item{\code{"RTRNewton"}}: Riemannian trust-region Newton
+#' \item{\code{"RTRSD"}}: Riemannian trust-region steepest descent
+#' \item{\code{"RTRSR1"}}: Riemannian trust-region symmetric rank-one update
+#' \item{\code{"RWRBFGS"}}: Riemannian BFGS
 #' }
 #' See Huang et al (2015a) for details
 #' @param mani.params Arguments to configure the manifold. Construct with
