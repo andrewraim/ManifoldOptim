@@ -8,6 +8,7 @@
 #'
 #' @name Product manifold definition
 #'
+#' @export
 get.product.defn <- function(...) {
 	x <- list(...)
 	L <- length(x)
@@ -63,6 +64,7 @@ NULL
 
 
 #' @name Manifold definitions
+#' @export
 get.stiefel.defn <- function(n, p, numofmani = 1, ParamSet = 1) {
 	structure(
 		list(name = "Stiefel",
@@ -76,6 +78,7 @@ get.stiefel.defn <- function(n, p, numofmani = 1, ParamSet = 1) {
 }
 
 #' @name Manifold definitions
+#' @export
 get.grassmann.defn <- function(n, p, numofmani = 1, ParamSet = 1) {
 	structure(
 		list(name = "Grassmann",
@@ -89,6 +92,7 @@ get.grassmann.defn <- function(n, p, numofmani = 1, ParamSet = 1) {
 }
 
 #' @name Manifold definitions
+#' @export
 get.spd.defn <- function(n, numofmani = 1, ParamSet = 1) {
 	structure(
 		list(name = "SPDManifold",
@@ -102,6 +106,7 @@ get.spd.defn <- function(n, numofmani = 1, ParamSet = 1) {
 }
 
 #' @name Manifold definitions
+#' @export
 get.sphere.defn <- function(n, numofmani = 1, ParamSet = 1) {
 	structure(
 		list(name = "Sphere",
@@ -128,6 +133,7 @@ get.sphere.defn <- function(n, numofmani = 1, ParamSet = 1) {
 #}
 
 #' @name Manifold definitions
+#' @export
 get.euclidean.defn <- function(n, m, numofmani = 1, ParamSet = 1) {
 	structure(
 		list(name = "Euclidean",
@@ -141,6 +147,7 @@ get.euclidean.defn <- function(n, m, numofmani = 1, ParamSet = 1) {
 }
 
 #' @name Manifold definitions
+#' @export
 get.lowrank.defn <- function(n, m, p, numofmani = 1, ParamSet = 1) {
 	structure(
 		list(name = "LowRank",
@@ -154,6 +161,7 @@ get.lowrank.defn <- function(n, m, p, numofmani = 1, ParamSet = 1) {
 }
 
 #' @name Manifold definitions
+#' @export
 get.orthgroup.defn <- function(n, numofmani = 1, ParamSet = 1) {
 	structure(
 		list(name = "OrthGroup",

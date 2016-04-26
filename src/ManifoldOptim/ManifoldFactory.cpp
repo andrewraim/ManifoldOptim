@@ -9,13 +9,13 @@ Manifold* ManifoldFactory::GetManifold(const std::string& name, integer n, integ
 	} else if (name == "Stiefel") {
 		return new Stiefel(n, p);
 	} else if (name == "Oblique") {
-		return new Oblique(n, m);
+		throw ManifoldOptimException("Oblique Manifold type is not currently implemented");
 	} else if (name == "LowRank") {
 		return new LowRank(n, m, p);
 	} else if (name == "OrthGroup") {
 		return new OrthGroup(n);
 	} else if (name == "L2Sphere") {
-		return new L2Sphere(n);
+		throw ManifoldOptimException("L2Sphere Manifold type is not currently implemented");
 	} else if (name == "SPDManifold") {
 		return new SPDManifold(n);
 	} else if (name == "CpxNStQOrth") {

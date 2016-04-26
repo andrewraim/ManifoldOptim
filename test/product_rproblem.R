@@ -34,7 +34,7 @@ x0 <- c(mu0, as.numeric(Sigma0))
 
 # Test the obj and grad fn
 prob$objFun(x0)
-head(prob$gradFun(x0))
+# head(prob$gradFun(x0))
 
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
 solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-4,

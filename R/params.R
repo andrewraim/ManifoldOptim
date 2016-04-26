@@ -22,6 +22,7 @@
 #'   Riemannian Manifold Optimization Library.
 #'   URL \url{www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2015-11-30.pdf}
 #'
+#' @export
 get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
 	Max_Iteration = 1000, IsCheckParams = FALSE, IsCheckGradHess = FALSE) {
 	structure(
@@ -42,6 +43,7 @@ get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
 #'
 #' @return List containing input arguments for manifold
 #'
+#' @export
 get.manifold.params <- function(IsCheckParams = FALSE) {
 	structure(
 		list(IsCheckParams = as.integer(IsCheckParams)),

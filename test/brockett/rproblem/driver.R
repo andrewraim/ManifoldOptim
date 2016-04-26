@@ -1,4 +1,5 @@
 library(Roptlib)
+source("../../test_util.R")
 
 set.seed(1234)
 
