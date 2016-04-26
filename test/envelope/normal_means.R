@@ -68,13 +68,31 @@ tx <- function(x) {
 # objective function from equation 20
 f <- function(x) {
 
+     	# correction term to keep positive definite
+	eps <- 1e-6
+
         # get Gammahat 
         par <- tx(x)
 	Gammahat <- par$gammahat
 
 	# calculate Gammahat_0 (SRM NOTE: do spectral decomp here to 
 	# force positive definite)
-	Gammahat_0 = chol((diag(r)-Gammahat %*% t(Gammahat)) + 1e-6*diag(r))
+	tmp <- (diag(r)-Gammahat %*% t(Gammahat))
+	evals <- eigen(tmp)
+
+	#print(1e-6*diag(r))
+	#print(evals$values)
+
+	e_vals <- diag(evals$values) + 1e-6*diag(r)
+	e_vecs <- matrix(evals$vectors,nr=r)
+	tmp <- e_vecs %*% e_vals %*% t(e_vecs)
+
+	#print(e_vecs)
+
+	#Gammahat_0 = chol((diag(u)-Gammahat %*% t(Gammahat) + eps*diag(u))
+	Gammahat_0 = chol(tmp)
+
+	#print(Gammahat_0)
 
 	# calculate eq 20.
 	logD = log(det(t(Gammahat) %*% Sres %*% Gammahat)) + 
@@ -100,6 +118,7 @@ x0 = matrix(evals$vectors[,u],nr=r);
 prob$objFun(x0)
 #head(prob$gradFun(x0))
 
+# optimize Gamma over Grassman
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
 solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-12,
 	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
@@ -114,4 +133,11 @@ print(tx(res$xopt))
 
 # Calculate new beta estimate
 result <- tx(res$xopt)
-result$gammahat %*% m1$coefficients[2,]
+
+# Calculate P_sig_hat
+P_sig_hat <- result$gammahat %*% t(result$gammahat) 
+
+# Calculate beta_hat
+beta_hat <- P_sig_hat %*% m1$coefficients[2,]
+
+beta_hat
