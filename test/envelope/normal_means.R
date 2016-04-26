@@ -22,8 +22,8 @@ Gamma = matrix(evals$vectors[,u],nr=r);
 Gamma_0 = evals$vectors[,(u+1):r];
 
 # Create Omega and Omega_0
-sigma = 10;
-sigma_0 = 30;
+sigma = 3;
+sigma_0 = 2;
 Omega = sigma * diag(u);
 Omega_0 = sigma_0 * diag(r-u);
 
@@ -68,31 +68,21 @@ tx <- function(x) {
 # objective function from equation 20
 f <- function(x) {
 
-     	# correction term to keep positive definite
-	eps <- 1e-6
-
         # get Gammahat 
         par <- tx(x)
 	Gammahat <- par$gammahat
 
-	# calculate Gammahat_0 (SRM NOTE: do spectral decomp here to 
-	# force positive definite)
+	# calculate Gammahat_0 (SRM NOTE: only r-u evals & evects in Gammahat_0)
 	tmp <- (diag(r)-Gammahat %*% t(Gammahat))
 	evals <- eigen(tmp)
 
-	#print(1e-6*diag(r))
-	#print(evals$values)
+	# squareroot the evals, want Gammahat_0
+	e_vals <- diag(sqrt(evals$values[1:(r-u)])) 
+	e_vecs <- matrix(evals$vectors[,1:(r-u)],nr=r)
+	Gammahat_0 = e_vecs %*% e_vals
 
-	e_vals <- diag(evals$values) + 1e-6*diag(r)
-	e_vecs <- matrix(evals$vectors,nr=r)
-	tmp <- e_vecs %*% e_vals %*% t(e_vecs)
-
-	#print(e_vecs)
-
-	#Gammahat_0 = chol((diag(u)-Gammahat %*% t(Gammahat) + eps*diag(u))
-	Gammahat_0 = chol(tmp)
-
-	#print(Gammahat_0)
+	# The following should ALWAYS be an identity matrix
+	#print(Gammahat %*% t(Gammahat) + Gammahat_0 %*% t(Gammahat_0))
 
 	# calculate eq 20.
 	logD = log(det(t(Gammahat) %*% Sres %*% Gammahat)) + 
@@ -137,7 +127,13 @@ result <- tx(res$xopt)
 # Calculate P_sig_hat
 P_sig_hat <- result$gammahat %*% t(result$gammahat) 
 
-# Calculate beta_hat
-beta_hat <- P_sig_hat %*% m1$coefficients[2,]
+# Calculate beta_hat for envelope
+beta_hat_env <- P_sig_hat %*% m1$coefficients[2,]
+beta_hat_env
 
-beta_hat
+# determine the error for OLS
+beta_hat_ols = matrix(m1$coefficients[2,],nr=r)
+norm(beta_hat_ols - beta, "F")
+
+#determine the error for Envelope
+norm(beta_hat_env - beta, "F")
