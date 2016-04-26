@@ -57,7 +57,6 @@
 #'   Quasi-Newton Methods for Riemannian Optimization. SIAM  Journal on
 #'   Optimization, 25(3):1660-1685.
 #'
-#' @export
 manifold.optim <- function(prob, mani.defn, method = "LRBFGS", 
 	mani.params = get.manifold.params(), solver.params = get.solver.params(),
 	x0 = NULL, H0 = NULL, has.hhr = FALSE)
