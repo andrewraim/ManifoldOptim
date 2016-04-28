@@ -58,15 +58,22 @@ f <- function(x) {
         # get Gammahat 
         par <- tx(x)
 	Gammahat <- par$gammahat
+	
+	print("A")
 
 	# calculate Gammahat_0 (SRM NOTE: only r-u evals & evects in Gammahat_0)
 	tmp <- (diag(r)-Gammahat %*% t(Gammahat))
 	evals <- eigen(tmp)
 
+	print("B")
+
 	# squareroot the evals, want Gammahat_0
-	e_vals <- diag(sqrt(evals$values[1:(r-u)])) 
+	e_vals <- matrix(sqrt(evals$values[1:(r-u)]),nr=r-u) 
 	e_vecs <- matrix(evals$vectors[,1:(r-u)],nr=r)
+
 	Gammahat_0 = e_vecs %*% e_vals
+
+	print("C")
 
 	# The following should ALWAYS be an identity matrix
 	#print(Gammahat %*% t(Gammahat) + Gammahat_0 %*% t(Gammahat_0))
@@ -75,6 +82,7 @@ f <- function(x) {
 	logD = log(det(t(Gammahat) %*% Sres %*% Gammahat)) + 
 	       log(det(t(Gammahat_0) %*% Sy %*% Gammahat_0))
 
+	print("D")
 	return(logD)
 
 }
@@ -116,8 +124,14 @@ P_sig_hat <- result$gammahat %*% t(result$gammahat)
 beta_hat_env <- P_sig_hat %*% m1$coefficients[2,]
 beta_hat_env
 
-# Note that the output matches page 12 of reference 2)
+# Note that the output either matches page 12 of reference 2) exactly
 #> beta_hat_env
 #          [,1]
 #[1,]  5.140503
 #[2,] -4.678209
+
+# or it's completely different depending on the initial random matrix
+#> beta_hat_env
+#         [,1]
+#[1,] 2.404271
+#[2,] 2.625680
