@@ -129,7 +129,7 @@ prob$objFun(x0)
 #head(prob$gradFun(x0))
 
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
-solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-4,
+solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-12,
 	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
 mani.defn <- get.product.defn(get.spd.defn(p), get.grassmann.defn(p,2))
 
@@ -150,6 +150,18 @@ prob$objFun(res$xopt)
 
 # examine heatmap
 heatmap(tx(res$xopt)$deltahat, Rowv=NA, Colv=NA)
+
+# examine sum of eigen values in diff
+Trace(fit0$Deltahat - Delta)
+#[1] 0.3662055
+Trace(tx(res$xopt)$deltahat - Delta)
+#[1] 0.4785665
+
+# examine the sum of singular values in diff
+sum(svd(Gamma - fit0$Gammahat)$d)
+#[1] 3.994087
+sum(svd(Gamma - tx(res$xopt)$gammahat)$d)
+#[1] 3.07502
 
 
 

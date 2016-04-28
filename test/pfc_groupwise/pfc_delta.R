@@ -93,7 +93,8 @@ f <- function(x) {
 	temp1 <- -(n/2)*log(det(Deltahat)); 
 	temp2 <- -(n/2)*Trace(InvDeltahat%*%Sres);
 	numdir = 2
-	if (numdir < p) temp3 <- -(n/2)*sum(eigen(InvDeltahat%*%Sres)$values[(numdir+1):p]);
+	#if (numdir < p) temp3 <- -(n/2)*sum(eigen(InvDeltahat%*%Sres)$values[(numdir+1):p]);
+	if (numdir < p)	temp3 <- - (n/2)*Trace(fit0$Gammahat)
 	loglik <- Re(temp0 + temp1 + temp2 + temp3);
 	return(-loglik)
 
@@ -109,6 +110,7 @@ solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-12
 	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
 mani.defn <- get.spd.defn(p)
 
+
 # -- optimization --
 res <- manifold.optim(x0 = fit0$Deltahat, prob, method = "LRBFGS", mani.defn = mani.defn, mani.params = mani.params, solver.params = solver.params)
 
@@ -117,6 +119,8 @@ heatmap(Delta, Rowv=NA, Colv=NA)
 heatmap(fit0$Deltahat, Rowv=NA, Colv=NA)
 heatmap(tx(res$xopt), Rowv=NA, Colv=NA)
 
+
+# --- when using sigma res and delta in term 3
 #> f(cov(X))
 #[1] 4176.678
 
@@ -132,5 +136,22 @@ heatmap(tx(res$xopt), Rowv=NA, Colv=NA)
 
 # -- with fit0$Deltahat as initialization --
 #> f(tx(res$xopt))
-#[1] 3774.569
+#[1] 3761.271
 
+# examine sum of eigen values in diff
+Trace(fit0$Deltahat - Delta)
+#[1] 0.3662055
+Trace(tx(res$xopt) - Delta)
+#[1] 10.37618
+
+
+# --- when using gammahat in term 3
+
+Trace(tx(res$xopt) - Delta)
+# [1] 0.3731908
+
+> f(fit0$Deltahat)
+[1] 3081.955
+
+> f(tx(res$xopt))
+[1] 3081.332
