@@ -68,7 +68,8 @@ f <- function(x) {
 	print("B")
 
 	# squareroot the evals, want Gammahat_0
-	e_vals <- matrix(sqrt(evals$values[1:(r-u)]),nr=r-u) 
+	e_vals <- diag(sqrt(evals$values[1:(r-u)])) 
+#	e_vals <- matrix(sqrt(evals$values[1:(r-u)]),nr=r-u) # SRM NOTE: can only use this because there's a single eval
 	e_vecs <- matrix(evals$vectors[,1:(r-u)],nr=r)
 
 	Gammahat_0 = e_vecs %*% e_vals
@@ -103,7 +104,7 @@ prob$objFun(x0)
 
 # optimize Gamma over Grassman
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
-solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 2, Tolerance = 1e-12,
+solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-12,
 	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
 mani.defn <- get.grassmann.defn(r,u)
 

@@ -1,0 +1,226 @@
+The following is the result of running:
+R -d "valgrind --tool=memcheck --leak-check=full" --vanilla < wheat_data.R
+
+
+> # optimize Gamma over Grassman
+> mani.params <- get.manifold.params(IsCheckParams = TRUE)
+> solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-12,
++ 	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
+> mani.defn <- get.grassmann.defn(r,u)
+> 
+> res <- manifold.optim(prob, mani.defn, method = "LRBFGS", 
++ 	mani.params = mani.params, solver.params = solver.params, 
++ 	x0 = x0)
+GENERAL PARAMETERS:
+name          :      Grassmann,	IsIntrApproach:              1
+IntrinsicDim  :              1,	ExtrinsicDim  :              2
+HasHHR        :              0,	UpdBetaAlone  :              0
+HasLockCon    :              0
+Grassmann PARAMETERS:
+n             :              2,	p             :              1
+GENERAL PARAMETERS:
+Stop_Criterion:       GRAD_F_0[YES],	Tolerance     :          1e-12[YES]
+Max_Iteration :           1000[YES],	Min_Iteration :              0[YES]
+OutputGap     :              1[YES],	DEBUG         :       NOOUTPUT[YES]
+LINE SEARCH TYPE METHODS PARAMETERS:
+LineSearch_LS :         ARMIJO[YES],	LS_alpha      :         0.0001[YES]
+LS_ratio1     :            0.1[YES],	LS_ratio2     :            0.9[YES]
+Initstepsize  :              1[YES]
+Minstepsize   :    2.22045e-16[YES],	Maxstepsize   :           1000[YES]
+Accuracy      :              0[YES],	Finalstepsize :              1[YES]
+Num_pre_funs  :              0[YES],	InitSteptype  :     QUADINTMOD[YES]
+LRBFGS METHOD PARAMETERS:
+nu            :         0.0001[YES],	mu            :              1[YES]
+isconvex      :              1[YES],	LengthSY      :              4[YES]
+Error: non-conformable arguments
+Execution halted
+==11753== 
+==11753== HEAP SUMMARY:
+==11753==     in use at exit: 105,024,105 bytes in 56,257 blocks
+==11753==   total heap usage: 96,593 allocs, 40,336 frees, 215,301,334 bytes allocated
+==11753== 
+==11753== 8 bytes in 1 blocks are definitely lost in loss record 42 of 2,958
+==11753==    at 0x4C2A7AA: operator new[](unsigned long) (in /usr/lib64/valgrind/vgpreload_memcheck-amd64-linux.so)
+==11753==    by 0x1A01C649: ParseManiDefn(Rcpp::Vector<19, Rcpp::PreserveStorage> const&, ROPTLIB::Manifold*&, ROPTLIB::Element*&) (ManifoldOptim.cpp:183)
+==11753==    by 0x1A01DF54: ManifoldOptim(arma::Col<double> const&, arma::Mat<double> const&, ManifoldOptimProblem&, Rcpp::Vector<19, Rcpp::PreserveStorage> const&, Rcpp::Vector<19, Rcpp::PreserveStorage> const&, Rcpp::Vector<19, Rcpp::PreserveStorage> const&, std::string const&, bool) (ManifoldOptim.cpp:11)
+==11753==    by 0x19FCA758: manifold_optim (RcppExports.cpp:39)
+==11753==    by 0x4F0F354: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F0F917: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F74A: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F529AD: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F518CF: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F50936: Rf_applyClosure (in /usr/lib64/R/lib/libR.so)
+==11753== 
+==11753== 31 bytes in 1 blocks are possibly lost in loss record 86 of 2,958
+==11753==    at 0x4C2A105: operator new(unsigned long) (in /usr/lib64/valgrind/vgpreload_memcheck-amd64-linux.so)
+==11753==    by 0x99C0C68: std::string::_Rep::_S_create(unsigned long, unsigned long, std::allocator<char> const&) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x99C2520: char* std::string::_S_construct<char const*>(char const*, char const*, std::allocator<char> const&, std::forward_iterator_tag) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x99C2957: std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x1A012820: AddProperty (class.h:252)
+==11753==    by 0x1A012820: field_readonly<Rcpp::Function_Impl<Rcpp::PreserveStorage> > (Module_Field.h:77)
+==11753==    by 0x1A012820: _rcpp_module_Roptlib_module_init() (RoptlibModule.cpp:8)
+==11753==    by 0x1A013132: _rcpp_module_boot_Roptlib_module (RoptlibModule.cpp:4)
+==11753==    by 0x4F0F917: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F74A: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F529AD: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F518CF: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753== 
+==11753== 32 bytes in 1 blocks are possibly lost in loss record 96 of 2,958
+==11753==    at 0x4C2A105: operator new(unsigned long) (in /usr/lib64/valgrind/vgpreload_memcheck-amd64-linux.so)
+==11753==    by 0x99C0C68: std::string::_Rep::_S_create(unsigned long, unsigned long, std::allocator<char> const&) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x99C2520: char* std::string::_S_construct<char const*>(char const*, char const*, std::allocator<char> const&, std::forward_iterator_tag) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x99C2957: std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x1A012A21: AddProperty (class.h:252)
+==11753==    by 0x1A012A21: field_readonly<Rcpp::Function_Impl<Rcpp::PreserveStorage> > (Module_Field.h:77)
+==11753==    by 0x1A012A21: _rcpp_module_Roptlib_module_init() (RoptlibModule.cpp:10)
+==11753==    by 0x1A013132: _rcpp_module_boot_Roptlib_module (RoptlibModule.cpp:4)
+==11753==    by 0x4F0F917: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F74A: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F529AD: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F518CF: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753== 
+==11753== 33 bytes in 1 blocks are possibly lost in loss record 102 of 2,958
+==11753==    at 0x4C2A105: operator new(unsigned long) (in /usr/lib64/valgrind/vgpreload_memcheck-amd64-linux.so)
+==11753==    by 0x99C0C68: std::string::_Rep::_S_create(unsigned long, unsigned long, std::allocator<char> const&) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x99C2520: char* std::string::_S_construct<char const*>(char const*, char const*, std::allocator<char> const&, std::forward_iterator_tag) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x99C2957: std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x1A01247D: class_Base (class_Base.h:32)
+==11753==    by 0x1A01247D: class_ (class.h:63)
+==11753==    by 0x1A01247D: _rcpp_module_Roptlib_module_init() (RoptlibModule.cpp:6)
+==11753==    by 0x1A013132: _rcpp_module_boot_Roptlib_module (RoptlibModule.cpp:4)
+==11753==    by 0x4F0F917: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F74A: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F529AD: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F518CF: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753== 
+==11753== 34 bytes in 1 blocks are possibly lost in loss record 105 of 2,958
+==11753==    at 0x4C2A105: operator new(unsigned long) (in /usr/lib64/valgrind/vgpreload_memcheck-amd64-linux.so)
+==11753==    by 0x99C0C68: std::string::_Rep::_S_create(unsigned long, unsigned long, std::allocator<char> const&) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x99C0E55: std::string::_M_mutate(unsigned long, unsigned long, unsigned long) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x99C141D: std::string::_M_replace_safe(unsigned long, unsigned long, char const*, unsigned long) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x1A0122BF: assign (basic_string.h:1131)
+==11753==    by 0x1A0122BF: operator= (basic_string.h:555)
+==11753==    by 0x1A0122BF: Rcpp::class_<RProblem>::get_instance() [clone .part.116] (class.h:88)
+==11753==    by 0x1A012DE5: get_instance (routines.h:136)
+==11753==    by 0x1A012DE5: class_ (class.h:65)
+==11753==    by 0x1A012DE5: _rcpp_module_Roptlib_module_init() (RoptlibModule.cpp:6)
+==11753==    by 0x1A013132: _rcpp_module_boot_Roptlib_module (RoptlibModule.cpp:4)
+==11753==    by 0x4F0F917: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F74A: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F529AD: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F518CF: ??? (in /usr/lib64/R/lib/libR.so)
+==11753== 
+==11753== 67 bytes in 1 blocks are possibly lost in loss record 137 of 2,958
+==11753==    at 0x4C2A105: operator new(unsigned long) (in /usr/lib64/valgrind/vgpreload_memcheck-amd64-linux.so)
+==11753==    by 0x99C0C68: std::string::_Rep::_S_create(unsigned long, unsigned long, std::allocator<char> const&) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x99C2520: char* std::string::_S_construct<char const*>(char const*, char const*, std::allocator<char> const&, std::forward_iterator_tag) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x99C2957: std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x1A0127D5: CppProperty_Getter (Module_Field.h:54)
+==11753==    by 0x1A0127D5: field_readonly<Rcpp::Function_Impl<Rcpp::PreserveStorage> > (Module_Field.h:79)
+==11753==    by 0x1A0127D5: _rcpp_module_Roptlib_module_init() (RoptlibModule.cpp:8)
+==11753==    by 0x1A013132: _rcpp_module_boot_Roptlib_module (RoptlibModule.cpp:4)
+==11753==    by 0x4F0F917: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F74A: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F529AD: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F518CF: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753== 
+==11753== 67 bytes in 1 blocks are possibly lost in loss record 138 of 2,958
+==11753==    at 0x4C2A105: operator new(unsigned long) (in /usr/lib64/valgrind/vgpreload_memcheck-amd64-linux.so)
+==11753==    by 0x99C0C68: std::string::_Rep::_S_create(unsigned long, unsigned long, std::allocator<char> const&) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x99C2520: char* std::string::_S_construct<char const*>(char const*, char const*, std::allocator<char> const&, std::forward_iterator_tag) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x99C2957: std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) (in /usr/lib64/libstdc++.so.6.0.19)
+==11753==    by 0x1A0129D8: CppProperty_Getter (Module_Field.h:54)
+==11753==    by 0x1A0129D8: field_readonly<Rcpp::Function_Impl<Rcpp::PreserveStorage> > (Module_Field.h:79)
+==11753==    by 0x1A0129D8: _rcpp_module_Roptlib_module_init() (RoptlibModule.cpp:10)
+==11753==    by 0x1A013132: _rcpp_module_boot_Roptlib_module (RoptlibModule.cpp:4)
+==11753==    by 0x4F0F917: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F74A: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F529AD: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F518CF: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753== 
+==11753== 120 (88 direct, 32 indirect) bytes in 1 blocks are definitely lost in loss record 165 of 2,958
+==11753==    at 0x4C2A105: operator new(unsigned long) (in /usr/lib64/valgrind/vgpreload_memcheck-amd64-linux.so)
+==11753==    by 0x19FDCAF2: ROPTLIB::GrassVector::ConstructEmpty() const (GrassVector.cpp:14)
+==11753==    by 0x19FF2FE5: ROPTLIB::Problem::Grad(ROPTLIB::Element*, ROPTLIB::Element*) const (Problem.cpp:109)
+==11753==    by 0x1A0021EC: ROPTLIB::SolversLS::LinesearchArmijo() (SolversLS.cpp:292)
+==11753==    by 0x1A002D6A: ROPTLIB::SolversLS::Run() (SolversLS.cpp:114)
+==11753==    by 0x1A01E819: ManifoldOptim(arma::Col<double> const&, arma::Mat<double> const&, ManifoldOptimProblem&, Rcpp::Vector<19, Rcpp::PreserveStorage> const&, Rcpp::Vector<19, Rcpp::PreserveStorage> const&, Rcpp::Vector<19, Rcpp::PreserveStorage> const&, std::string const&, bool) (ManifoldOptim.cpp:105)
+==11753==    by 0x19FCA758: manifold_optim (RcppExports.cpp:39)
+==11753==    by 0x4F0F354: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F0F917: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F74A: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F529AD: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753== 
+==11753== 120 (88 direct, 32 indirect) bytes in 1 blocks are definitely lost in loss record 166 of 2,958
+==11753==    at 0x4C2A105: operator new(unsigned long) (in /usr/lib64/valgrind/vgpreload_memcheck-amd64-linux.so)
+==11753==    by 0x19FE0362: ROPTLIB::GrassVariable::ConstructEmpty() const (GrassVariable.cpp:14)
+==11753==    by 0x1A0119FF: ProblemAdapter::NumericalEucGrad(ROPTLIB::Element*, ROPTLIB::Element*) const (ProblemAdapter.cpp:73)
+==11753==    by 0x1A011D32: ProblemAdapter::EucGrad(ROPTLIB::Element*, ROPTLIB::Element*) const (ProblemAdapter.cpp:34)
+==11753==    by 0x19FF3152: ROPTLIB::Problem::RieGrad(ROPTLIB::Element*, ROPTLIB::Element*) const (Problem.cpp:135)
+==11753==    by 0x19FF2FF7: ROPTLIB::Problem::Grad(ROPTLIB::Element*, ROPTLIB::Element*) const (Problem.cpp:110)
+==11753==    by 0x1A0021EC: ROPTLIB::SolversLS::LinesearchArmijo() (SolversLS.cpp:292)
+==11753==    by 0x1A002D6A: ROPTLIB::SolversLS::Run() (SolversLS.cpp:114)
+==11753==    by 0x1A01E819: ManifoldOptim(arma::Col<double> const&, arma::Mat<double> const&, ManifoldOptimProblem&, Rcpp::Vector<19, Rcpp::PreserveStorage> const&, Rcpp::Vector<19, Rcpp::PreserveStorage> const&, Rcpp::Vector<19, Rcpp::PreserveStorage> const&, std::string const&, bool) (ManifoldOptim.cpp:105)
+==11753==    by 0x19FCA758: manifold_optim (RcppExports.cpp:39)
+==11753==    by 0x4F0F354: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F0F917: ??? (in /usr/lib64/R/lib/libR.so)
+==11753== 
+==11753== 128 (8 direct, 120 indirect) bytes in 1 blocks are definitely lost in loss record 168 of 2,958
+==11753==    at 0x4C2A7AA: operator new[](unsigned long) (in /usr/lib64/valgrind/vgpreload_memcheck-amd64-linux.so)
+==11753==    by 0x1A01C877: ParseManiDefn(Rcpp::Vector<19, Rcpp::PreserveStorage> const&, ROPTLIB::Manifold*&, ROPTLIB::Element*&) (ManifoldOptim.cpp:194)
+==11753==    by 0x1A01DF54: ManifoldOptim(arma::Col<double> const&, arma::Mat<double> const&, ManifoldOptimProblem&, Rcpp::Vector<19, Rcpp::PreserveStorage> const&, Rcpp::Vector<19, Rcpp::PreserveStorage> const&, Rcpp::Vector<19, Rcpp::PreserveStorage> const&, std::string const&, bool) (ManifoldOptim.cpp:11)
+==11753==    by 0x19FCA758: manifold_optim (RcppExports.cpp:39)
+==11753==    by 0x4F0F354: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F0F917: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F74A: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F529AD: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F518CF: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F50936: Rf_applyClosure (in /usr/lib64/R/lib/libR.so)
+==11753== 
+==11753== 3,720 (24 direct, 3,696 indirect) bytes in 1 blocks are definitely lost in loss record 1,393 of 2,958
+==11753==    at 0x4C2A105: operator new(unsigned long) (in /usr/lib64/valgrind/vgpreload_memcheck-amd64-linux.so)
+==11753==    by 0x1A002EDC: allocate (new_allocator.h:104)
+==11753==    by 0x1A002EDC: _M_get_node (stl_list.h:334)
+==11753==    by 0x1A002EDC: _M_create_node (stl_list.h:484)
+==11753==    by 0x1A002EDC: _M_insert (stl_list.h:1553)
+==11753==    by 0x1A002EDC: push_front (stl_list.h:975)
+==11753==    by 0x1A002EDC: ROPTLIB::SolversLS::Run() (SolversLS.cpp:153)
+==11753==    by 0x1A01E819: ManifoldOptim(arma::Col<double> const&, arma::Mat<double> const&, ManifoldOptimProblem&, Rcpp::Vector<19, Rcpp::PreserveStorage> const&, Rcpp::Vector<19, Rcpp::PreserveStorage> const&, Rcpp::Vector<19, Rcpp::PreserveStorage> const&, std::string const&, bool) (ManifoldOptim.cpp:105)
+==11753==    by 0x19FCA758: manifold_optim (RcppExports.cpp:39)
+==11753==    by 0x4F0F354: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F0F917: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F74A: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F529AD: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F518CF: ??? (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F4F552: Rf_eval (in /usr/lib64/R/lib/libR.so)
+==11753==    by 0x4F50936: Rf_applyClosure (in /usr/lib64/R/lib/libR.so)
+==11753== 
+==11753== LEAK SUMMARY:
+==11753==    definitely lost: 216 bytes in 5 blocks
+==11753==    indirectly lost: 3,880 bytes in 103 blocks
+==11753==      possibly lost: 264 bytes in 6 blocks
+==11753==    still reachable: 105,019,745 bytes in 56,143 blocks
+==11753==         suppressed: 0 bytes in 0 blocks
+==11753== Reachable blocks (those to which a pointer was found) are not shown.
+==11753== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==11753== 
+==11753== For counts of detected and suppressed errors, rerun with: -v
+==11753== ERROR SUMMARY: 11 errors from 11 contexts (suppressed: 1 from 1)
+
