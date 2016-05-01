@@ -238,6 +238,9 @@ void ParseManiDefn(const Rcpp::List& maniDefn, Manifold*& oManifold, Element*& o
 	} else {
 		throw ManifoldOptimException("Manifold definition contained no entries");
 	}
+
+	delete manifolds;
+	delete elements;
 }
 
 /*
