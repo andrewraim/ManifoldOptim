@@ -56,22 +56,15 @@ f <- function(x)
 	# get Gammahat 
 	par <- tx(x)
 	Gammahat <- par$gammahat
-	
-	# print("A")
 
 	# calculate Gammahat_0 (SRM NOTE: only r-u evals & evects in Gammahat_0)
 	tmp <- (diag(r)-Gammahat %*% t(Gammahat))
 	evals <- eigen(tmp)
 
-	# print("B")
-
 	# squareroot the evals, want Gammahat_0
 	e_vals <- diag(sqrt(evals$values[1:(r-u)]), r-u)
-	# e_vals <- matrix(sqrt(evals$values[1:(r-u)]),nr=r-u) # SRM NOTE: can only use this because there's a single eval
 	e_vecs <- matrix(evals$vectors[,1:(r-u)], nrow = r)
 	Gammahat_0 = e_vecs %*% e_vals
-
-	# print("C")
 
 	# The following should ALWAYS be an identity matrix
 	#print(Gammahat %*% t(Gammahat) + Gammahat_0 %*% t(Gammahat_0))
@@ -80,7 +73,6 @@ f <- function(x)
 	logD = log(det(t(Gammahat) %*% Sres %*% Gammahat)) + 
 		log(det(t(Gammahat_0) %*% Sy %*% Gammahat_0))
 
-	# print("D")
 	return(logD)
 
 }
