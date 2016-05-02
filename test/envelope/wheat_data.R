@@ -46,44 +46,41 @@ n = dim(wheat_data)[1]; p = 1; r = 2; u = 1
 # So let's symmetrize before we evaluate.
 tx <- function(x) {
 	idx.gamma <- 1:r*u
-
 	gammahat <- matrix(x[idx.gamma], r, u)
-
 	list(gammahat = gammahat)
 }
 
 # objective function from equation 20
-f <- function(x) {
-
-        # get Gammahat 
-        par <- tx(x)
+f <- function(x)
+{
+	# get Gammahat 
+	par <- tx(x)
 	Gammahat <- par$gammahat
 	
-	print("A")
+	# print("A")
 
 	# calculate Gammahat_0 (SRM NOTE: only r-u evals & evects in Gammahat_0)
 	tmp <- (diag(r)-Gammahat %*% t(Gammahat))
 	evals <- eigen(tmp)
 
-	print("B")
+	# print("B")
 
 	# squareroot the evals, want Gammahat_0
-	e_vals <- diag(sqrt(evals$values[1:(r-u)])) 
-#	e_vals <- matrix(sqrt(evals$values[1:(r-u)]),nr=r-u) # SRM NOTE: can only use this because there's a single eval
-	e_vecs <- matrix(evals$vectors[,1:(r-u)],nr=r)
-
+	e_vals <- diag(sqrt(evals$values[1:(r-u)]), r-u)
+	# e_vals <- matrix(sqrt(evals$values[1:(r-u)]),nr=r-u) # SRM NOTE: can only use this because there's a single eval
+	e_vecs <- matrix(evals$vectors[,1:(r-u)], nrow = r)
 	Gammahat_0 = e_vecs %*% e_vals
 
-	print("C")
+	# print("C")
 
 	# The following should ALWAYS be an identity matrix
 	#print(Gammahat %*% t(Gammahat) + Gammahat_0 %*% t(Gammahat_0))
 
 	# calculate eq 20. of reference 1
 	logD = log(det(t(Gammahat) %*% Sres %*% Gammahat)) + 
-	       log(det(t(Gammahat_0) %*% Sy %*% Gammahat_0))
+		log(det(t(Gammahat_0) %*% Sy %*% Gammahat_0))
 
-	print("D")
+	# print("D")
 	return(logD)
 
 }
