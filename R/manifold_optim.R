@@ -48,6 +48,7 @@
 #'
 #' @examples
 #' @example test/brockett/rproblem/driver-minimal.R
+#' @example test/brockett/cpp_sourceCpp/driver-minimal.R
 #'
 #' @references Wen Huang, Kyle A. Gallivan, and P.A. Absil (2015a).
 #'   Riemannian Manifold Optimization Library.

@@ -63,118 +63,151 @@ NULL
 
 
 #' @name Manifold definitions
-get.stiefel.defn <- function(n, p, numofmani = 1, ParamSet = 1) {
+get.stiefel.defn <- function(n, p, numofmani = 1L, ParamSet = 1L) {
+	if (!is.numeric(n)) { stop("n must be a number") }
+	if (!is.numeric(p)) { stop("p must be a number") }
+	if (!is.numeric(numofmani)) { stop("numofmani must be a number") }
+	if (!is.numeric(ParamSet)) { stop("ParamSet must be a number") }
 	structure(
 		list(name = "Stiefel",
-			 n = n,
-			 p = p,
-			 m = 1,
-			 numofmani = numofmani,
-			 ParamSet = ParamSet),
+			 n = as.integer(n),
+			 p = as.integer(p),
+			 m = 1L,
+			 numofmani = as.integer(numofmani),
+			 ParamSet = as.integer(ParamSet)),
 		class = c("Roptlib::manifold.defn")
 	)
 }
 
 #' @name Manifold definitions
-get.grassmann.defn <- function(n, p, numofmani = 1, ParamSet = 1) {
+get.grassmann.defn <- function(n, p, numofmani = 1L, ParamSet = 1L) {
+	if (!is.numeric(n)) { stop("n must be a number") }
+	if (!is.numeric(p)) { stop("p must be a number") }
+	if (!is.numeric(numofmani)) { stop("numofmani must be a number") }
+	if (!is.numeric(ParamSet)) { stop("ParamSet must be a number") }
 	structure(
 		list(name = "Grassmann",
-			 n = n,
-			 p = p,
-			 m = 1,
-			 numofmani = numofmani,
-			 ParamSet = ParamSet),
+			 n = as.integer(n),
+			 p = as.integer(p),
+			 m = 1L,
+			 numofmani = as.integer(numofmani),
+			 ParamSet = as.integer(ParamSet)),
 		class = c("Roptlib::manifold.defn")
 	)
 }
 
 #' @name Manifold definitions
-get.spd.defn <- function(n, numofmani = 1, ParamSet = 1) {
+get.spd.defn <- function(n, numofmani = 1L, ParamSet = 1L) {
+	if (!is.numeric(n)) { stop("n must be a number") }
+	if (!is.numeric(numofmani)) { stop("numofmani must be a number") }
+	if (!is.numeric(ParamSet)) { stop("ParamSet must be a number") }
 	structure(
 		list(name = "SPDManifold",
-			 n = n,
-			 p = n,
-			 m = 1,
-			 numofmani = numofmani,
-			 ParamSet = ParamSet),
+			 n = as.integer(n),
+			 p = as.integer(n),
+			 m = 1L,
+			 numofmani = as.integer(numofmani),
+			 ParamSet = as.integer(ParamSet)),
 		class = c("Roptlib::manifold.defn")
 	)
 }
 
 #' @name Manifold definitions
-get.sphere.defn <- function(n, numofmani = 1, ParamSet = 1) {
+get.sphere.defn <- function(n, numofmani = 1L, ParamSet = 1L) {
+	if (!is.numeric(n)) { stop("n must be a number") }
+	if (!is.numeric(numofmani)) { stop("numofmani must be a number") }
+	if (!is.numeric(ParamSet)) { stop("ParamSet must be a number") }
 	structure(
 		list(name = "Sphere",
-			 n = n,
-			 p = n,
-			 m = 1,
-			 numofmani = numofmani,
-			 ParamSet = ParamSet),
+			 n = as.integer(n),
+			 p = as.integer(n),
+			 m = 1L,
+			 numofmani = as.integer(numofmani),
+			 ParamSet = as.integer(ParamSet)),
 		class = c("Roptlib::manifold.defn")
 	)
 }
 
 # @name Manifold definitions
-#get.oblique.defn <- function(n, m, numofmani = 1, ParamSet = 1) {
+#get.oblique.defn <- function(n, m, numofmani = 1L, ParamSet = 1L) {
+# if (!is.numeric(n)) { stop("n must be a number") }
+# if (!is.numeric(m)) { stop("m must be a number") }
+# if (!is.numeric(numofmani)) { stop("numofmani must be a number") }
+# if (!is.numeric(ParamSet)) { stop("ParamSet must be a number") }
 #	structure(
 #		list(name = "Oblique",
-#			 n = n,
-#			 p = 1,
-#			 m = m,
-#			 numofmani = numofmani,
-#			 ParamSet = ParamSet),
+#			 n = as.integer(n),
+#			 p = 1L,
+#			 m = as.integer(m),
+#			 numofmani = as.integer(numofmani),
+#			 ParamSet = as.integer(ParamSet)),
 #		class = c("Roptlib::manifold.defn")
 #	)
 #}
 
 #' @name Manifold definitions
-get.euclidean.defn <- function(n, m, numofmani = 1, ParamSet = 1) {
+get.euclidean.defn <- function(n, m, numofmani = 1L, ParamSet = 1L) {
+	if (!is.numeric(n)) { stop("n must be a number") }
+	if (!is.numeric(m)) { stop("m must be a number") }
+	if (!is.numeric(numofmani)) { stop("numofmani must be a number") }
+	if (!is.numeric(ParamSet)) { stop("ParamSet must be a number") }
 	structure(
 		list(name = "Euclidean",
-			 n = n,
-			 p = 1,
-			 m = m,
-			 numofmani = numofmani,
-			 ParamSet = ParamSet),
+			 n = as.integer(n),
+			 p = 1L,
+			 m = as.integer(m),
+			 numofmani = as.integer(numofmani),
+			 ParamSet = as.integer(ParamSet)),
 		class = c("Roptlib::manifold.defn")
 	)
 }
 
 #' @name Manifold definitions
-get.lowrank.defn <- function(n, m, p, numofmani = 1, ParamSet = 1) {
+get.lowrank.defn <- function(n, m, p, numofmani = 1L, ParamSet = 1L) {
+	if (!is.numeric(n)) { stop("n must be a number") }
+	if (!is.numeric(m)) { stop("m must be a number") }
+	if (!is.numeric(p)) { stop("p must be a number") }
+	if (!is.numeric(numofmani)) { stop("numofmani must be a number") }
+	if (!is.numeric(ParamSet)) { stop("ParamSet must be a number") }
 	structure(
 		list(name = "LowRank",
-			 n = n,
-			 p = p,
-			 m = m,
-			 numofmani = numofmani,
-			 ParamSet = ParamSet),
+			 n = as.integer(n),
+			 p = as.integer(p),
+			 m = as.integer(m),
+			 numofmani = as.integer(numofmani),
+			 ParamSet = as.integer(ParamSet)),
 		class = c("Roptlib::manifold.defn")
 	)
 }
 
 #' @name Manifold definitions
-get.orthgroup.defn <- function(n, numofmani = 1, ParamSet = 1) {
+get.orthgroup.defn <- function(n, numofmani = 1L, ParamSet = 1L) {
+	if (!is.numeric(n)) { stop("n must be a number") }
+	if (!is.numeric(numofmani)) { stop("numofmani must be a number") }
+	if (!is.numeric(ParamSet)) { stop("ParamSet must be a number") }
 	structure(
 		list(name = "OrthGroup",
-			 n = n,
-			 p = 1,
-			 m = 1,
-			 numofmani = numofmani,
-			 ParamSet = ParamSet),
+			 n = as.integer(n),
+			 p = 1L,
+			 m = 1L,
+			 numofmani = as.integer(numofmani),
+			 ParamSet = as.integer(ParamSet)),
 		class = c("Roptlib::manifold.defn")
 	)
 }
 
 # @name Manifold definitions
-#get.l2sphere.defn <- function(n, numofmani = 1, ParamSet = 1) {
+#get.l2sphere.defn <- function(n, numofmani = 1L, ParamSet = 1L) {
+#if (!is.numeric(n)) { stop("n must be a number") }
+#if (!is.numeric(numofmani)) { stop("numofmani must be a number") }
+#if (!is.numeric(ParamSet)) { stop("ParamSet must be a number") }
 #	structure(
 #		list(name = "L2Sphere",
-#			 n = n,
-#			 p = 1,
-#			 m = 1,
-#			 numofmani = numofmani,
-#			 ParamSet = ParamSet),
+#			 n = as.integer(n),
+#			 p = 1L,
+#			 m = 1L,
+#			 numofmani = as.integer(numofmani),
+#			 ParamSet = as.integer(ParamSet)),
 #		class = c("Roptlib::manifold.defn")
 #	)
 #}

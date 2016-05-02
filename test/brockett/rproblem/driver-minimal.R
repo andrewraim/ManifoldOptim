@@ -1,3 +1,4 @@
+# ----- Example with objective and gradient written in R -----
 set.seed(1234)
 
 p <- 5; n <- 150
@@ -21,3 +22,4 @@ res <- manifold.optim(prob, mani.defn, method = "RTRSR1",
 	mani.params = mani.params, solver.params = solver.params, x0 = x0)
 print(res)
 head(tx(res$xopt))
+
