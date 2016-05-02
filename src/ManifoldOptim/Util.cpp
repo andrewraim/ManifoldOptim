@@ -6,7 +6,7 @@ void CopyFrom(SmartSpace* s, const arma::mat& x)
 	size_t p = x.n_cols;
 
 	double* sptr = s->ObtainWriteEntireData();
-	for (integer i = 0; i < n; ++i) {
+	for (size_t i = 0; i < n; ++i) {
 		for (integer j = 0; j < p; ++j) {
 			sptr[COLM(i, j, n)] = x(i,j);
 		}
@@ -15,11 +15,11 @@ void CopyFrom(SmartSpace* s, const arma::mat& x)
 
 arma::vec ToArmaVec(const SmartSpace* s)
 {
-	integer nn = s->Getlength();
+	size_t nn = s->Getlength();
 	const double* sptr = s->ObtainReadData();
 
 	arma::vec x(nn);
-	for (integer i = 0; i < nn; ++i) {
+	for (size_t i = 0; i < nn; ++i) {
 		x(i) = sptr[i];
 	}
 
@@ -64,7 +64,7 @@ void CopyFrom(SmartSpace* s, const NumericMatrix& x)
 	size_t p = x.ncol();
 
 	double* sptr = s->ObtainWriteEntireData();
-	for (integer i = 0; i < n; ++i) {
+	for (size_t i = 0; i < n; ++i) {
 		for (integer j = 0; j < p; ++j) {
 			sptr[COLM(i, j, n)] = x(i,j);
 		}
@@ -77,7 +77,7 @@ void CopyFrom(NumericMatrix& x, const SmartSpace* s)
 	size_t p = x.ncol();
 
 	const double* sptr = s->ObtainReadData();
-	for (integer i = 0; i < n; ++i) {
+	for (size_t i = 0; i < n; ++i) {
 		for (integer j = 0; j < p; ++j) {
 			x(i,j) = sptr[COLM(i, j, n)];
 		}
@@ -88,7 +88,7 @@ void CopyFrom(SmartSpace* s, const NumericVector& x)
 {
 	size_t n = x.size();
 	double* sptr = s->ObtainWriteEntireData();
-	for (integer i = 0; i < n; ++i) {
+	for (size_t i = 0; i < n; ++i) {
 		sptr[i] = x(i);
 	}
 }

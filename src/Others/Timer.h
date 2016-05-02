@@ -5,9 +5,25 @@
 
 #ifdef _WIN64
 #undef VOID
+// AMR: We have to make some adjustments for a Windows compilation
+// http://www.mzan.com/article/11588765-using-rcpp-with-windows-specific-includes.shtml
+#ifdef Realloc
+#undef Realloc
+#endif
+#ifdef Free
+#undef Free
+#endif
 #include <windows.h>
 #elif _WIN32
 #undef VOID
+// AMR: We have to make some adjustments for a Windows compilation
+// http://www.mzan.com/article/11588765-using-rcpp-with-windows-specific-includes.shtml
+#ifdef Realloc
+#undef Realloc
+#endif
+#ifdef Free
+#undef Free
+#endif
 #include <windows.h>
 #elif __APPLE__
     #include "TargetConditionals.h"

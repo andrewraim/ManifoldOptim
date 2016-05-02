@@ -69,7 +69,7 @@ void ProblemAdapter::NumericalEucGrad(Variable* x, Vector* egf) const
 	double _eps = 1e-12;
 
 	double fx = f(x);
-	integer nn = x->Getlength();
+	size_t nn = x->Getlength();
 	Variable* x_eps = x->ConstructEmpty();
 
 	const double* x_ptr = x->ObtainReadData();

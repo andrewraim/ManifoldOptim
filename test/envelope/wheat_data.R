@@ -15,7 +15,7 @@ library(Roptlib)
 library(mvtnorm)
 
 # start by loading in the data and building a data frame
-wheat_data = read.table("wheatprotein.txt")
+wheat_data = read.table("wheatprotein.dat")
 
 # fit an OLS linear model
 m1 <- lm(cbind(V3, V4) ~ as.factor(V8), data=wheat_data)
