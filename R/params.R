@@ -24,6 +24,12 @@
 #'
 get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
 	Max_Iteration = 1000, IsCheckParams = FALSE, IsCheckGradHess = FALSE) {
+	if (!is.logical(isconvex)) { stop("isconvex must be logical") }
+	if (DEBUG %notin% c(0,1,2,3)) { stop("DEBUG must be one of {0,1,2,3}") }
+	if (!is.numeric(Tolerance)) { stop("Tolerance must be numeric") }
+	if (!is.numeric(Max_Iteration) || Max_Iteration <= 0) { stop("Max_Iteration must be a positive integer") }
+	if (!is.logical(IsCheckParams)) { stop("IsCheckParams must be logical") }
+	if (!is.logical(IsCheckGradHess)) { stop("IsCheckGradHess must be logical") }
 	structure(
 		list(isconvex = as.integer(isconvex),
 			 DEBUG = as.integer(DEBUG),
@@ -43,6 +49,7 @@ get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
 #' @return List containing input arguments for manifold
 #'
 get.manifold.params <- function(IsCheckParams = FALSE) {
+	if (!is.logical(IsCheckParams)) { stop("IsCheckParams must be logical") }
 	structure(
 		list(IsCheckParams = as.integer(IsCheckParams)),
 		class = c("Roptlib::manifold.params")

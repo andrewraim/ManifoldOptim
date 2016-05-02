@@ -1,5 +1,7 @@
 printf <- function(msg, ...) { cat(sprintf(msg, ...)) }
 
+`%notin%` = Negate(`%in%`)
+
 print.Roptim <- function(x)
 {
 	cat("-----", "Roptim result", "-----\n")
