@@ -21,6 +21,8 @@ set.seed(1234)
 ais_data = read.table("ais.txt",header=TRUE)
 
 # fit a logistic regression
+m1 <- glm(as.factor(Sex) ~ Ht + Wt, data = ais_data, family="binomial")
+summary(m1)
 
 
 
