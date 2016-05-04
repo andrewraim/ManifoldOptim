@@ -77,7 +77,7 @@ f <- function(x) {
 	evals <- eigen(tmp)
 
 	# squareroot the evals, want Gammahat_0
-	e_vals <- diag(sqrt(evals$values[1:(r-u)])) 
+	e_vals <- diag(sqrt(evals$values[1:(r-u)]), r-u) 
 	e_vecs <- matrix(evals$vectors[,1:(r-u)],nr=r)
 	Gammahat_0 = e_vecs %*% e_vals
 
