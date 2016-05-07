@@ -24,6 +24,39 @@ ais_data = read.table("ais.txt",header=TRUE)
 m1 <- glm(as.factor(Sex) ~ Ht + Wt, data = ais_data, family="binomial")
 summary(m1)
 
+# marginal covariance of predictors
+Sx <- cov(data.frame(Ht = ais_data$Ht, Wt = ais_data$Wt));
+
+
+# backout gammahat, alphahat, and etahat
+tx <- function(x) {
+      
+	idx.gamma <- 1:r*u
+	idx.alpha <- 1:r + r*u
+	idx.eta <- 1:u + r + r*u
+
+	gammahat <- matrix(x[idx.gamma], r, u)
+	alphahat <- matrix(x[idx.alpha], r, 1)
+	etahat <- matrix(x[idx.eta], u, 1)
+	list(gammahat = gammahat, alphahat = alphahat, etahat = etahat)
+
+}
+f <- function(x) {
+	par <- tx(x)
+	Gamma <- par$gammahat
+	alpha <- par$alphahat
+	eta <- par$alphahat
+
+	# calculate the objective function based on equation 3.7
+	C_n <- 0
+	for( i in 1:n){
+	     C_n = C_n + ( some function of alpha and Gamma %*% eta)
+        }
+
+	M_n <- -(n / 2) * (log(det(t(Gamma) %*% Sx %*% Gamma)) + log(det(t(Gamma) %*% solve(Sx) %*% Gamma)) + log(det(Sx)))
+
+	return(C_n + M_n)
+}
 
 
 # Take the problem above (defined in R) and make a Problem object for it.
