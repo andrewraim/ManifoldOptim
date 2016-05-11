@@ -205,5 +205,3 @@ print(par$gammahat %*% par$etahat)
 #[2,] 0.2531871
 
 
-# the final value for betahat_env in the text is (0.085, 0.086)'
-# may be worth examining the standard error
