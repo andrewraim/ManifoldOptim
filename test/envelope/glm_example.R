@@ -1,12 +1,8 @@
 # Date Created: 5/3/16
 # Description:
-# This is an implementation of an alternative algorithm based on product
-# manifolds to algorithms 1 through 3 in:
+# This is a simulation of an envelope method applied to logistic regression as 
+# detailed on page 23 of:
 # D. Cook, X. Zhang "Foundations for Envelope Models and Methods." 2014.
-#
-# Specifically this code uses the logistic regression example on the bottom 
-# of page 23 on the Australia Institute of Sport (AIS) data set:
-# http://www.statsci.org/data/oz/ais.html
 
 require(MASS)
 require(ldr)
@@ -15,27 +11,68 @@ library(RcppArmadillo)
 library(Roptlib)
 library(mvtnorm)
 
-set.seed(1234)
+#set.seed(1234)  # seed 1
+set.seed(7234)   # seed 2
 
-# start by loading in the data and building a data frame
-ais_data = read.table("ais.txt",header=TRUE)
+# number of data points to be simulated
+#n <- 300 
+n <- 150
 
-# save off the number of data points
-n <- nrow(ais_data)
+# true beta
+beta <- matrix(c(0.25, 0.25), nr=2);
+
+# normalized beta for first eigenvector
+nbeta <- beta / norm(beta, "F")
+
+# find complementary eigenvector to form covariance
+nbeta_comp <- diag(2) - nbeta %*% t(nbeta)
+evals <- eigen(nbeta_comp)
+e_vec <- matrix(evals$vectors[,1], nrow = 2)
+
+# construct a basis
+sig_basis <- cbind(nbeta,e_vec)
+
+# paper defined eigenvalues
+paper_evals <- matrix(diag(c(10, .1)), nr=2);
+
+# construct a covariance
+Sigma <- sig_basis %*% paper_evals %*% t(sig_basis)
+
+# construct predictors
+X <- t(mvrnorm(n=n, mu=c(0,0), Sigma=Sigma));
+
+# construct responses
+Y <- c()
+
+for(i in 1:n){
+  
+  # construct the logit value
+  alpha <- t(beta) %*% X[,i];
+  la <- 1 / (1 + exp(-alpha)) 
+  #print(la)
+
+  # generate data from Bernoulli  
+  #Y <- rbinom(150, 1, pr);
+  Y <- c(Y, rbinom(1, 1, la));
+
+}
+
+# construct a matrix from y
+Y <- matrix(Y, nr=n);
 
 # fit a logistic regression
-m1 <- glm(as.factor(Sex) ~ Ht + Wt, data = ais_data, family="binomial")
+m1 <- glm(as.factor(Y) ~ t(X), family="binomial")
 summary(m1)
 
 # look at estimates of beta
 m1$coefficients
 
-# setup dimensions
+# setup dimensions (note: r = p, this is a difference between papers)
 r <- 2
 u <- 1
 
 # marginal covariance of predictors
-Sx <- cov(data.frame(Ht = ais_data$Ht, Wt = ais_data$Wt));
+Sx <- cov(t(X));
 
 # backout gammahat, alphahat, and etahat
 tx <- function(x) {
@@ -62,12 +99,11 @@ f <- function(x) {
 	C_n <- 0
 	for( i in 1:n){
 	
-	     # back out Xi from Ht and Wt
-	     xi <- matrix(as.numeric(ais_data[i,c(12,13)]), nrow=2)
+	     # back out Xi
+	     xi <- matrix(X[,i], nr=2);
 
-	     # and back out Yi as a numeric value from the factor
-	     yi <- (as.numeric(ais_data[i,1]) - 1)
-	     #yi <- yi mod 2
+	     # and back out Yi
+	     yi <- Y[i];
 
 	     # estimate beta
 	     betahat <- gamma_hat %*% eta_hat;
@@ -141,11 +177,18 @@ print(par)
 print(par$gammahat %*% par$etahat)
 
 # SRM NOTE: 
-# using RTRSR1 algorithm, final obj value is 994.3577 and betahat_env is:
+# using LRBFGS algorithm on seed 2, final obj value is 111.437 and betahat_env
+# is:
 > print(par$gammahat %*% par$etahat)
-           [,1]
-[1,] 0.06250763
-[2,] 0.09744533
+          [,1]
+[1,] 0.2463228
+[2,] 0.2405503
+
+# same setup on seed 1 with n=300:
+> print(par$gammahat %*% par$etahat)
+          [,1]
+[1,] 0.2521251
+[2,] 0.2531871
 
 
 # the final value for betahat_env in the text is (0.085, 0.086)'
