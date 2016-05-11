@@ -1,4 +1,4 @@
-# Date Created: 5/3/16
+# Date Created: 5/10/16
 # Description:
 # This is a simulation of an envelope method applied to logistic regression as 
 # detailed on page 23 of:
@@ -117,13 +117,6 @@ f <- function(x) {
 	     # Calculate C(vi) from Table 1 on page 14
 	     C_vi <- yi %*% vi - log(A_vi);
 
-	     # if C_vi is infinite then skip
-	     #if(is.infinite(C_vi)){
-             #  C_n = C_n - 1e100
-	     #  print("Infinite")
-             #  next;
-	     #}
-
 	     # add this value to C_n
 	     C_n = C_n + C_vi;
         }
@@ -144,51 +137,72 @@ f <- function(x) {
 mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
 prob <- new(mod$RProblem, f)
 
-# initialize randomly 
-A = matrix(rnorm(r^2), nc=r); D = t(A)%*%A;
-evals = eigen(D);
-gamma0 <- matrix(evals$vectors[,1:u],nr=r);
-alpha0 <- matrix(rnorm(u),nr=u);
-eta0 <- matrix(rnorm(u),nr=u);
-x0 <- c(gamma0, alpha0, eta0)
+# At this point do hill climbing with random restarts to avoid 
+# convergence to local minima
+min_fval <- Inf;
+min_xopt <- c();
 
-# Test the obj and grad fn
-print(prob$objFun(x0))
+num_restarts <- 20
+for(restart in 1:num_restarts){
 
-mani.params <- get.manifold.params(IsCheckParams = TRUE)
-solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 2, Tolerance = 1e-300,
-	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
-mani.defn <- get.product.defn(get.grassmann.defn(r,u), get.euclidean.defn(r,1), get.euclidean.defn(u,1))
+      # initialize randomly 
+      A = matrix(rnorm(r^2), nc=r); D = t(A)%*%A;
+      evals = eigen(D);
+      gamma0 <- matrix(evals$vectors[,1:u],nr=r);
+      alpha0 <- matrix(rnorm(u),nr=u);
+      eta0 <- matrix(rnorm(u),nr=u);
+      x0 <- c(gamma0, alpha0, eta0)
+
+      # Test the obj and grad fn
+      print(prob$objFun(x0))
+
+      mani.params <- get.manifold.params(IsCheckParams = TRUE)
+      solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 2, Tolerance = 1e-300, Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
+
+      mani.defn <- get.product.defn(get.grassmann.defn(r,u), get.euclidean.defn(r,1), get.euclidean.defn(u,1))
+
+      res <- manifold.optim(prob, mani.defn, method = "LRBFGS", mani.params = mani.params, solver.params = solver.params, x0 = x0)
 
 
-res <- manifold.optim(prob, mani.defn, method = "LRBFGS", 
-	mani.params = mani.params, solver.params = solver.params, x0 = x0)
+      # look at the output and save off if this is the best so far
+      print(res)
 
-#Max_Iteration = 1000
-#
+      if(res$fval < min_fval){
+         min_fval <- res$fval
+	 min_xopt <- res$xopt
+      }
+
+}
+
+
 #method = "RTRSR1", 
 
-
-print(res)
-
-par <- tx(res$xopt) 
+par <- tx(min_xopt) 
 print(par)
+print(min_fval)
 
+cat("\nactual beta:\n")
+print(beta)
+
+cat("\nestimate of beta from glm:\n")
+print(m1$coefficients[2:3])
+
+cat("\nestimate of beta from envelope:\n")
 print(par$gammahat %*% par$etahat)
 
 # SRM NOTE: 
 # using LRBFGS algorithm on seed 2, final obj value is 111.437 and betahat_env
 # is:
-> print(par$gammahat %*% par$etahat)
-          [,1]
-[1,] 0.2463228
-[2,] 0.2405503
+#> print(par$gammahat %*% par$etahat)
+#          [,1]
+#[1,] 0.2463228
+#[2,] 0.2405503
 
 # same setup on seed 1 with n=300:
-> print(par$gammahat %*% par$etahat)
-          [,1]
-[1,] 0.2521251
-[2,] 0.2531871
+#> print(par$gammahat %*% par$etahat)
+#          [,1]
+#[1,] 0.2521251
+#[2,] 0.2531871
 
 
 # the final value for betahat_env in the text is (0.085, 0.086)'
