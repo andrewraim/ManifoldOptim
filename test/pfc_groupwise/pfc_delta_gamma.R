@@ -107,7 +107,10 @@ f <- function(x) {
 	#print(t(Gammahat) %*% InvDeltahatSqrt %*% (InvDeltahatSqrt %*% Sfit %*% InvDeltahatSqrt) %*% InvDeltahatSqrt %*% Gammahat)
 	#temp2 <- -(n/2)*Trace(InvDeltahatSqrt %*% Sigmahat %*% InvDeltahatSqrt -  InvDeltahatSqrt %*% Gammahat %*% t(Gammahat) %*% InvDeltahatSqrt %*% (InvDeltahatSqrt %*% Sfit %*% InvDeltahatSqrt))
 
-	temp2 <- -(n/2)*Trace(InvDeltahat %*% Sres) - (n/2)*Trace(Gammahat)
+	#temp2 <- -(n/2)*Trace(InvDeltahat %*% Sres) - (n/2)*Trace(Gammahat)
+
+	# Kofi's equation
+	temp2 <- -(n/2)*Trace(Sigmahat %*% InvDeltahat - t(Gammahat) %*% InvDeltahat %*% Sfit %*% Gammahat %*% solve(t(Gammahat) %*% InvDeltahat %*% Gammahat))
 
 	loglik <- Re(temp0 + temp1 + temp2);
 	return(-loglik)
