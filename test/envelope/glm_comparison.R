@@ -79,11 +79,13 @@ Sx <- cov(t(X));
 tx <- function(x) {
       
 	idx.gamma <- 1:r*u
-	idx.eta <- 1:u + r*u
+	idx.alpha <- 1:u + r*u
+	idx.eta <- 1:u + u + r*u
 
 	gammahat <- matrix(x[idx.gamma], r, u)
+	alphahat <- matrix(x[idx.alpha], u, 1)
 	etahat <- matrix(x[idx.eta], u, 1)
-	list(gammahat = gammahat, etahat = etahat)
+	list(gammahat = gammahat, alphahat = alphahat, etahat = etahat)
 
 }
 
@@ -103,8 +105,8 @@ tx2 <- function(x) {
 f <- function(x) {
 	par <- tx(x)
 	gamma_hat <- par$gammahat
+	alpha_hat <- par$alphahat
 	eta_hat <- par$etahat
-	alpha_hat <- matrix(1 / eta_hat[1], nr=1)
 
 	# Calculate C_n
 	C_n <- 0
@@ -141,6 +143,7 @@ f <- function(x) {
 	# return the sum
 	return(-(C_n + M_n))
 }
+
 
 
 # Cook's algorithm 1 objective function
@@ -188,12 +191,10 @@ f2 <- function(x) {
 ########## Method 1: Roptlib ###############
 
 set.seed(5)
-
 # Take the problem above (defined in R) and make a Problem object for it.
 # The Problem can be passed to the optimizer in C++
 mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
 prob <- new(mod$RProblem, f)
-
 
 # At this point do hill climbing with random restarts to avoid 
 # convergence to local minima
@@ -203,33 +204,35 @@ min_xopt <- c();
 num_restarts <- 10
 for(restart in 1:num_restarts){
 
+      # initialize randomly 
+      A = matrix(rnorm(r^2), nc=r); D = t(A)%*%A;
+      evals = eigen(D);
+      gamma0 <- matrix(evals$vectors[,1:u],nr=r);
+      alpha0 <- matrix(rnorm(u),nr=u);
+      eta0 <- matrix(rnorm(u),nr=u);
+      x0 <- c(gamma0, alpha0, eta0)
 
-# initialize randomly 
-A = matrix(rnorm(r^2), nc=r); D = t(A)%*%A;
-evals = eigen(D);
-gamma0 <- matrix(evals$vectors[,1:u],nr=r);
-eta0 <- matrix(rnorm(u),nr=u);
-x0 <- c(gamma0, eta0)
+      # Test the obj and grad fn
+      print(prob$objFun(x0))
 
-# Test the obj and grad fn
-print(prob$objFun(x0))
+      mani.params <- get.manifold.params(IsCheckParams = TRUE)
+      solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 2, Tolerance = 1e-300, Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
 
-mani.params <- get.manifold.params(IsCheckParams = TRUE)
-solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 2, Tolerance = 1e-300, Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
+      mani.defn <- get.product.defn(get.grassmann.defn(r,u), get.euclidean.defn(u,1), get.euclidean.defn(u,1))
 
-mani.defn <- get.product.defn(get.grassmann.defn(r,u), get.euclidean.defn(u,1))
+      res <- manifold.optim(prob, mani.defn, method = "LRBFGS", mani.params = mani.params, solver.params = solver.params, x0 = x0)
 
-res <- manifold.optim(prob, mani.defn, method = "LRBFGS", mani.params = mani.params, solver.params = solver.params, x0 = x0)
 
-# look at the output
-print(res)
- 
-     if(res$fval < min_fval){
+      # look at the output and save off if this is the best so far
+      print(res)
+
+      if(res$fval < min_fval){
          min_fval <- res$fval
 	 min_xopt <- res$xopt
       }
 
 }
+
 
 ############ Method 2: Cook's Algorithm 1 ################
 
