@@ -21,7 +21,7 @@ print.Roptim <- function(x)
 	# head(x$gradSeries)
 	# head(x$timeSeries)
 
-	return(x)
+	return(invisible(x))
 }
 
 default.grad <- function(x) {
