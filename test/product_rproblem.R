@@ -4,10 +4,10 @@ library(mvtnorm)
 set.seed(1234)
 
 # Try to estimate jointly: Sigma in SPD manifold and mu in sphere manifold
-n <- 2000
-p <- 5
+n <- 400
+p <- 3
 mu.true <- rep(1/sqrt(p), p)
-Sigma.true <- diag(2,p) + 0.01
+Sigma.true <- diag(2,p) + 0.1
 y <- rmvnorm(n, mean = mu.true, sigma = Sigma.true)
 
 tx <- function(x) {
@@ -15,7 +15,7 @@ tx <- function(x) {
 	idx.S <- 1:p^2 + p
 	mu <- x[idx.mu]
 	S <- matrix(x[idx.S], p, p)
-	S[lower.tri(S)] <- t(S)[lower.tri(S)]
+	# S[lower.tri(S)] <- t(S)[lower.tri(S)]
 	list(mu = mu, Sigma = S)
 }
 f <- function(x) {
@@ -36,10 +36,10 @@ x0 <- c(mu0, as.numeric(Sigma0))
 prob$objFun(x0)
 # head(prob$gradFun(x0))
 
+mani.defn <- get.product.defn(get.sphere.defn(p), get.spd.defn(p))
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
 solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-4,
 	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
-mani.defn <- get.product.defn(get.sphere.defn(p), get.spd.defn(p))
 
 res <- manifold.optim(prob, mani.defn, method = "LRBFGS", 
 	mani.params = mani.params, solver.params = solver.params, x0 = x0)
