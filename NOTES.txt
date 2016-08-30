@@ -1,13 +1,16 @@
 *** Wish list ***
 
-MAJOR
+FEATURES
 o Add ability to set Hessians or use numerical default. "EucHessianEta"?
-
-MINOR
-o ...
+o IsCheckGradHess option is not implemented. See ManifoldOptim.cpp
+o Custom line search functions are not implemented. We have a bunch of
+  commented-out blocks related to this in ManifoldOptim.cpp; these are from
+  the original Matlab/MEX code.
 
 BUGS
 o If DEBUG is set wrong (e.g. to 4), code crashes
+o There may be memory leaks. Need to solve lots of problems in a loop to
+  check. 
 
 ## Note on parameters and return values
 Looks like other params can be passed to specific solvers. And other outputs
