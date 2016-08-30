@@ -29,7 +29,6 @@ private:
 	// When using ManifoldOptim, x is an element from a product manifold.
 	// For this problem, it only has a single element.
 	//void ToArmaMat(Variable* x) const;
-
 };
 
 #endif

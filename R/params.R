@@ -15,6 +15,9 @@
 #' @param IsCheckParams Should solver check inputs and print summary message
 #'        before optimization (TRUE or FALSE)
 #' @param IsCheckGradHess TBD: Currently has no effect (TRUE or FALSE)
+#' @param ... Additional arguments to pass to the solver. These are not
+#'        validated by the \code{get.solver.params} function. Users should 
+#'        refer to the C++ library's user manual for available arguments.
 #'
 #' @return List containing input arguments for solver
 #'
@@ -23,7 +26,7 @@
 #'   URL \url{www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2015-11-30.pdf}
 #'
 get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
-	Max_Iteration = 1000, IsCheckParams = FALSE, IsCheckGradHess = FALSE) {
+	Max_Iteration = 1000, IsCheckParams = FALSE, IsCheckGradHess = FALSE, ...) {
 	if (!is.logical(isconvex)) { stop("isconvex must be logical") }
 	if (DEBUG %notin% c(0,1,2,3)) { stop("DEBUG must be one of {0,1,2,3}") }
 	if (!is.numeric(Tolerance)) { stop("Tolerance must be numeric") }
@@ -36,7 +39,8 @@ get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
 			 Tolerance = as.numeric(Tolerance),
 			 Max_Iteration = as.integer(Max_Iteration),
 			 IsCheckParams = as.integer(IsCheckParams),
-			 IsCheckGradHess = as.integer(IsCheckGradHess)),
+			 IsCheckGradHess = as.integer(IsCheckGradHess),
+			 ...),
 		class = c("Roptlib::solver.params")
 	)
 }
