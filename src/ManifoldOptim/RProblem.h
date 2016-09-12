@@ -15,13 +15,17 @@ class RProblem : public VectorManifoldOptimProblem
 
 public:
 	RProblem(const Rcpp::Function& objFun);
-	RProblem(const Rcpp::Function& objRFun, const Rcpp::Function& gradRFun);
+	RProblem(const Rcpp::Function& objFun, const Rcpp::Function& gradFun);
+	RProblem(const Rcpp::Function& objFun, const Rcpp::Function& gradFun,
+		const Rcpp::Function& hessEtaFun);
 
 	double objFun(const arma::vec& X) const;
 	arma::mat gradFun(const arma::vec& X) const;
+	arma::vec hessEtaFun(const arma::vec& X, const arma::vec& eta) const;
 
 	Rcpp::Function _objFun;
 	Rcpp::Function _gradFun;
+	Rcpp::Function _hessEtaFun;
 };
 
 #endif

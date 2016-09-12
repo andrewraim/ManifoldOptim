@@ -100,6 +100,12 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 		timeSeries[i] = solver->GettimeSeries()[i];
 	}
 
+	Rcpp::String message;
+	if (probAdapter->GetUseHess() && probAdapter->UseNumericalHessEta()) {
+		message = "Solver used a Hessian which was computed by numerical "
+			"differentation. Consider changing solvers or programming the Hessian.";
+	}
+
 	Rcpp::List ret = Rcpp::List::create(Rcpp::Named("xopt", Xopt),
 		Rcpp::Named("fval", solver->Getfinalfun()),
 		Rcpp::Named("normgf", solver->Getnormgf()),
@@ -114,7 +120,8 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 		Rcpp::Named("elapsed", solver->GetComTime()),
 		Rcpp::Named("funSeries", funSeries),
 		Rcpp::Named("gradSeries", gradSeries),
-		Rcpp::Named("timeSeries", timeSeries)
+		Rcpp::Named("timeSeries", timeSeries),
+		Rcpp::Named("message", message)
 	);
 
 	// Check Gradient and Hessian

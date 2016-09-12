@@ -17,6 +17,10 @@ print.Roptim <- function(x)
 	cat("nVp:", x$nVp, "\n")
 	cat("nH:", x$nH, "\n")
 	cat("elapsed:", x$elapsed, "\n")
+
+	if (nchar(x$message) > 0) {
+		cat("NOTE:", x$message, "\n")
+	}
 	# head(x$funSeries)
 	# head(x$gradSeries)
 	# head(x$timeSeries)
@@ -25,7 +29,12 @@ print.Roptim <- function(x)
 }
 
 default.grad <- function(x) {
-	stop("By default, numerical differentiation method was set. This cannot be called from R")
+	stop("Numerical differentiation (default) is set for gradient. This cannot be called from R")
+}
+
+
+default.hessEta <- function(x) {
+	stop("Numerical differentiation (default) is set for hessian action. This cannot be called from R")
 }
 
 Trace <- function(X)

@@ -10,17 +10,17 @@ class ManifoldOptimProblem
 {
 
 public:
-	ManifoldOptimProblem(bool useNumericalGrad)
-	: _useNumericalGrad(useNumericalGrad)
+	ManifoldOptimProblem(bool useNumericalGrad, bool useNumericalHessEta)
+	: _useNumericalGrad(useNumericalGrad), _useNumericalHessEta(useNumericalHessEta)
 	{
 	}
-	//virtual ~ManifoldOptimProblem() = 0;
 	virtual ~ManifoldOptimProblem() {};
 	bool UseNumericalGrad() const { return _useNumericalGrad; }
-	//bool UseNumericalGrad() const;
+	bool UseNumericalHessEta() const { return _useNumericalHessEta; }
 
 protected:
 	bool _useNumericalGrad;
+	bool _useNumericalHessEta;
 };
 
 #endif

@@ -8,7 +8,7 @@ class BrockettProblem : public MatrixManifoldOptimProblem
 {
 public:
 	BrockettProblem(const arma::mat& B, const arma::mat& D)
-	: MatrixManifoldOptimProblem(false), _B(B), _D(D)
+	: MatrixManifoldOptimProblem(false, true), _B(B), _D(D)
 	{
 	}
 
@@ -24,6 +24,11 @@ public:
 		return 2 * _B * X * _D;
 	}
 
+	virtual arma::vec hessEtaFun(const arma::mat& X, const arma::vec& eta) const
+	{
+		std::cout << "This function is not implemented" << std::endl;
+	}
+	
 	const arma::mat& GetB() const
 	{
 		return _B;

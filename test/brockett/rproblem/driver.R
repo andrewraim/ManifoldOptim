@@ -23,6 +23,14 @@ g <- function(x) {
 	X <- tx(x)
 	2 * B %*% X %*% D
 }
+h <- function(x, eta) {
+	X <- tx(x)
+	z <- B %*% matrix(eta, n, p)
+	for (i in 1:p) {
+		z[,i] <- 2 * D[i,i] * z[,i]
+	}
+	as.numeric(z)
+}
 
 # Take the problem above (defined in R) and make a Problem object for it.
 # The Problem can be passed to the optimizer in C++
@@ -36,7 +44,7 @@ head(prob$gradFun(x0))	# Test the grad fn
 
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
 solver.params <- get.solver.params(isconvex = TRUE, DEBUG = 0, Tolerance = 1e-4,
-	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = TRUE)
+	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
 mani.defn <- get.stiefel.defn(n, p)
 
 res <- manifold.optim(prob, mani.defn, method = "RTRSR1",

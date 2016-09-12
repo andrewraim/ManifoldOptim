@@ -18,9 +18,13 @@ public:
 
 	double f(Variable* x) const;
 	void EucGrad(Variable* x, Vector* egf) const;
+	void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
+	bool UseNumericalGrad() const;
+	bool UseNumericalHessEta() const;
 
 private:
 	void NumericalEucGrad(Variable* x, Vector* egf) const;
+	void NumericalEucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
 
 	mutable VectorManifoldOptimProblem* _upVec;
 	mutable MatrixManifoldOptimProblem* _upMat;

@@ -11,15 +11,24 @@ class MatrixManifoldOptimProblem : public ManifoldOptimProblem
 {
 
 public:
-	MatrixManifoldOptimProblem(bool useNumericalGrad)
-	: ManifoldOptimProblem(useNumericalGrad)
+	MatrixManifoldOptimProblem(bool useNumericalGrad, bool useNumericalHessEta)
+	: ManifoldOptimProblem(useNumericalGrad, useNumericalHessEta)
 	{
 	}
 
 	virtual ~MatrixManifoldOptimProblem() {}
 
 	virtual double objFun(const arma::mat &X) const = 0;
-	virtual arma::mat gradFun(const arma::mat &X) const = 0;
+
+	virtual arma::mat gradFun(const arma::mat& X) const
+	{
+		std::cout << "gradFun is not implemented" << std::endl << std::flush;
+	}
+
+	virtual arma::vec hessEtaFun(const arma::mat& X, const arma::vec& eta) const
+	{
+		std::cout << "hessEtaFun is not implemented" << std::endl << std::flush;
+	}
 };
 
 #endif
