@@ -1,28 +1,18 @@
 *** Wish list ***
 
 FEATURES
-o Add ability to set Hessians or use numerical default. "EucHessianEta"?
-o IsCheckGradHess option is not implemented. See ManifoldOptim.cpp
 o Custom line search functions are not implemented. We have a bunch of
   commented-out blocks related to this in ManifoldOptim.cpp; these are from
   the original Matlab/MEX code.
 
 BUGS
 o If DEBUG is set wrong (e.g. to 4), code crashes
-o There may be memory leaks. Need to solve lots of problems in a loop to
-  check. 
-
-## Note on parameters and return values
-Looks like other params can be passed to specific solvers. And other outputs
-can be gathered from specific solvers.
-	We shouldn't stop users from accessing these.
-	Although they have to be familiar with Wen's code to use them.
-We will just document the params and return values common to all the solvers
+o There may be memory leaks. Try solving lots of problems in a loop to check.
 
 ## NOTE ON BUILD
-For now, we will include Wen's source code in this project. Hopefully Wen's
-project will become easier to build and install as a standalone library on
-Windows, Linux, and Mac in the future.
+For now, we will include Wen's source code in this project. If Wen's project
+becomes buildable as a standalone library (on Windows, Linux, and Mac), we
+should reconsider including it within the R package.
 
 To prepare a Windows build,
 1. Install the devtools package
@@ -49,19 +39,4 @@ o The following Makevars flags helped to stop all the warnings, but
   they seem to degrade the performance significantly - by ~50%
   -DARMA_DONT_USE_BLAS -DARMA_DONT_USE_LAPACK
 o Performance seems to degrade as we use the package within a session
-
-## Advanced arma constructors
-## This was resulting in NaNs in incoming x values, so couldn't use it
-double f(Variable* x) const
-{
-	arma::mat X(x->ObtainWriteEntireData(), _n, _p, false, true);
-	return objFun(X);
-}
-
-void EucGrad(Variable* x, Vector* egf) const
-{
-	arma::mat X(x->ObtainWriteEntireData(), _n, _p, false, true);
-	const arma::mat& G = gradFun(X);
-	CopyFrom(egf, G);
-}
 
