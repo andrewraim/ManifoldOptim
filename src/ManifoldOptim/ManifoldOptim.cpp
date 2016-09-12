@@ -117,26 +117,11 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 		Rcpp::Named("timeSeries", timeSeries)
 	);
 
+	// Check Gradient and Hessian
 	bool isCheckGradHess = Rcpp::as<bool>(solverParams["IsCheckGradHess"]);
-
-	// TBD: We have not yet implemented the IsCheckGradHess option from R
-	/*
-	tmp = mexProblem::GetFieldbyName(solverParams, 0, "IsCheckGradHess");
-	if (tmp != nullptr)
-	{
-		if (fabs(mxGetScalar(tmp)) > std::numeric_limits<double>::epsilon()) // if the value is nonzero
-		{
-			probAdapter->CheckGradHessian(initialX);
-
-			// Check gradient and Hessian
-			const Variable *xopt = solver->GetXopt();
-			Variable *xoptcopy = xopt->ConstructEmpty();
-			xopt->CopyTo(xoptcopy);
-			xoptcopy->RemoveAllFromTempData();
-			probAdapter->CheckGradHessian(xoptcopy);
-		}
+	if (isCheckGradHess) {
+		probAdapter->CheckGradHessian(x);
 	}
-	*/
 
 	delete solver;
 	delete x;
