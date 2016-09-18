@@ -23,7 +23,7 @@ class BrockettProblem : public MatrixManifoldOptimProblem
 {
 public:
 	BrockettProblem(const arma::mat& B, const arma::mat& D)
-	: MatrixManifoldOptimProblem(false), _B(B), _D(D)
+	: MatrixManifoldOptimProblem(false, false), _B(B), _D(D)
 	{
 	}
 
@@ -37,6 +37,11 @@ public:
 	arma::mat gradFun(const arma::mat& X) const
 	{
 		return 2 * _B * X * _D;
+	}
+
+	arma::vec hessEtaFun(const arma::mat& X, const arma::vec& eta) const
+	{
+		return 2 * arma::kron(_D, _B) * eta;
 	}
 
 	const arma::mat& GetB() const
@@ -59,9 +64,9 @@ RCPP_MODULE(Brockett_module) {
 	.constructor<mat,mat>()
 	.method("objFun", &BrockettProblem::objFun)
 	.method("gradFun", &BrockettProblem::gradFun)
+	.method("hessEtaFun", &BrockettProblem::hessEtaFun)
 	.method("GetB", &BrockettProblem::GetB)
 	.method("GetD", &BrockettProblem::GetD)
-	//.method("EucHessianEta", &BrockettProblem::EucHessianEta)
 	;
 }
 ')

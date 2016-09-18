@@ -23,14 +23,6 @@ g <- function(x) {
 	X <- tx(x)
 	2 * B %*% X %*% D
 }
-h <- function(x, eta) {
-	X <- tx(x)
-	z <- B %*% matrix(eta, n, p)
-	for (i in 1:p) {
-		z[,i] <- 2 * D[i,i] * z[,i]
-	}
-	as.numeric(z)
-}
 
 # Take the problem above (defined in R) and make a Problem object for it.
 # The Problem can be passed to the optimizer in C++

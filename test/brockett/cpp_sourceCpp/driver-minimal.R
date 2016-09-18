@@ -21,7 +21,7 @@ class BrockettProblem : public MatrixManifoldOptimProblem
 {
 public:
 	BrockettProblem(const arma::mat& B, const arma::mat& D)
-	: MatrixManifoldOptimProblem(false), _B(B), _D(D) { }
+	: MatrixManifoldOptimProblem(false, true), _B(B), _D(D) { }
 
 	virtual ~BrockettProblem() { }
 
