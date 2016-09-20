@@ -25,7 +25,8 @@ namespace ROPTLIB{
 			length += inelements[i]->Getlength();
 		}
 
-		size = new integer; *size = length;
+		//size = new integer; *size = length;
+		size = new integer[1]; size[0] = length;
 		ls = 1;
 		sharedtimes = nullptr;
 		Space = nullptr;
@@ -42,7 +43,7 @@ namespace ROPTLIB{
 			for (integer j = powsinterval[i]; j < powsinterval[i + 1]; j++)
 			{
 				elements[j] = inelements[j]->ConstructEmpty();
-				delete elements[j]->Getsize();
+				delete[] elements[j]->Getsize();
 				elements[j]->SetByParams(isize, ils, inelements[j]->Getlength(), nullptr, nullptr);
 			}
 		}
@@ -88,7 +89,7 @@ namespace ROPTLIB{
 			for (integer j = powsinterval[i]; j < powsinterval[i + 1]; j++)
 			{
 				elements[j] = types[i]->ConstructEmpty();
-				delete elements[j]->Getsize();
+				delete[] elements[j]->Getsize();
 				elements[j]->SetByParams(isize, types[i]->Getls(), types[i]->Getlength(), nullptr, nullptr);
 			}
 		}
@@ -109,7 +110,7 @@ namespace ROPTLIB{
 	};
 
 	ProductElement::~ProductElement(void)
-	{
+	{	  
 		for (integer i = 0; i < numoftypes; i++)
 		{
 			if (elements[powsinterval[i]]->GetSharedTimes() != nullptr)
@@ -118,7 +119,7 @@ namespace ROPTLIB{
 			}
 			if (elements[powsinterval[i]]->Getsize() != nullptr)
 				delete[] elements[powsinterval[i]]->Getsize();
-		}
+		}	  
 		//for (integer i = 0; i < numofelements; i++)
 		//{
 		//	if (elements[i]->GetSharedTimes() != nullptr)
@@ -135,7 +136,7 @@ namespace ROPTLIB{
 		{
 			if (elements[i] != nullptr)
 			{
-				elements[i]->DeleteBySettingNull();
+			        elements[i]->DeleteBySettingNull();
 				delete elements[i];
 			}
 		}
