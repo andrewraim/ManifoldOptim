@@ -8,7 +8,7 @@ require(MASS)
 require(ldr)
 library(Rcpp)
 library(RcppArmadillo)
-library(Roptlib)
+library(ManifoldOptim)
 library(mvtnorm)
 library(far)
 
@@ -100,7 +100,7 @@ tx2 <- function(x) {
 }
 
 
-# Roptlib objective function
+# ManifoldOptim objective function
 # calculate the objective function based on equation 3.7
 f <- function(x) {
 	par <- tx(x)
@@ -188,12 +188,12 @@ f2 <- function(x) {
 	return(-(C_n + M_n))
 }
 
-########## Method 1: Roptlib ###############
+########## Method 1: ManifoldOptim ###############
 
 set.seed(5)
 # Take the problem above (defined in R) and make a Problem object for it.
 # The Problem can be passed to the optimizer in C++
-mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
+mod <- Module("ManifoldOptim_module", PACKAGE = "ManifoldOptim")
 prob <- new(mod$RProblem, f)
 
 # At this point do hill climbing with random restarts to avoid 
@@ -240,7 +240,7 @@ set.seed(5)
 
 # Take the problem above (defined in R) and make a Problem object for it.
 # The Problem can be passed to the optimizer in C++
-mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
+mod <- Module("ManifoldOptim_module", PACKAGE = "ManifoldOptim")
 prob <- new(mod$RProblem, f2)
 
 # initialize randomly 
@@ -299,7 +299,7 @@ print(beta)
 cat("\nestimate of beta from glm:\n")
 print(m1$coefficients[2:3])
 
-cat("\nestimate of beta from Roptlib envelope:\n")
+cat("\nestimate of beta from ManifoldOptim envelope:\n")
 print(par$gammahat %*% par$etahat)
 
 cat("\nestimate of beta from Cook's Algorithm 1 envelope:\n")

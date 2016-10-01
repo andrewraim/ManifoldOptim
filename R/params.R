@@ -41,7 +41,7 @@ get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
 			 IsCheckParams = as.integer(IsCheckParams),
 			 IsCheckGradHess = as.integer(IsCheckGradHess),
 			 ...),
-		class = c("Roptlib::solver.params")
+		class = c("ManifoldOptim::solver.params")
 	)
 }
 
@@ -56,7 +56,7 @@ get.manifold.params <- function(IsCheckParams = FALSE) {
 	if (!is.logical(IsCheckParams)) { stop("IsCheckParams must be logical") }
 	structure(
 		list(IsCheckParams = as.integer(IsCheckParams)),
-		class = c("Roptlib::manifold.params")
+		class = c("ManifoldOptim::manifold.params")
 	)
 }
 

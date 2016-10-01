@@ -1,4 +1,4 @@
-library(Roptlib)
+library(ManifoldOptim)
 
 set.seed(1234)
 
@@ -12,9 +12,9 @@ tx <- function(x) { matrix(x, n, p) }
 
 # The Problem class is written in C++. Get a handle to it and set it up from R
 Rcpp::sourceCpp(code = '
-//[[Rcpp::depends(RcppArmadillo,Roptlib)]]
+//[[Rcpp::depends(RcppArmadillo,ManifoldOptim)]]
 #include <RcppArmadillo.h>
-#include <Roptlib.h>
+#include <ManifoldOptim.h>
 
 using namespace Rcpp;
 using namespace arma;

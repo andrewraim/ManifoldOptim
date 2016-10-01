@@ -1,4 +1,4 @@
-library(Roptlib)
+library(ManifoldOptim)
 
 set.seed(1234)
 
@@ -21,7 +21,7 @@ g <- function(x) {
 }
 
 # Create an RProblem for the above
-mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
+mod <- Module("ManifoldOptim_module", PACKAGE = "ManifoldOptim")
 prob <- new(mod$RProblem, f, g)
 
 # Random starting matrix
@@ -47,6 +47,4 @@ res <- manifold.optim(prob, mani.defn, method = "LRBFGS",
 	mani.params = mani.params, solver.params = solver.params, x0 = x0)
 print(res)
 head(tx(res$xopt))
-
-
 

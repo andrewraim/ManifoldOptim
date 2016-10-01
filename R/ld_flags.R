@@ -1,12 +1,12 @@
-Roptlib.system.file <- function(...){
-	tools::file_path_as_absolute( base::system.file( ..., package = "Roptlib" ) )
+ManifoldOptim.system.file <- function(...){
+	tools::file_path_as_absolute( base::system.file( ..., package = "ManifoldOptim" ) )
 }
 
-Roptlib.LdFlags <- function() {
-	Roptlib.system.file("libs/Roptlib.so")
+ManifoldOptim.LdFlags <- function() {
+	ManifoldOptim.system.file("libs/ManifoldOptim.so")
 }
 
 LdFlags <- function() {
-	cat(Roptlib.LdFlags())
+	cat(ManifoldOptim.LdFlags())
 }
 

@@ -1,3 +1,3 @@
-#.onLoad <- function(libname = find.package("Roptlib"), pkgname = "Roptlib") {
+#.onLoad <- function(libname = find.package("ManifoldOptim"), pkgname = "ManifoldOptim") {
 #	loadRcppModules()
 #}

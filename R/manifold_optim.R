@@ -1,6 +1,6 @@
 #' Manifold optimization
 #'
-#' Optimize a function on a manifold
+#' Optimize a function on a manifold.
 #'
 #' @param prob \link{Problem definition}
 #' @param mani.defn Either a \link{Product manifold definition} or one of the
@@ -46,6 +46,8 @@
 #' \item{nH}{Number of actions of Hessian}
 #' \item{elapsed}{Elapsed time for the solver (in seconds)}
 #'
+#' @details \code{moptim} is an alias for  \code{manifold.optim}.
+#'
 #' @examples
 #' @example test/brockett/rproblem/driver-minimal.R
 #' @example test/brockett/cpp_sourceCpp/driver-minimal.R
@@ -58,16 +60,17 @@
 #'   Quasi-Newton Methods for Riemannian Optimization. SIAM  Journal on
 #'   Optimization, 25(3):1660-1685.
 #'
+#' @name manifold.optim
 manifold.optim <- function(prob, mani.defn, method = "LRBFGS", 
 	mani.params = get.manifold.params(), solver.params = get.solver.params(),
 	x0 = NULL, H0 = NULL, has.hhr = FALSE)
 {
-	if (class(mani.params) != "Roptlib::manifold.params") {
-		stop("mani.params argument should be of class Roptlib::manifold.params")
+	if (class(mani.params) != "ManifoldOptim::manifold.params") {
+		stop("mani.params argument should be of class ManifoldOptim::manifold.params")
 	}
 	
-	if (class(solver.params) != "Roptlib::solver.params") {
-		stop("solver.arams argument should be of class Roptlib::solver.params")
+	if (class(solver.params) != "ManifoldOptim::solver.params") {
+		stop("solver.arams argument should be of class ManifoldOptim::solver.params")
 	}
 
 	if (is.null(x0)) {
@@ -82,17 +85,20 @@ manifold.optim <- function(prob, mani.defn, method = "LRBFGS",
 	if (is.null(solver.params$IsCheckGradHess)) { solver.params$IsCheckGradHess = 0 }
 	if (is.null(mani.params$IsCheckParams)) { mani.params$IsCheckParams = 0 }
 
-	if (class(mani.defn) == "Roptlib::manifold.defn") {
+	if (class(mani.defn) == "ManifoldOptim::manifold.defn") {
 		mani.defn.list <- get.product.defn(mani.defn)
-	} else if (class(mani.defn) == "Roptlib::product.manifold.defn") {
+	} else if (class(mani.defn) == "ManifoldOptim::product.manifold.defn") {
 		mani.defn.list <- mani.defn
 	} else {
 		stop("mani.defn is not a valid manifold definition")
 	}
 
-	res <- .Call('manifold_optim', PACKAGE = 'Roptlib', x0, H0, prob,
+	res <- .Call('manifold_optim', PACKAGE = 'ManifoldOptim', x0, H0, prob,
 		mani.defn.list, mani.params, solver.params, method, has.hhr)
 	class(res) <- "Roptim"
 	return(res)
 }
+
+#' @name manifold.optim
+moptim <- manifold.optim
 

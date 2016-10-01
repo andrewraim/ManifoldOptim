@@ -8,18 +8,62 @@
 #'
 #' @name Product manifold definition
 #'
+#' @examples 
+#' mani.defn1 <- get.product.defn(get.sphere.defn(p=5), get.spd.defn(p=5))
+#' mani.defn2 <- get.product.defn(
+#'     get.stiefel.defn(n=10, p=5),
+#'     get.stiefel.defn(n=7, p=3),
+#'     get.grassmann.defn(n=10, p=5)
+#' )
+#' 
+#' \dontrun{
+#' # --- Estimate jointly: Sigma in SPD manifold and mu in sphere manifold ---
+#' library(mvtnorm)
+#' n <- 400
+#' p <- 3
+#' mu.true <- rep(1/sqrt(p), p)
+#' Sigma.true <- diag(2,p) + 0.1
+#' y <- rmvnorm(n, mean = mu.true, sigma = Sigma.true)
+#' 
+#' tx <- function(x) {
+#'     idx.mu <- 1:p
+#'     idx.S <- 1:p^2 + p
+#'     mu <- x[idx.mu]
+#'     S <- matrix(x[idx.S], p, p)
+#'     list(mu = mu, Sigma = S)
+#' }
+#' f <- function(x) {
+#'     par <- tx(x)
+#'     -sum(dmvnorm(y, mean = par$mu, sigma = par$Sigma, log = TRUE))
+#' }
+#' 
+#' mod <- Module("ManifoldOptim_module", PACKAGE = "ManifoldOptim")
+#' prob <- new(mod$RProblem, f)
+#' 
+#' mu0 <- diag(1, p)[,1]
+#' Sigma0 <- diag(1, p)
+#' x0 <- c(mu0, as.numeric(Sigma0))
+#' 
+#' mani.defn <- get.product.defn(get.sphere.defn(p), get.spd.defn(p))
+#' mani.params <- get.manifold.params()
+#' solver.params <- get.solver.params(isconvex = TRUE)
+#' 
+#' res <- manifold.optim(prob, mani.defn, method = "LRBFGS", 
+#'     mani.params = mani.params, solver.params = solver.params, x0 = x0)
+#' }
+#'
 get.product.defn <- function(...) {
 	x <- list(...)
 	L <- length(x)
 	if (L == 0) { stop("Must provide at least one simple manifold") }
 	
 	for (i in 1:L) {
-		if (class(x[[i]]) != "Roptlib::manifold.defn") {
-			stop("Each entry of mani.defn argument should be of class Roptlib::manifold.defn")
+		if (class(x[[i]]) != "ManifoldOptim::manifold.defn") {
+			stop("Each entry of mani.defn argument should be of class ManifoldOptim::manifold.defn")
 		}
 	}
 	
-	structure(x, class = c("Roptlib::product.manifold.defn"))
+	structure(x, class = c("ManifoldOptim::product.manifold.defn"))
 }
 
 #' Manifold definitions
@@ -75,7 +119,7 @@ get.stiefel.defn <- function(n, p, numofmani = 1L, ParamSet = 1L) {
 			 m = 1L,
 			 numofmani = as.integer(numofmani),
 			 ParamSet = as.integer(ParamSet)),
-		class = c("Roptlib::manifold.defn")
+		class = c("ManifoldOptim::manifold.defn")
 	)
 }
 
@@ -92,7 +136,7 @@ get.grassmann.defn <- function(n, p, numofmani = 1L, ParamSet = 1L) {
 			 m = 1L,
 			 numofmani = as.integer(numofmani),
 			 ParamSet = as.integer(ParamSet)),
-		class = c("Roptlib::manifold.defn")
+		class = c("ManifoldOptim::manifold.defn")
 	)
 }
 
@@ -108,7 +152,7 @@ get.spd.defn <- function(n, numofmani = 1L, ParamSet = 1L) {
 			 m = 1L,
 			 numofmani = as.integer(numofmani),
 			 ParamSet = as.integer(ParamSet)),
-		class = c("Roptlib::manifold.defn")
+		class = c("ManifoldOptim::manifold.defn")
 	)
 }
 
@@ -124,7 +168,7 @@ get.sphere.defn <- function(n, numofmani = 1L, ParamSet = 1L) {
 			 m = 1L,
 			 numofmani = as.integer(numofmani),
 			 ParamSet = as.integer(ParamSet)),
-		class = c("Roptlib::manifold.defn")
+		class = c("ManifoldOptim::manifold.defn")
 	)
 }
 
@@ -141,7 +185,7 @@ get.sphere.defn <- function(n, numofmani = 1L, ParamSet = 1L) {
 #			 m = as.integer(m),
 #			 numofmani = as.integer(numofmani),
 #			 ParamSet = as.integer(ParamSet)),
-#		class = c("Roptlib::manifold.defn")
+#		class = c("ManifoldOptim::manifold.defn")
 #	)
 #}
 
@@ -158,7 +202,7 @@ get.euclidean.defn <- function(n, m, numofmani = 1L, ParamSet = 1L) {
 			 m = as.integer(m),
 			 numofmani = as.integer(numofmani),
 			 ParamSet = as.integer(ParamSet)),
-		class = c("Roptlib::manifold.defn")
+		class = c("ManifoldOptim::manifold.defn")
 	)
 }
 
@@ -176,7 +220,7 @@ get.lowrank.defn <- function(n, m, p, numofmani = 1L, ParamSet = 1L) {
 			 m = as.integer(m),
 			 numofmani = as.integer(numofmani),
 			 ParamSet = as.integer(ParamSet)),
-		class = c("Roptlib::manifold.defn")
+		class = c("ManifoldOptim::manifold.defn")
 	)
 }
 
@@ -192,7 +236,7 @@ get.orthgroup.defn <- function(n, numofmani = 1L, ParamSet = 1L) {
 			 m = 1L,
 			 numofmani = as.integer(numofmani),
 			 ParamSet = as.integer(ParamSet)),
-		class = c("Roptlib::manifold.defn")
+		class = c("ManifoldOptim::manifold.defn")
 	)
 }
 
@@ -208,7 +252,7 @@ get.orthgroup.defn <- function(n, numofmani = 1L, ParamSet = 1L) {
 #			 m = 1L,
 #			 numofmani = as.integer(numofmani),
 #			 ParamSet = as.integer(ParamSet)),
-#		class = c("Roptlib::manifold.defn")
+#		class = c("ManifoldOptim::manifold.defn")
 #	)
 #}
 

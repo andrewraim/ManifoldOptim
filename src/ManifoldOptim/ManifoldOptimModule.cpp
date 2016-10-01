@@ -1,7 +1,7 @@
 #include <RcppArmadillo.h>
 #include "RProblem.h"
 
-RCPP_MODULE(Roptlib_module) {
+RCPP_MODULE(ManifoldOptim_module) {
 	class_<RProblem>("RProblem")
 	.constructor<Function,Function,Function>()
 	.constructor<Function,Function>()

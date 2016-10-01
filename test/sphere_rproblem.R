@@ -1,4 +1,4 @@
-library(Roptlib)
+library(ManifoldOptim)
 library(mvtnorm)
 
 set.seed(1234)
@@ -16,7 +16,7 @@ f <- function(x) {
 
 # Take the problem above (defined in R) and make a Problem object for it.
 # The Problem can be passed to the optimizer in C++
-mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
+mod <- Module("ManifoldOptim_module", PACKAGE = "ManifoldOptim")
 prob <- new(mod$RProblem, f)
 
 x0 <- diag(1, p)[,1]

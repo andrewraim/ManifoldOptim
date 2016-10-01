@@ -10,7 +10,7 @@ tx <- function(x) { matrix(x, n, p) }
 f <- function(x) { X <- tx(x); Trace( t(X) %*% B %*% X %*% D ) }
 g <- function(x) { X <- tx(x); 2 * B %*% X %*% D }
 
-mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
+mod <- Module("ManifoldOptim_module", PACKAGE = "ManifoldOptim")
 prob <- new(mod$RProblem, f, g)
 
 X0 <- as.numeric(orthonorm(matrix(rnorm(n*p), nrow=n, ncol=p)))

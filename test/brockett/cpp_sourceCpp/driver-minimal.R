@@ -1,4 +1,4 @@
-library(Roptlib)
+library(ManifoldOptim)
 
 # ----- Example with objective and gradient written in C++ -----
 set.seed(1234)
@@ -10,9 +10,9 @@ D <- diag(p:1, p)
 
 # The Problem class is written in C++. Get a handle to it and set it up from R
 Rcpp::sourceCpp(code = '
-//[[Rcpp::depends(RcppArmadillo,Roptlib)]]
+//[[Rcpp::depends(RcppArmadillo,ManifoldOptim)]]
 #include <RcppArmadillo.h>
-#include <Roptlib.h>
+#include <ManifoldOptim.h>
 
 using namespace Rcpp;
 using namespace arma;

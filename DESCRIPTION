@@ -1,4 +1,4 @@
-Package: Roptlib
+Package: ManifoldOptim
 Type: Package
 Title: Optimization of real-valued functions on Riemannian manifolds
 Version: 0.0.1
@@ -10,6 +10,6 @@ License: GPL (>= 2)
 Imports: Rcpp (>= 0.12.0), RcppArmadillo
 LinkingTo: Rcpp, RcppArmadillo
 Depends: Rcpp, RcppArmadillo
-RcppModules: Roptlib_module
+RcppModules: ManifoldOptim_module
 RoxygenNote: 5.0.1
 

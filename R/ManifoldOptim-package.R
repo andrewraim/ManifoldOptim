@@ -2,7 +2,7 @@
 #' Problem definition
 #'
 #' @description
-#' Define a problem for Roptlib to solve.
+#' Define a problem for ManifoldOptim to solve.
 #'
 #' @details
 #' A problem definiion contains an objective function \eqn{f} and a gradient
@@ -14,7 +14,7 @@
 #' below illustrates how to construct a problem using a given \eqn{f} and
 #' \eqn{g}. Example 2 constructs the same problem without providing \eqn{g}.
 #' The \code{Rcpp Module} framework (Eddelbuettel, 2013) creates underlying
-#' \code{C++} objects necessary to invoke the \code{roptlib} library.
+#' \code{C++} objects necessary to invoke the \code{ROPTLIB} library.
 #'
 #' The performance of solving an \code{RProblem} may be too slow for some
 #' applications; here, the \code{C++} optimizer calls \code{R} functions,
@@ -35,12 +35,12 @@
 #' # --- Example 1: Define a problem in R ---
 #' f <- function(x) { ... }
 #' g <- function(x) { ... }
-#' mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
+#' mod <- Module("ManifoldOptim_module", PACKAGE = "ManifoldOptim")
 #' prob <- new(mod$RProblem, f, g)
 #'
 #' # --- Example 2: Define a problem in R without specifying gradient ---
 #' f <- function(x) { ... }
-#' mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
+#' mod <- Module("ManifoldOptim_module", PACKAGE = "ManifoldOptim")
 #' prob <- new(mod$RProblem, f)
 #'
 #' # --- Example 3: Instantiate a problem written in C++ ---

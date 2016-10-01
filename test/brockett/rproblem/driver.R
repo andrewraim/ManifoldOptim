@@ -1,4 +1,4 @@
-library(Roptlib)
+library(ManifoldOptim)
 source("../../test_util.R")
 
 set.seed(1234)
@@ -26,7 +26,7 @@ g <- function(x) {
 
 # Take the problem above (defined in R) and make a Problem object for it.
 # The Problem can be passed to the optimizer in C++
-mod <- Module("Roptlib_module", PACKAGE = "Roptlib")
+mod <- Module("ManifoldOptim_module", PACKAGE = "ManifoldOptim")
 prob <- new(mod$RProblem, f, g)
 
 X0 <- orthonorm(matrix(rnorm(n*p), nrow=n, ncol=p))

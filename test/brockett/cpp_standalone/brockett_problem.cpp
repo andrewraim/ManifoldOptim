@@ -1,6 +1,6 @@
-//[[Rcpp::depends(RcppArmadillo,Roptlib)]]
+//[[Rcpp::depends(RcppArmadillo,ManifoldOptim)]]
 #include <RcppArmadillo.h>
-#include <Roptlib.h>
+#include <ManifoldOptim.h>
 
 using namespace Rcpp;
 using namespace arma;

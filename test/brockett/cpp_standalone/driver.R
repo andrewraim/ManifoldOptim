@@ -1,4 +1,4 @@
-library(Roptlib)
+library(ManifoldOptim)
 
 set.seed(1234)
 
