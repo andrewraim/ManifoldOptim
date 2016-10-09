@@ -95,7 +95,7 @@ manifold.optim <- function(prob, mani.defn, method = "LRBFGS",
 
 	res <- .Call('manifold_optim', PACKAGE = 'ManifoldOptim', x0, H0, prob,
 		mani.defn.list, mani.params, solver.params, method, has.hhr)
-	class(res) <- "Roptim"
+	class(res) <- "ManifoldOptim"
 	return(res)
 }
 

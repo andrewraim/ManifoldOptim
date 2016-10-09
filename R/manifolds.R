@@ -9,7 +9,7 @@
 #' @name Product manifold definition
 #'
 #' @examples 
-#' mani.defn1 <- get.product.defn(get.sphere.defn(p=5), get.spd.defn(p=5))
+#' mani.defn1 <- get.product.defn(get.sphere.defn(n=5), get.spd.defn(n=5))
 #' mani.defn2 <- get.product.defn(
 #'     get.stiefel.defn(n=10, p=5),
 #'     get.stiefel.defn(n=7, p=3),

@@ -24,12 +24,12 @@
 #' \code{test/brockett/cpp_standalone/}. Example 3 below shows how to
 #' instantiate this problem.
 #'
-#' Package authors may want to use \code{Roptim} within a package to solve
-#' a problem written in \code{C++}. In this case, the author would probably
-#' not want to use \code{sourceCpp}, but instead have the problem compiled
-#' when the package was installed. An example is provided within this package;
-#' \code{test/brockett/cpp_pkg/driver.R} instantiates the problem defined in
-#' \code{src/ManifoldOptim/BrockettProblem.cpp}.
+#' Package authors may want to use \code{ManifoldOptim} within a package to
+#' solve a problem written in \code{C++}. In this case, the author would 
+#' probably not want to use \code{sourceCpp}, but instead have the problem
+#' compiled when the package was installed. An example is provided within this
+#' package; \code{test/brockett/cpp_pkg/driver.R} instantiates the problem 
+#' defined in \code{src/ManifoldOptim/BrockettProblem.cpp}.
 #'
 #' @examples
 #' # --- Example 1: Define a problem in R ---
@@ -43,6 +43,7 @@
 #' mod <- Module("ManifoldOptim_module", PACKAGE = "ManifoldOptim")
 #' prob <- new(mod$RProblem, f)
 #'
+#' \dontrun{
 #' # --- Example 3: Instantiate a problem written in C++ ---
 #' p <- 5; n <- 150
 #' B <- matrix(rnorm(n*n), nrow=n)
@@ -50,6 +51,7 @@
 #' D <- diag(p:1, p)
 #' Rcpp::sourceCpp("brockett_problem.cpp")
 #' prob <- new(BrockettProblem, B, D)
+#' }
 #'
 #' @name Problem definition
 #'
