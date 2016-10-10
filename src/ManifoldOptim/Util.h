@@ -6,14 +6,13 @@
 #include "SmartSpace.h"
 #include "ProductElement.h"
 #include "def.h"
-#include <exception>
+#include "ManifoldOptimException.h"
 
 using namespace arma; 
 using namespace Rcpp;
 using namespace ROPTLIB;
 
 void CopyFrom(SmartSpace* s, const arma::mat& x);
-// void CopyFrom(arma::mat& x, const SmartSpace* s);
 arma::vec ToArmaVec(const SmartSpace* s);
 arma::mat ToArmaMat(const SmartSpace* s);
 arma::mat ToArmaMat(const ProductElement* s);
@@ -26,25 +25,5 @@ NumericVector ToNumericVector(const SmartSpace* s);
 
 List ExtractElements(const SmartSpace* s);
 List ExtractElements(const ProductElement* s);
-
-class ManifoldOptimException : public std::exception
-{
-public:
-	ManifoldOptimException(const std::string& msg)
-		: _msg(msg)
-	{
-	}
-
-	~ManifoldOptimException() throw() {}
-
-	virtual const char* what() const throw()
-	{
-		return _msg.c_str();
-	}
-
-private:
-	std::string _msg;
-};
-
 
 #endif

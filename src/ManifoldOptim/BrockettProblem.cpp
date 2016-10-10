@@ -1,5 +1,6 @@
 #include <RcppArmadillo.h>
 #include "MatrixManifoldOptimProblem.h"
+#include "ManifoldOptimException.h"
 
 using namespace Rcpp;
 using namespace arma;
@@ -26,7 +27,7 @@ public:
 
 	virtual arma::vec hessEtaFun(const arma::mat& X, const arma::vec& eta) const
 	{
-		std::cout << "This function is not implemented" << std::endl;
+		throw ManifoldOptimException("This function is not implemented");
 	}
 	
 	const arma::mat& GetB() const

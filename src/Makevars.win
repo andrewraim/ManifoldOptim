@@ -27,13 +27,12 @@ PKG_CPPFLAGS=-I../inst/include \
   -IProblems/StieSumBrockett \
   -IProblems/WeightedLowrank \
   -ISolvers \
-  -IManifoldOptim
-  -DR_BUILD -DARMA_DONT_USE_BLAS -DARMA_DONT_USE_LAPACK
-
-  #-fpermissive -std=c++0x -Wno-unused-variable -Wno-unused-function \
-  #-Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable \
-  #-Wno-sequence-point \
-  #-DARMA_DONT_USE_CXX11 
+  -IManifoldOptim \
+  -DR_BUILD -DARMA_DONT_USE_BLAS -DARMA_DONT_USE_LAPACK \
+  -fpermissive -std=c++0x -Wno-unused-variable -Wno-unused-function \
+  -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable \
+  -Wno-sequence-point \
+  -DARMA_DONT_USE_CXX11 
 
 # The wildcard source listing is much more compact than the exhaustive list
 # below, but R CMD check warns about using it.
