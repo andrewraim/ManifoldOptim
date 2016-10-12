@@ -32,6 +32,7 @@
 #' defined in \code{src/ManifoldOptim/BrockettProblem.cpp}.
 #'
 #' @examples
+#' \dontrun{
 #' # --- Example 1: Define a problem in R ---
 #' f <- function(x) { ... }
 #' g <- function(x) { ... }
@@ -43,7 +44,6 @@
 #' mod <- Module("ManifoldOptim_module", PACKAGE = "ManifoldOptim")
 #' prob <- new(mod$RProblem, f)
 #'
-#' \dontrun{
 #' # --- Example 3: Instantiate a problem written in C++ ---
 #' p <- 5; n <- 150
 #' B <- matrix(rnorm(n*n), nrow=n)

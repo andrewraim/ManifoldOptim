@@ -7,14 +7,14 @@
 // Is this better than asking for the user to set up numDeriv themselves?
 RProblem::RProblem(const Rcpp::Function& objFun)
 : VectorManifoldOptimProblem(true, true), _objFun(objFun), 
-  _gradFun(Environment::namespace_env("Roptlib")["default.grad"]),
-  _hessEtaFun(Environment::namespace_env("Roptlib")["default.hessEta"])
+  _gradFun(Environment::namespace_env("ManifoldOptim")["default.grad"]),
+  _hessEtaFun(Environment::namespace_env("ManifoldOptim")["default.hessEta"])
 {
 }
 
 RProblem::RProblem(const Rcpp::Function& objFun, const Rcpp::Function& gradFun)
 : VectorManifoldOptimProblem(false, true), _objFun(objFun), _gradFun(gradFun),
-  _hessEtaFun(Environment::namespace_env("Roptlib")["default.hessEta"])
+  _hessEtaFun(Environment::namespace_env("ManifoldOptim")["default.hessEta"])
 {
 }
 
