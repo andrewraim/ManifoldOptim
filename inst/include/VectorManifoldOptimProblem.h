@@ -6,6 +6,7 @@
 #include <assert.h>
 #include <iostream>
 #include "ManifoldOptimProblem.h"
+#include "ManifoldOptimException.h"
 
 class VectorManifoldOptimProblem : public ManifoldOptimProblem
 {
@@ -20,12 +21,12 @@ public:
 
 	virtual arma::mat gradFun(const arma::vec& X) const
 	{
-		std::cout << "gradFun is not implemented" << std::endl << std::flush;
+		throw ManifoldOptimException("gradFun is not implemented");
 	}
 
 	virtual arma::vec hessEtaFun(const arma::vec& X, const arma::vec& eta) const
 	{
-		std::cout << "hessEtaFun is not implemented" << std::endl << std::flush;
+		throw ManifoldOptimException("hessEtaFun is not implemented");
 	}
 };
 

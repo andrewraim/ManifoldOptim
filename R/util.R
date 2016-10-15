@@ -2,9 +2,14 @@ printf <- function(msg, ...) { cat(sprintf(msg, ...)) }
 
 `%notin%` <- Negate(`%in%`)
 
-print.Roptim <- function(x)
+#' Print summary from \code{manifold.optim} results
+#'
+#' Print results
+#' @param x A \code{ManifoldOptim} object output by \code{manifold.optim}.
+#' @param ... Not currently used
+print.ManifoldOptim <- function(x, ...)
 {
-	cat("-----", "Roptim result", "-----\n")
+	cat("-----", "ManifoldOptim result", "-----\n")
 	cat("xopt: <length ", length(x$xopt), ">\n", sep = "")
 	cat("fval:", x$fval, "\n")
 	cat("normgf:", x$normgf, "\n")
@@ -32,17 +37,23 @@ default.grad <- function(x) {
 	stop("Numerical differentiation (default) is set for gradient. This cannot be called from R")
 }
 
-
 default.hessEta <- function(x) {
 	stop("Numerical differentiation (default) is set for hessian action. This cannot be called from R")
 }
 
+#' Compute the trace of a square matrix
+#'
+#' @param X A matrix
 Trace <- function(X)
 {	
 	if (!is.matrix(X)) stop("Argument to Trace is not a matrix")
+	stopifnot(nrow(X) == ncol(X))
 	return(sum(diag(X))) 
 }
 
+#' Orthonormalize the columns of a matrix
+#'
+#' @param u A matrix
 orthonorm <- function(u) 
 {
 	if (is.null(u)) return(NULL)
@@ -51,7 +62,7 @@ orthonorm <- function(u)
 	if (sum(is.na(u) > 0)) stop("Matrix contains NAs")
 	dd <- dim(u); n <- dd[1]; p <-dd[2]
 	
-	if (prod(abs(La.svd(u)$d) > 1e-08) == 0) stop("collinears vectors in orthonorm")
+	if (prod(abs(La.svd(u)$d) > 1e-08) == 0) stop("collinear vectors in orthonorm")
 	if (n < p)
 	{
 		warning("There are too many vectors to orthonormalize in orthonorm.")

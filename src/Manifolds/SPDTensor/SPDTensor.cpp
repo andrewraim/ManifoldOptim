@@ -1,4 +1,3 @@
-﻿
 #include "SPDTensor.h"
 
 /*Define the namespace*/

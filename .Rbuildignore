@@ -1,4 +1,9 @@
-\.git
+\.git$
+\.o$
+\.so$
+\.rds$
+doc$
 ^README\.md$
-\.gitignore
+\.gitignore$
 Makefile
+^ManifoldOptim$

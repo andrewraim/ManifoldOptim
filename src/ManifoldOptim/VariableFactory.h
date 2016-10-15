@@ -1,7 +1,7 @@
 #ifndef VARIABLE_FACTORY_H
 #define VARIABLE_FACTORY_H
 
-#include "Util.h"
+#include "ManifoldOptimException.h"
 #include "StieVariable.h"
 #include "SphereVariable.h"
 #include "SPDTVariable.h"

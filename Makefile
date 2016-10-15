@@ -1,4 +1,4 @@
-PROJNAME := Manifoldoptim
+PROJNAME := ManifoldOptim
 mkfile_path := $(abspath $(lastword $(MAKEFILE_LIST)))
 current_path := $(dir $(mkfile_path))
 

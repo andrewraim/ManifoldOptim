@@ -1,4 +1,3 @@
-﻿
 #include "SPDManifold.h"
 
 /*Define the namespace*/

@@ -1,7 +1,7 @@
 #ifndef MANIFOLD_FACTORY_H
 #define MANIFOLD_FACTORY_H
 
-#include "Util.h"
+#include "ManifoldOptimException.h"
 #include "Rcpp.h"
 #include "Manifold.h"
 #include "Stiefel.h"
@@ -15,8 +15,6 @@
 #include "SPDVector.h"
 #include "LowRank.h"
 #include "Grassmann.h"
-#include "SPDManifold.h"
-#include "Manifold.h"
 #include "SPDManifold.h"
 #include "LinearOPE.h"
 #include "Oblique.h"
@@ -32,5 +30,4 @@ public:
 };
 
 #endif
-
 

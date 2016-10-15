@@ -1,3 +1,4 @@
+
 #include "RNewton.h"
 
 /*Define the namespace*/

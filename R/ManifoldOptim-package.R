@@ -24,7 +24,7 @@
 #' \code{test/brockett/cpp_standalone/}. Example 3 below shows how to
 #' instantiate this problem.
 #'
-#' Package authors may want to use \code{Roptim} within a package to solve
+#' Package authors may want to use \code{ManifoldOptim} within a package to solve
 #' a problem written in \code{C++}. In this case, the author would probably
 #' not want to use \code{sourceCpp}, but instead have the problem compiled
 #' when the package was installed. An example is provided within this package;
@@ -33,6 +33,7 @@
 #' \code{src/ManifoldOptim/BrockettProblem.cpp}.
 #'
 #' @examples
+#' \dontrun{
 #' # --- Example 1: Define a problem in R ---
 #' f <- function(x) { ... }
 #' g <- function(x) { ... }
@@ -51,6 +52,7 @@
 #' D <- diag(p:1, p)
 #' Rcpp::sourceCpp("brockett_problem.cpp")
 #' prob <- new(BrockettProblem, B, D)
+#' }
 #'
 #' @name Problem definition
 #'

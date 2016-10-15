@@ -2,7 +2,7 @@
 
 ### What is this repository for? ###
 
-This is an R package containing the roptlib C++ software by Wen Huang (http://www.math.fsu.edu/~whuang2/Indices/index_ROPTLIB.html).  It uses Rcpp-Armadillo for users to define objective, gradient and Hessian functions to interface with the library.
+This is an R package containing the ROPTLIB C++ software by Wen Huang (http://www.math.fsu.edu/~whuang2/Indices/index_ROPTLIB.html).  It uses Rcpp-Armadillo for users to define objective, gradient and Hessian functions to interface with the library.
 
 ### How do I get set up? ###
 
@@ -12,11 +12,11 @@ From inside R, start by loading RcppArmadillo:
 
 Then from R install the software in this repository:
 
-> install.packages('<path to roptlib>/roptlib_1.0.tar.gz', repos = NULL, type = "source")
-> library('roptlib')
+> install.packages('<path to ManifoldOptim>/ManifoldOptim_0.0.1.tar.gz', repos = NULL, type = "source")
+> library(ManifoldOptim)
 
 Test routines to evaluate functionality are located in this repository under:
-Roptlib/test
+ManifoldOptim/test
 
 ### Who do I talk to? ###
 

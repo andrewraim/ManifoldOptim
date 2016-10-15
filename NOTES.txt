@@ -21,11 +21,11 @@ To prepare a Windows build,
    https://cran.r-project.org/bin/windows/Rtools/
 3. Use the following to compile a source code package
    library(devtools)
-   devtools::install_local("roptlib_0.1.tar.gz")
-4. Prepare a binary version of the package. Note that "roptlib" below
+   devtools::install_local("ManifoldOptim_0.0.1.tar.gz")
+4. Prepare a binary version of the package. Note that "ManifoldOptim" below
    is the directory with the package source.
-   devtools::build(pkg = "C:/Users/araim/Downloads/roptlib",
-       path = "C:/Users/araim/Downloads/", binary = TRUE)
+   devtools::build(pkg = "C:/Users/araim/Documents/ManifoldOptim",
+       path = "C:/Users/araim/Documents/", binary = TRUE)
 5. Install the binary package to a Windows PC the usual way.
 
 Note: there were some initial problems compiling in Windows. Some help was

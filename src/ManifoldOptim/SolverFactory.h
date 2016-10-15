@@ -1,7 +1,7 @@
 #ifndef SOLVER_FACTORY_H
 #define SOLVER_FACTORY_H
 
-#include "Util.h"
+#include "ManifoldOptimException.h"
 #include "Solvers.h"
 #include "LRBFGS.h"
 #include "LRTRSR1.h"

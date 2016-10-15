@@ -492,7 +492,7 @@ namespace ROPTLIB{
 			if (!splinestatus)
 			{
 				std::cout << "Error in computing spline!" << std::endl;
-				exit(EXIT_FAILURE);
+				return(EXIT_FAILURE);
 			}
 			for (integer j = 0; j < m; j++)
 			{

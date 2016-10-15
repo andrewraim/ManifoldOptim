@@ -7,9 +7,8 @@ Author: Sean Martin, Andrew M. Raim, Kofi P. Adragni
 Maintainer: Kofi Adragni <kofi@umbc.edu>
 Description: An R interface to the ROPTLIB optimization library. Optimize real-valued functions over manifolds such as Stiefel, Grassmann, and Symmetric Positive Definite matrices.
 License: GPL (>= 2)
-Imports: Rcpp (>= 0.12.0), RcppArmadillo
+Depends: Rcpp (>= 0.12.0), RcppArmadillo
 LinkingTo: Rcpp, RcppArmadillo
-Depends: Rcpp, RcppArmadillo
 RcppModules: ManifoldOptim_module
 RoxygenNote: 5.0.1
 
