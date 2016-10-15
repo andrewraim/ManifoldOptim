@@ -19,7 +19,7 @@
 #' \item{\code{"RTRSR1"}}: Riemannian trust-region symmetric rank-one update
 #' \item{\code{"RWRBFGS"}}: Riemannian BFGS
 #' }
-#' See Huang et al (2015a) for details
+#' See Huang et al (2016) for details
 #' @param mani.params Arguments to configure the manifold. Construct with
 #'        \link{get.manifold.params}
 #' @param solver.params Arguments to configure the solver. Construct with
@@ -29,7 +29,7 @@
 #' @param H0 Initial value of Hessian. A \eqn{d \times d} matrix, where \eqn{d}
 #'        is the dimension of \code{x0}
 #' @param has.hhr Indicates whether to apply the idea in Huang et al
-#'        (2015b) section 4.1 (TRUE or FALSE)
+#'        (2015) section 4.1 (TRUE or FALSE)
 #'
 #' @return
 #' \item{xopt}{Point returned by the solver}
@@ -52,11 +52,11 @@
 #' @example test/brockett/rproblem/driver-minimal.R
 #' @example test/brockett/cpp_sourceCpp/driver-minimal.R
 #'
-#' @references Wen Huang, Kyle A. Gallivan, and P.A. Absil (2015a).
+#' @references Wen Huang, Kyle A. Gallivan, and P.A. Absil (2016).
 #'   Riemannian Manifold Optimization Library.
-#'   URL \url{www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2015-11-30.pdf}
+#'   URL \url{http://www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2016-04-29.pdf}
 #'
-#'   Wen Huang, K.A. Gallivan, and P.A. Absil (2015b). A Broyden Class of
+#'   Wen Huang, K.A. Gallivan, and P.A. Absil (2015). A Broyden Class of
 #'   Quasi-Newton Methods for Riemannian Optimization. SIAM  Journal on
 #'   Optimization, 25(3):1660-1685.
 #'

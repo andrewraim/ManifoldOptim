@@ -1,4 +1,4 @@
-PROJNAME := Roptlib
+PROJNAME := Manifoldoptim
 mkfile_path := $(abspath $(lastword $(MAKEFILE_LIST)))
 current_path := $(dir $(mkfile_path))
 

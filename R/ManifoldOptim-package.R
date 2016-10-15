@@ -5,7 +5,7 @@
 #' Define a problem for ManifoldOptim to solve.
 #'
 #' @details
-#' A problem definiion contains an objective function \eqn{f} and a gradient
+#' A problem definition contains an objective function \eqn{f} and a gradient
 #' function \eqn{g}. The gradient \eqn{g} is computed as if \eqn{f} is defined
 #' on a Euclidean space. If \eqn{g} is not specified it will be computed
 #' numerically, which is potentially much slower.
@@ -28,7 +28,8 @@
 #' a problem written in \code{C++}. In this case, the author would probably
 #' not want to use \code{sourceCpp}, but instead have the problem compiled
 #' when the package was installed. An example is provided within this package;
-#' \code{test/brockett/cpp_pkg/driver.R} instantiates the problem defined in
+#' \code{test/brockett/cpp_pkg/driver.R} instantiates the problem defined in:
+#'
 #' \code{src/ManifoldOptim/BrockettProblem.cpp}.
 #'
 #' @examples

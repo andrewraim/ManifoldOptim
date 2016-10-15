@@ -3,13 +3,13 @@
 #' @details
 #' Solver-specific parameters may also be added to the object returned
 #' from \code{get.solver.params}, via standard list manipulation. Interested
-#' users should refer to Huang et al (2015) for available options.
+#' users should refer to Huang et al (2016) for available options.
 #'
 #' @param isconvex Indicator for whether the function is convex (TRUE or FALSE)
 #' @param DEBUG Verbosity level in \{0,1,2,3\}. Use 0 for quietest with no
 #'        messages printed. Use 3 for most verbose
 #' @param Tolerance Tolerance used to assess convergence. See Huang et al
-#'        (2015) for details on how this is used
+#'        (2016) for details on how this is used
 #' @param Max_Iteration Maximum iterations to be used by the solver
 #'        (a non-negative integer)
 #' @param IsCheckParams Should solver check inputs and print summary message
@@ -21,9 +21,9 @@
 #'
 #' @return List containing input arguments for solver
 #'
-#' @references Wen Huang, Kyle A. Gallivan, and P.A. Absil (2015).
+#' @references Wen Huang, Kyle A. Gallivan, and P.A. Absil (2016).
 #'   Riemannian Manifold Optimization Library.
-#'   URL \url{www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2015-11-30.pdf}
+#'   URL \url{http://www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2016-04-29.pdf}
 #'
 get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
 	Max_Iteration = 1000, IsCheckParams = FALSE, IsCheckGradHess = FALSE, ...) {
