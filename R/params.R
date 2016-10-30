@@ -3,27 +3,33 @@
 #' @details
 #' Solver-specific parameters may also be added to the object returned
 #' from \code{get.solver.params}, via standard list manipulation. Interested
-#' users should refer to Huang et al (2016) for available options.
+#' users should refer to Huang et al (2016b) for available options.
 #'
 #' @param isconvex Indicator for whether the function is convex (TRUE or FALSE)
 #' @param DEBUG Verbosity level in \{0,1,2,3\}. Use 0 for quietest with no
-#'        messages printed. Use 3 for most verbose
+#'        messages printed. Use 3 for most verbose,
 #' @param Tolerance Tolerance used to assess convergence. See Huang et al
-#'        (2016) for details on how this is used
+#'        (2016b) for details on how this is used,
 #' @param Max_Iteration Maximum iterations to be used by the solver
-#'        (a non-negative integer)
+#'        (a non-negative integer),
 #' @param IsCheckParams Should solver check inputs and print summary message
-#'        before optimization (TRUE or FALSE)
-#' @param IsCheckGradHess TBD: Currently has no effect (TRUE or FALSE)
+#'        before optimization (TRUE or FALSE),
+#' @param IsCheckGradHess Check correctness of the gradient and Hessian
+#'        functions (TRUE or FALSE).
 #' @param ... Additional arguments to pass to the solver. These are not
 #'        validated by the \code{get.solver.params} function. Users should 
 #'        refer to the C++ library's user manual for available arguments.
 #'
 #' @return List containing input arguments for solver
 #'
-#' @references Wen Huang, Kyle A. Gallivan, and P.A. Absil (2016).
-#'   Riemannian Manifold Optimization Library.
-#'   URL \url{http://www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2016-04-29.pdf}
+#' @references
+#' Wen Huang, P.A. Absil, K.A. Gallivan, Paul Hand (2016a). "ROPTLIB: an
+#' object-oriented C++ library for optimization on Riemannian manifolds."
+#' Technical Report FSU16-14, Florida State University.
+#'
+#' Wen Huang, Kyle A. Gallivan, and P.A. Absil (2016b).
+#' Riemannian Manifold Optimization Library.
+#' URL \url{http://www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2016-04-29.pdf}
 #'
 get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
 	Max_Iteration = 1000, IsCheckParams = FALSE, IsCheckGradHess = FALSE, ...) {

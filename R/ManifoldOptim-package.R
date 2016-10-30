@@ -59,5 +59,9 @@
 #' @references
 #' Dirk Eddelbuettel. Seamless R and C++ Integration with Rcpp,
 #'   Chapter 7: Modules, pages 83-102. Springer New York, New York, NY, 2013.
+#'
+#' Wen Huang, P.A. Absil, K.A. Gallivan, Paul Hand (2016a). "ROPTLIB: an
+#' object-oriented C++ library for optimization on Riemannian manifolds."
+#' Technical Report FSU16-14, Florida State University.
 NULL
 

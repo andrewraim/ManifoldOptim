@@ -93,16 +93,21 @@ get.product.defn <- function(...) {
 #' @param numofmani Multiplicity of this space. For example, use
 #'        \code{numofmani = 2} if problem requires 2 points from this manifold
 #' @param ParamSet A positive integer indicating a set of properties for the
-#'        manifold which can be used by the solver. See Huang et al (2016)
+#'        manifold which can be used by the solver. See Huang et al (2016b)
 #'        for details.
 #'
 #' @return List containing input arguments and name field denoting the type of manifold
 #'
 #' @name Manifold definitions
 #'
-#' @references Wen Huang, Kyle A. Gallivan, and P.A. Absil (2016).
-#'   Riemannian Manifold Optimization Library.
-#'   URL \url{http://www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2016-04-29.pdf}
+#' @references
+#' Wen Huang, P.A. Absil, K.A. Gallivan, Paul Hand (2016a). "ROPTLIB: an
+#' object-oriented C++ library for optimization on Riemannian manifolds."
+#' Technical Report FSU16-14, Florida State University.
+#'
+#' Wen Huang, Kyle A. Gallivan, and P.A. Absil (2016b).
+#' Riemannian Manifold Optimization Library.
+#' URL \url{http://www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2016-04-29.pdf}
 NULL
 
 

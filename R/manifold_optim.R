@@ -19,7 +19,7 @@
 #' \item{\code{"RTRSR1"}}: Riemannian trust-region symmetric rank-one update
 #' \item{\code{"RWRBFGS"}}: Riemannian BFGS
 #' }
-#' See Huang et al (2016) for details
+#' See Huang et al (2016a, 2016b) for details.
 #' @param mani.params Arguments to configure the manifold. Construct with
 #'        \link{get.manifold.params}
 #' @param solver.params Arguments to configure the solver. Construct with
@@ -52,13 +52,18 @@
 #' @example test/brockett/rproblem/driver-minimal.R
 #' @example test/brockett/cpp_sourceCpp/driver-minimal.R
 #'
-#' @references Wen Huang, Kyle A. Gallivan, and P.A. Absil (2016).
-#'   Riemannian Manifold Optimization Library.
-#'   URL \url{http://www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2016-04-29.pdf}
+#' @references 
+#' Wen Huang, P.A. Absil, K.A. Gallivan, Paul Hand (2016a). "ROPTLIB: an
+#' object-oriented C++ library for optimization on Riemannian manifolds."
+#' Technical Report FSU16-14, Florida State University.
 #'
-#'   Wen Huang, K.A. Gallivan, and P.A. Absil (2015). A Broyden Class of
-#'   Quasi-Newton Methods for Riemannian Optimization. SIAM  Journal on
-#'   Optimization, 25(3):1660-1685.
+#' Wen Huang, Kyle A. Gallivan, and P.A. Absil (2016b).
+#' Riemannian Manifold Optimization Library.
+#' URL \url{http://www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2016-04-29.pdf}
+#'
+#' Wen Huang, K.A. Gallivan, and P.A. Absil (2015). A Broyden Class of
+#' Quasi-Newton Methods for Riemannian Optimization. SIAM  Journal on
+#' Optimization, 25(3):1660-1685.
 #'
 #' @name manifold.optim
 manifold.optim <- function(prob, mani.defn, method = "LRBFGS", 

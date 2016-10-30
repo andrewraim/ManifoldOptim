@@ -6,4 +6,6 @@ doc$
 ^README\.md$
 \.gitignore$
 Makefile
+ManifoldOptim.pdf
+NOTES.txt
 ^ManifoldOptim$
