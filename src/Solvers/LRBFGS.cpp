@@ -155,7 +155,7 @@ namespace ROPTLIB{
 					y->CopyTo(Y[beginidx]);
 					s->CopyTo(S[beginidx]);
 					RHO[beginidx] = rho;
-					beginidx = (++beginidx) % LengthSY;
+					++beginidx; beginidx = (beginidx) % LengthSY;
 					for (integer i = beginidx; i < beginidx + LengthSY - 1; i++)
 					{
 						idx = i % LengthSY;
