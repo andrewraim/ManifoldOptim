@@ -1,4 +1,5 @@
 library(ManifoldOptim)
+library(RcppArmadillo)
 
 # ----- Example with objective and gradient written in C++ -----
 set.seed(1234)
