@@ -16,7 +16,7 @@ Then from R install the software in this repository:
 > library(ManifoldOptim)
 
 Test routines to evaluate functionality are located in this repository under:
-ManifoldOptim/test
+ManifoldOptim/tests
 
 ### Who do I talk to? ###
 

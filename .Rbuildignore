@@ -3,6 +3,8 @@
 \.so$
 \.rds$
 doc$
+test$
+ROPTLIB_2015-11-30$
 ^README\.md$
 \.gitignore$
 Makefile

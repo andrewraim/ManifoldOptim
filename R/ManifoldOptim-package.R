@@ -21,14 +21,14 @@
 #' which requires some overhead. A faster alternative is to code your problem
 #' in \code{C++} directly, and allow it to be manipulated in \code{R}. An
 #' example is provided in this package, under
-#' \code{test/brockett/cpp_standalone/}. Example 3 below shows how to
+#' \code{tests/brockett/cpp_standalone/}. Example 3 below shows how to
 #' instantiate this problem.
 #'
 #' Package authors may want to use \code{ManifoldOptim} within a package to solve
 #' a problem written in \code{C++}. In this case, the author would probably
 #' not want to use \code{sourceCpp}, but instead have the problem compiled
 #' when the package was installed. An example is provided within this package;
-#' \code{test/brockett/cpp_pkg/driver.R} instantiates the problem defined in:
+#' \code{tests/brockett/cpp_pkg/driver.R} instantiates the problem defined in:
 #'
 #' \code{src/ManifoldOptim/BrockettProblem.cpp}.
 #'
