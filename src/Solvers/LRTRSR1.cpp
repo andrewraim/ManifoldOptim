@@ -245,7 +245,7 @@ namespace ROPTLIB{
 					SY[i + (LengthSY - 1) * LengthSY] = Mani->Metric(x1, Y[idx], S[beginidx]);
 					SY[LengthSY - 1 + i * LengthSY] = SY[i + (LengthSY - 1) * LengthSY];
 				}
-				beginidx = (++beginidx) % LengthSY;
+				++beginidx; beginidx = (beginidx) % LengthSY;
 			}
 			isupdated = true;
 			ischangedSandY = true;

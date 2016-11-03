@@ -151,7 +151,8 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 void ParseManiDefn(const Rcpp::List& maniDefn, Manifold*& oManifold, Element*& oElement)
 {
 	integer numoftype = maniDefn.size();
-	integer powsinterval[numoftype + 1];
+	//integer powsinterval[numoftype + 1];
+	integer *powsinterval = new integer[numoftype + 1];
 	Manifold** manifolds = new Manifold*[numoftype];
 
 	powsinterval[0] = 0;
@@ -200,6 +201,7 @@ void ParseManiDefn(const Rcpp::List& maniDefn, Manifold*& oManifold, Element*& o
 
 	delete[] manifolds;
 	delete[] elements;
+	delete[] powsinterval;
 }
 
 // TBD: This is related to line search functionality. We have not yet
