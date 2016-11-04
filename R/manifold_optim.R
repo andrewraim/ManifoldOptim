@@ -48,10 +48,10 @@
 #'
 #' @details \code{moptim} is an alias for  \code{manifold.optim}.
 #'
-#' @examples \dontrun{
-#' @example inst/examples/brockett/rproblem/driver-minimal.R
+#' @examples
+#' @example inst/examples/brockett/rproblem/driver-minimal.Rin
 #' @example inst/examples/brockett/cpp_sourceCpp/driver-minimal.Rin
-#' }
+#'
 #' @references 
 #' Wen Huang, P.A. Absil, K.A. Gallivan, Paul Hand (2016a). "ROPTLIB: an
 #' object-oriented C++ library for optimization on Riemannian manifolds."

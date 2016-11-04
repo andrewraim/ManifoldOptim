@@ -1,3 +1,4 @@
+\dontrun{
 # ----- Example with objective and gradient written in R -----
 set.seed(1234)
 
@@ -22,4 +23,5 @@ res <- manifold.optim(prob, mani.defn, method = "RTRSR1",
 	mani.params = mani.params, solver.params = solver.params, x0 = x0)
 print(res)
 head(tx(res$xopt))
+}
 
