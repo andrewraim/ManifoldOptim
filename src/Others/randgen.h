@@ -1,6 +1,8 @@
 #ifndef RANDGEN_H
 #define RANDGEN_H
 
+// [AMR] Note that a C++ RNG is used in more recent ROPTLIB versions
+
 #if !defined(R_BUILD)
 #error This version of randgen.h only works with R builds
 #endif
