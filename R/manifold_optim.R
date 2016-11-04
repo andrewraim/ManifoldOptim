@@ -49,8 +49,8 @@
 #' @details \code{moptim} is an alias for  \code{manifold.optim}.
 #'
 #' @examples
-#' @example tests/brockett/rproblem/driver-minimal.R
-#' @example tests/brockett/cpp_sourceCpp/driver-minimal.R
+#' @example inst/examples/brockett/rproblem/driver-minimal.R
+#' @example inst/examples/brockett/cpp_sourceCpp/driver-minimal.Rin
 #'
 #' @references 
 #' Wen Huang, P.A. Absil, K.A. Gallivan, Paul Hand (2016a). "ROPTLIB: an

@@ -1,15 +1,10 @@
 Package: ManifoldOptim
 Type: Package
 Title: An R Interface to the ROPTLIB Library for Riemannian Manifold Optimization
-Version: 0.0.1
-Date: 2016-10-29
-Authors@R: c(person("Kofi P. Adragni", "Developer", role = c("aut","cre","cph"),
-		     email = "kofi@umbc.edu"),
-	     person("Sean R. Martin", "Developer", role = c("aut","cph")),
-	     person("Andrew M. Raim", "Developer", role = c("aut","cph")),
-	     person("Wen Huang", "Developer", role = c("aut","cph")),
-	     person("Kyle A. Gallivan", "Developer", role = "ctb"),
-	     person("Pierre A. Absil", "Developer", role = "ctb"))
+Version: 0.1.0
+Date: 2016-11-04
+Author: Sean Martin, Andrew M. Raim, Wen Huang, Kofi P. Adragni
+Maintainer: Kofi Adragni <kofi@umbc.edu>
 Description: An R interface to the 'ROPTLIB' optimization library (see <http://www.math.fsu.edu/~whuang2> for more information). Optimize real-valued functions over manifolds such as Stiefel, Grassmann, and Symmetric Positive Definite matrices.
 License: GPL (>= 2)
 Depends: Rcpp (>= 0.12.0)
