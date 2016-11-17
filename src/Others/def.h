@@ -154,6 +154,20 @@
 #elif __linux// The following code is compiled only when this library is compiled in Linux system
 // linux
 #ifdef __GNUC__
+
+#endif // end of __GNUC__
+
+
+#elif __unix // all unices not caught above
+// Unix
+#elif __posix
+// POSIX
+#endif // end of checking platforms
+
+
+#if __linux || __unix || __posix
+// check compiler for c++11 compliance.  If this compliance doesn't exist, then emulate nullptr per Scott Meyers c++ book
+#if __cplusplus < 201103L
 const class {
  public:
   template<class T> // convertible to any type
@@ -169,12 +183,8 @@ const class {
  private:
   void operator&(void) const; // whose address can't be taken
 } nullptr = {};
-#endif // end of __GNUC__
-#elif __unix // all unices not caught above
-// Unix
-#elif __posix
-// POSIX
-#endif // end of checking platforms
+#endif
+#endif
 
 /*If ROPTLIB is compiled in Matlab, then removing the underscore to make the wrappers consistant.*/
 #ifdef MATLAB_MEX_FILE
