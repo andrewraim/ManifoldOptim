@@ -110,9 +110,12 @@
 #include <R_ext/BLAS.h>
 #include <R_ext/Lapack.h>
 #include <cstdio>
+#include <Rcpp.h>
 
 #define integer int
 #define doublecomplex Rcomplex
+#define OUTSTREAM Rcpp::Rcout
+#define printf Rprintf
 
 #endif
 
