@@ -1,4 +1,4 @@
-useDynLib(ManifoldOptim)
+useDynLib(ManifoldOptim, .registration = TRUE)
 import(Rcpp)
 export(manifold.optim)
 export(moptim)
