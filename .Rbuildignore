@@ -11,3 +11,5 @@ Makefile
 ManifoldOptim.pdf
 NOTES.txt
 ^ManifoldOptim$
+^.*\.Rproj$
+^\.Rproj\.user$
