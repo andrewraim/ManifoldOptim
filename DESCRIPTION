@@ -8,7 +8,7 @@ Authors@R: c(person("Kofi P. Adragni", role = c("aut","cre","cph"),
              person("Sean R. Martin", role = c("aut","cph")),
              person("Andrew M. Raim", role = c("aut","cph")),
              person("Wen Huang", role = c("aut","cph")))
-Description: An R interface to the 'ROPTLIB' optimization library (see <http://www.math.fsu.edu/~whuang2> for more information). Optimize real-valued functions over manifolds such as Stiefel, Grassmann, and Symmetric Positive Definite matrices.
+Description: An R interface to version 0.3 of the 'ROPTLIB' optimization library (see <http://www.math.fsu.edu/~whuang2> for more information). Optimize real-valued functions over manifolds such as Stiefel, Grassmann, and Symmetric Positive Definite matrices.
 License: GPL (>= 2)
 Depends: Rcpp (>= 0.12.0)
 Suggests: RcppArmadillo
