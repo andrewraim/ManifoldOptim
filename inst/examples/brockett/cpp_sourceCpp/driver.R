@@ -41,7 +41,7 @@ public:
 
 	arma::vec hessEtaFun(const arma::mat& X, const arma::vec& eta) const
 	{
-		return 2 * arma::kron(_D, m_B) * eta;
+		return 2 * arma::kron(m_D, m_B) * eta;
 	}
 
 	const arma::mat& GetB() const

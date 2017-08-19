@@ -9,7 +9,7 @@ class BrockettProblem : public MatrixManifoldOptimProblem
 {
 public:
 	BrockettProblem(const arma::mat& B, const arma::mat& D)
-	: m_B(B), m_D(D), MatrixManifoldOptimProblem(false)
+	: MatrixManifoldOptimProblem(false,false), m_B(B), m_D(D)
 	{
 	}
 
