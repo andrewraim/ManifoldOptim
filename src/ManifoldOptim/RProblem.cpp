@@ -39,3 +39,4 @@ arma::vec RProblem::hessEtaFun(const arma::vec &X, const arma::vec &eta) const
 {
 	return Rcpp::as<arma::vec>(m_hessEtaFun(X, eta));
 }
+
