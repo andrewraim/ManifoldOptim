@@ -133,5 +133,5 @@ SOURCES=Others/Spline.cpp \
   ManifoldOptim/RProblem.cpp \
   ManifoldOptim/SolverFactory.cpp
 
-OBJECTS = MyRcppExports.o $(SOURCES:.cpp=.o)
+OBJECTS=MyRcppExports.o $(SOURCES:.cpp=.o)
 
