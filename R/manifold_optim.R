@@ -41,8 +41,8 @@
 #' \item{num.obj.eval}{Number of function evaluations}
 #' \item{num.grad.eval}{Number of gradient evaluations}
 #' \item{nR}{Number of retraction evaluations}
-#' \item{nV}{Number of actions of vector transport}
-#' \item{nVp}{Number of actions of vector transport}
+#' \item{nV}{Number of occasions in which vector transport is first computed}
+#' \item{nVp}{Number of remaining computations of vector transport (excluding count in nV)}
 #' \item{nH}{Number of actions of Hessian}
 #' \item{elapsed}{Elapsed time for the solver (in seconds)}
 #'
