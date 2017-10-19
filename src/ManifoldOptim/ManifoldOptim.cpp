@@ -1,8 +1,9 @@
 #include "ManifoldOptim.h"
 
 Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
-	ManifoldOptimProblem& prob, const Rcpp::List& maniDefn, const Rcpp::List& maniParams,
-	const Rcpp::List& solverParams, const std::string& method, bool hasHHR)
+	ManifoldOptimProblem& prob, const Rcpp::List& maniDefn,
+	const Rcpp::List& maniParams, const Rcpp::List& solverParams,
+	const Rcpp::List& derivParams, const std::string& method, bool hasHHR)
 {
 	Manifold* domain;
 	Variable* x;
@@ -50,6 +51,14 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 	}
 
 	probAdapter->SetDomain(domain);
+
+  // Set "epsilon" for numerical differentiation
+  Rprintf("Checkpoint #1\n");
+	double epsNumericalGrad = Rcpp::as<double>(derivParams["EpsNumericalGrad"]);
+	double epsNumericalHessEta = Rcpp::as<double>(derivParams["EpsNumericalHessEta"]);
+  probAdapter->SetEpsNumericalGrad(epsNumericalGrad);
+  probAdapter->SetEpsNumericalHessEta(epsNumericalHessEta);
+	
 
 	// Set up the solver
 	PARAMSMAP solver_params;

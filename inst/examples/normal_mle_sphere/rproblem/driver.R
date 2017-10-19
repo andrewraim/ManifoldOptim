@@ -32,6 +32,8 @@ if (FALSE) {
       q_i = y[i,] - par$mu
       ll <- ll - 0.5 * t(q_i) %*% solve(par$Sigma, q_i)
     }
+    # print(t(x))
+    # print(as.numeric(-ll))
     return(-ll)
   }
 }
@@ -51,11 +53,13 @@ prob$objFun(x0)
 
 mani.defn <- get.product.defn(get.sphere.defn(p), get.spd.defn(p))
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
-solver.params <- get.solver.params(DEBUG = 3, Tolerance = 1e-4,
+solver.params <- get.solver.params(DEBUG = 0, Tolerance = 1e-4,
 	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
+deriv.params <- get.deriv.params(EpsNumericalGrad = 1e-8, EpsNumericalHessEta = 1e-4)
 
 res <- manifold.optim(prob, mani.defn, method = "LRBFGS", 
-	mani.params = mani.params, solver.params = solver.params, x0 = x0)
+	mani.params = mani.params, solver.params = solver.params,
+	deriv.params = deriv.params, x0 = x0)
 print(res)
 print(tx(res$xopt))
 

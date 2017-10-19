@@ -1,4 +1,7 @@
 library(ManifoldOptim)
+library(mvtnorm)
+
+set.seed(1234)
 
 Rcpp::sourceCpp(code = '
 //[[Rcpp::depends(RcppArmadillo,ManifoldOptim)]]
@@ -33,6 +36,10 @@ public:
       ll -= 0.5 * arma::dot(q_i, arma::solve(Sigma, q_i));
     }
 
+    // Rprintf("%f\\n", -ll);
+    // mu.print();
+    // Sigma.print();
+
 		return -ll;
 	}
 
@@ -64,8 +71,6 @@ RCPP_MODULE(NormalMLE_module) {
 }
 ')
 
-set.seed(1234)
-
 # Try to estimate jointly: Sigma in SPD manifold and mu in sphere manifold
 n <- 400
 p <- 3
@@ -96,7 +101,7 @@ prob$objFun(x0)
 
 mani.defn <- get.product.defn(get.sphere.defn(p), get.spd.defn(p))
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
-solver.params <- get.solver.params(DEBUG = 3, Tolerance = 1e-4,
+solver.params <- get.solver.params(DEBUG = 0, Tolerance = 1e-4,
 	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
 
 res <- manifold.optim(prob, mani.defn, method = "LRBFGS", 

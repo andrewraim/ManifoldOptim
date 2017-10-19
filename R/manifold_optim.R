@@ -24,6 +24,9 @@
 #'        \link{get.manifold.params}
 #' @param solver.params Arguments to configure the solver. Construct with
 #'        \link{get.solver.params}
+#' @param deriv.params Arguments to configure numerical differentiation for
+#'        gradient and Hessian, which are used if those functions are not
+#'        specified. Construct with \link{get.deriv.params}
 #' @param x0 Starting point for optimization. A numeric vector whose dimension
 #'        matches the total dimension of the overall problem
 #' @param H0 Initial value of Hessian. A \eqn{d \times d} matrix, where \eqn{d}
@@ -68,14 +71,18 @@
 #' @name manifold.optim
 manifold.optim <- function(prob, mani.defn, method = "LRBFGS", 
 	mani.params = get.manifold.params(), solver.params = get.solver.params(),
-	x0 = NULL, H0 = NULL, has.hhr = FALSE)
+	deriv.params = get.deriv.params(), x0 = NULL, H0 = NULL, has.hhr = FALSE)
 {
 	if (class(mani.params) != "ManifoldOptim::manifold.params") {
 		stop("mani.params argument should be of class ManifoldOptim::manifold.params")
 	}
 	
 	if (class(solver.params) != "ManifoldOptim::solver.params") {
-		stop("solver.arams argument should be of class ManifoldOptim::solver.params")
+		stop("solver.params argument should be of class ManifoldOptim::solver.params")
+	}
+
+  if (class(deriv.params) != "ManifoldOptim::deriv.params") {
+		stop("deriv.params argument should be of class ManifoldOptim::deriv.params")
 	}
 
 	if (is.null(x0)) {
@@ -98,8 +105,8 @@ manifold.optim <- function(prob, mani.defn, method = "LRBFGS",
 		stop("mani.defn is not a valid manifold definition")
 	}
 
-	res <- .Call('manifold_optim', PACKAGE = 'ManifoldOptim', x0, H0, prob,
-		mani.defn.list, mani.params, solver.params, method, has.hhr)
+  res <- .Call('manifold_optim', PACKAGE = 'ManifoldOptim', x0, H0, prob,
+		mani.defn.list, mani.params, solver.params, deriv.params, method, has.hhr)
 	class(res) <- "ManifoldOptim"
 	return(res)
 }

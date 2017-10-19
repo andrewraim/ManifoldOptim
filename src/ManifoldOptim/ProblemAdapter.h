@@ -21,6 +21,8 @@ public:
 	void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
 	bool UseNumericalGrad() const;
 	bool UseNumericalHessEta() const;
+	void SetEpsNumericalGrad(double eps);
+	void SetEpsNumericalHessEta(double eps);
 
 private:
 	void NumericalEucGrad(Variable* x, Vector* egf) const;
@@ -29,6 +31,8 @@ private:
 	mutable VectorManifoldOptimProblem* m_upVec;
 	mutable MatrixManifoldOptimProblem* m_upMat;
 	bool m_useMatrix;
+	double m_EpsNumericalGrad;
+	double m_EpsNumericalHessEta;
 };
 
 #endif

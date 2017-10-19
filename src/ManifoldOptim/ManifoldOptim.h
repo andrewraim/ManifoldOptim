@@ -24,6 +24,7 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
     const Rcpp::List& maniDefn,
     const Rcpp::List& maniParams,
     const Rcpp::List& solverParams,
+    const Rcpp::List& derivParams,
     int method,
     bool hasHHR, bool verbose);
 
