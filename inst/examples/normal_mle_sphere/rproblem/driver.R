@@ -32,8 +32,6 @@ if (FALSE) {
       q_i = y[i,] - par$mu
       ll <- ll - 0.5 * t(q_i) %*% solve(par$Sigma, q_i)
     }
-    # print(t(x))
-    # print(as.numeric(-ll))
     return(-ll)
   }
 }

@@ -35,11 +35,6 @@ public:
       arma::vec q_i = trans(m_Y.row(i)) - mu;
       ll -= 0.5 * arma::dot(q_i, arma::solve(Sigma, q_i));
     }
-
-    // Rprintf("%f\\n", -ll);
-    // mu.print();
-    // Sigma.print();
-
 		return -ll;
 	}
 
@@ -103,8 +98,10 @@ mani.defn <- get.product.defn(get.sphere.defn(p), get.spd.defn(p))
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
 solver.params <- get.solver.params(DEBUG = 0, Tolerance = 1e-4,
 	Max_Iteration = 1000, IsCheckParams = TRUE, IsCheckGradHess = FALSE)
+deriv.params <- get.deriv.params(EpsNumericalGrad = 1e-8, EpsNumericalHessEta = 1e-4)
 
 res <- manifold.optim(prob, mani.defn, method = "LRBFGS", 
-	mani.params = mani.params, solver.params = solver.params, x0 = x0)
+	mani.params = mani.params, solver.params = solver.params,
+	deriv.params = deriv.params, x0 = x0)
 print(res)
 print(tx(res$xopt))
