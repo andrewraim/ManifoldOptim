@@ -52,13 +52,11 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 
 	probAdapter->SetDomain(domain);
 
-  // Set "epsilon" for numerical differentiation
-  Rprintf("Checkpoint #1\n");
+	// Set "epsilon" for numerical differentiation
 	double epsNumericalGrad = Rcpp::as<double>(derivParams["EpsNumericalGrad"]);
 	double epsNumericalHessEta = Rcpp::as<double>(derivParams["EpsNumericalHessEta"]);
-  probAdapter->SetEpsNumericalGrad(epsNumericalGrad);
-  probAdapter->SetEpsNumericalHessEta(epsNumericalHessEta);
-	
+	probAdapter->SetEpsNumericalGrad(epsNumericalGrad);
+	probAdapter->SetEpsNumericalHessEta(epsNumericalHessEta);
 
 	// Set up the solver
 	PARAMSMAP solver_params;

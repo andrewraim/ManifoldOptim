@@ -32,20 +32,20 @@ bool ProblemAdapter::UseNumericalHessEta() const
 
 void ProblemAdapter::SetEpsNumericalGrad(double eps)
 {
-  if (eps <= 0) {
-    throw ManifoldOptimException("In SetEpsNumericalGrad, eps must be positive");
-  }
+	if (eps <= 0) {
+		throw ManifoldOptimException("In SetEpsNumericalGrad, eps must be positive");
+	}
   
-  m_EpsNumericalGrad = eps;
+	m_EpsNumericalGrad = eps;
 }
 
 void ProblemAdapter::SetEpsNumericalHessEta(double eps)
 {
-  if (eps <= 0) {
-    throw ManifoldOptimException("In SetEpsNumericalHessEta, eps must be positive");
-  }
+	if (eps <= 0) {
+		throw ManifoldOptimException("In SetEpsNumericalHessEta, eps must be positive");
+	}
 
-  m_EpsNumericalHessEta = eps;  
+	m_EpsNumericalHessEta = eps;
 }
 
 double ProblemAdapter::f(Variable* x) const
@@ -217,3 +217,4 @@ void ProblemAdapter::NumericalEucHessianEta(Variable* x, Vector* etax, Vector* e
 	delete x_10;
 	delete x_11;
 }
+

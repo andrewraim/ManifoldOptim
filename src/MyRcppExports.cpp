@@ -16,7 +16,7 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 	const Rcpp::List& solverParams, const Rcpp::List& derivParams,
 	const std::string&  method, bool hasHHR);
 RcppExport SEXP manifold_optim(SEXP sexp_initX, SEXP sexp_initH,
-  SEXP sexp_prob, SEXP sexp_maniDefn, SEXP sexp_maniParams,
+	SEXP sexp_prob, SEXP sexp_maniDefn, SEXP sexp_maniParams,
 	SEXP sexp_solverParams, SEXP sexp_derivParams,
 	SEXP sexp_method, SEXP sexp_hasHHR)
 {

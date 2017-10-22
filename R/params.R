@@ -77,10 +77,10 @@ get.manifold.params <- function(IsCheckParams = FALSE) {
 #'
 get.deriv.params <- function(EpsNumericalGrad = 1e-6, EpsNumericalHessEta = 1e-4) {
 	if (!is.numeric(EpsNumericalGrad)) { stop("EpsNumericalGrad must be numeric") }
-  if (!is.numeric(EpsNumericalHessEta)) { stop("EpsNumericalHessEta must be numeric") }
+	if (!is.numeric(EpsNumericalHessEta)) { stop("EpsNumericalHessEta must be numeric") }
 	structure(
 		list(EpsNumericalGrad = as.numeric(EpsNumericalGrad),
-		  EpsNumericalHessEta = as.numeric(EpsNumericalHessEta)),
+			EpsNumericalHessEta = as.numeric(EpsNumericalHessEta)),
 		class = c("ManifoldOptim::deriv.params")
 	)
 }

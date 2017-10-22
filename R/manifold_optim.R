@@ -81,7 +81,7 @@ manifold.optim <- function(prob, mani.defn, method = "LRBFGS",
 		stop("solver.params argument should be of class ManifoldOptim::solver.params")
 	}
 
-  if (class(deriv.params) != "ManifoldOptim::deriv.params") {
+	if (class(deriv.params) != "ManifoldOptim::deriv.params") {
 		stop("deriv.params argument should be of class ManifoldOptim::deriv.params")
 	}
 
@@ -105,7 +105,7 @@ manifold.optim <- function(prob, mani.defn, method = "LRBFGS",
 		stop("mani.defn is not a valid manifold definition")
 	}
 
-  res <- .Call('manifold_optim', PACKAGE = 'ManifoldOptim', x0, H0, prob,
+	res <- .Call('manifold_optim', PACKAGE = 'ManifoldOptim', x0, H0, prob,
 		mani.defn.list, mani.params, solver.params, deriv.params, method, has.hhr)
 	class(res) <- "ManifoldOptim"
 	return(res)
