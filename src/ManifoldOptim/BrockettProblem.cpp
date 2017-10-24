@@ -2,8 +2,7 @@
 #include "MatrixManifoldOptimProblem.h"
 #include "ManifoldOptimException.h"
 
-using namespace Rcpp;
-using namespace arma;
+using namespace Rcpp;  // This is needed for RCPP_MODULE
 
 class BrockettProblem : public MatrixManifoldOptimProblem
 {
@@ -47,7 +46,7 @@ private:
 
 RCPP_MODULE(Brockett_module) {
 	class_<BrockettProblem>("BrockettProblem")
-	.constructor<mat,mat>()
+	.constructor<arma::mat,arma::mat>()
 	.method("objFun", &BrockettProblem::objFun)
 	.method("gradFun", &BrockettProblem::gradFun)
 	.method("GetB", &BrockettProblem::GetB)

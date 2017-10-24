@@ -1,9 +1,5 @@
 #include "ProblemAdapter.h"
 
-using namespace Rcpp;
-using namespace ROPTLIB;
-using namespace arma;
-
 ProblemAdapter::ProblemAdapter(VectorManifoldOptimProblem* up)
 : m_upVec(up), m_upMat(NULL), m_useMatrix(false)
 {
@@ -34,6 +30,23 @@ bool ProblemAdapter::UseNumericalHessEta() const
 	}
 }
 
+void ProblemAdapter::SetEpsNumericalGrad(double eps)
+{
+	if (eps <= 0) {
+		throw ManifoldOptimException("In SetEpsNumericalGrad, eps must be positive");
+	}
+  
+	m_EpsNumericalGrad = eps;
+}
+
+void ProblemAdapter::SetEpsNumericalHessEta(double eps)
+{
+	if (eps <= 0) {
+		throw ManifoldOptimException("In SetEpsNumericalHessEta, eps must be positive");
+	}
+
+	m_EpsNumericalHessEta = eps;
+}
 
 double ProblemAdapter::f(Variable* x) const
 {
@@ -90,25 +103,31 @@ void ProblemAdapter::EucHessianEta(Variable* x, Vector* etax, Vector* exix) cons
 	}
 }
 
-// Calculate a numerical approximation to the Jacobian (Euclidean Gradient).
-// Reference:
-// www.maths.lth.se/na/courses/FMN081/FMN081-06/lecture7.pdf
-//
-// function [J]=jacobian(func,x)
-//	 % computes the Jacobian of a function
-//	 n=length(x);
-// fx=feval(func,x);
-// eps=1.e-8; % could be made better
-//		 xperturb=x;
-// for i=1:n
-//				xperturb(i)=xperturb(i)+eps;
-// J(:,i)=(feval(func,xperturb)-fx)/eps;
-// xperturb(i)=x(i);
-// end;
-
+/*
+ * Calculate a numerical approximation to the Jacobian (Euclidean Gradient).
+ * 
+ * Reference:
+ * www.maths.lth.se/na/courses/FMN081/FMN081-06/lecture7.pdf
+ *
+ * function [J]=jacobian(func,x)
+ *	 % computes the Jacobian of a function
+ *	 n=length(x);
+ * fx=feval(func,x);
+ * eps=1.e-8; % could be made better
+ *		 xperturb=x;
+ * for i=1:n
+ *				xperturb(i)=xperturb(i)+eps;
+ * J(:,i)=(feval(func,xperturb)-fx)/eps;
+ * xperturb(i)=x(i);
+ * end;
+ * 
+ * There are better approximations if we are willing to evaluate the objective
+ * more times. See for example:
+ * http://www.boost.org/doc/libs/1_65_1/libs/multiprecision/doc/html/boost_multiprecision/tut/floats/fp_eg/nd.html
+**/
 void ProblemAdapter::NumericalEucGrad(Variable* x, Vector* egf) const
 {
-	double eps = 1e-12;
+	double eps = m_EpsNumericalGrad;
 
 	double fx = f(x);
 	size_t nn = x->Getlength();
@@ -132,11 +151,18 @@ void ProblemAdapter::NumericalEucGrad(Variable* x, Vector* egf) const
 	delete x_eps;
 }
 
-// Calculate a numerical approximation to the Hessian. Reference:
-// http://objectmix.com/fortran/730003-how-calculate-hessian-matrix.html
+/*
+ * Calculate a numerical approximation to the Hessian.
+ * 
+ * Reference:
+ * http://objectmix.com/fortran/730003-how-calculate-hessian-matrix.html
+ * 
+ * Similarly, as noted in the gradient function, there are better
+ * approximation formulas available when we can get to it.
+**/
 void ProblemAdapter::NumericalEucHessianEta(Variable* x, Vector* etax, Vector* exix) const
 {
-	double eps = 1e-4;
+	double eps = m_EpsNumericalHessEta;
 	integer nn = x->Getlength();
 	const double* x_ptr = x->ObtainReadData();
 	const double* etax_ptr = etax->ObtainReadData();
