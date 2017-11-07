@@ -39,13 +39,13 @@ public:
 	}
 
 	// Only need to declare this if we want to expose to R via Module
-	virtual arma::vec gradFun(const arma::vec& x) const
+	arma::vec gradFun(const arma::vec& x) const
 	{
 		return ManifoldOptimProblem::gradFun(x);
 	}
 
 	// Only need to declare this if we want to expose to R via Module
-	virtual arma::vec hessEtaFun(const arma::vec& x, const arma::vec& eta) const
+	arma::vec hessEtaFun(const arma::vec& x, const arma::vec& eta) const
 	{
 		return ManifoldOptimProblem::hessEtaFun(x, eta);
 	}
