@@ -19,7 +19,7 @@ x0 <- as.numeric(X0)
 eta <- diag(1, n*p, 1)
 prob$objFun(x0)					# Test the obj fn
 head(tx(prob$gradFun(x0)))		# Test the grad fn
-head(prob$hessEtaFun(x0, eta))	# Test the Hess fn (very slow with numerical deriv)
+# head(prob$hessEtaFun(x0, eta))	# Test the Hess fn (very slow with numerical deriv)
 
 # ----- Run manifold.optim -----
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
