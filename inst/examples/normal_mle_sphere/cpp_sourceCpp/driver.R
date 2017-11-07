@@ -14,7 +14,7 @@ class NormalMLEProblem : public ManifoldOptimProblem
 {
 public:
 	NormalMLEProblem(const arma::mat& Y)
-	: ManifoldOptimProblem(true, true), m_Y(Y)
+	: ManifoldOptimProblem(), m_Y(Y)
 	{
 	}
 
@@ -22,31 +22,31 @@ public:
 
 	double objFun(const arma::vec& x) const
 	{
-    size_t n = m_Y.n_rows;
-    size_t p = m_Y.n_cols;
+		size_t n = m_Y.n_rows;
+		size_t p = m_Y.n_cols;
 
-    arma::vec mu(p);
-    arma::mat Sigma(p,p);
-    tx(mu, Sigma, x);
+		arma::vec mu(p);
+		arma::mat Sigma(p,p);
+		tx(mu, Sigma, x);
 
-    double ll = -0.5 * n * p * log(2*arma::datum::pi);
-    ll -= 0.5 * n * arma::log_det(Sigma).real();
-    for (size_t i = 0; i < n; i++) {
-      arma::vec q_i = trans(m_Y.row(i)) - mu;
-      ll -= 0.5 * arma::dot(q_i, arma::solve(Sigma, q_i));
-    }
+		double ll = -0.5 * n * p * log(2*arma::datum::pi);
+		ll -= 0.5 * n * arma::log_det(Sigma).real();
+		for (size_t i = 0; i < n; i++) {
+			arma::vec q_i = trans(m_Y.row(i)) - mu;
+			ll -= 0.5 * arma::dot(q_i, arma::solve(Sigma, q_i));
+		}
 		return -ll;
 	}
 
-  void tx(arma::vec& o_mu, arma::mat& o_Sigma, const arma::vec& x) const
-  {
-    size_t n = m_Y.n_rows;
-    size_t p = m_Y.n_cols;
+	void tx(arma::vec& o_mu, arma::mat& o_Sigma, const arma::vec& x) const
+	{
+		size_t n = m_Y.n_rows;
+		size_t p = m_Y.n_cols;
 
-    o_mu = x(arma::span(0, p-1));
-    o_Sigma = x(arma::span(p, p*(p+1)-1));
-    o_Sigma.reshape(p, p);
-  }
+		o_mu = x(arma::span(0, p-1));
+		o_Sigma = x(arma::span(p, p*(p+1)-1));
+		o_Sigma.reshape(p, p);
+	}
 
 	const arma::mat& GetY() const
 	{
