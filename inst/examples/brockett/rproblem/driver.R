@@ -50,3 +50,4 @@ eig <- eigen(B)
 X.star <- eig$vectors[,seq(n,n-p+1)]
 f(res$xopt)
 f(as.numeric(X.star))
+

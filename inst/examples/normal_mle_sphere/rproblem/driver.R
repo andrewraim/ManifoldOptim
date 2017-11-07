@@ -60,3 +60,4 @@ res <- manifold.optim(prob, mani.defn, method = "LRBFGS",
 	deriv.params = deriv.params, x0 = x0)
 print(res)
 print(tx(res$xopt))
+

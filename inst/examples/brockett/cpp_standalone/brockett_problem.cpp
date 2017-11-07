@@ -8,7 +8,7 @@ class BrockettProblem : public ManifoldOptimProblem
 {
 public:
 	BrockettProblem(const arma::mat& B, const arma::mat& D)
-	: ManifoldOptimProblem(false,false), m_B(B), m_D(D)
+	: ManifoldOptimProblem(), m_B(B), m_D(D)
 	{
 	}
 
@@ -21,11 +21,16 @@ public:
 		return arma::trace(X.t() * m_B * X * m_D);
 	}
 
-	arma::mat gradFun(const arma::vec& x) const
+	arma::vec gradFun(const arma::vec& x) const
 	{
 		arma::mat X;
 		tx(X, x);
-		return 2 * m_B * X * m_D;
+		return reshape(2 * m_B * X * m_D, x.n_elem, 1);
+	}
+
+	arma::vec hessEtaFun(const arma::vec& x, const arma::vec& eta) const
+	{
+		return ManifoldOptimProblem::hessEtaFun(x, eta);
 	}
 
 	void tx(arma::mat& X, const arma::vec& x) const
@@ -54,8 +59,8 @@ RCPP_MODULE(Brockett_module) {
 	.constructor<arma::mat,arma::mat>()
 	.method("objFun", &BrockettProblem::objFun)
 	.method("gradFun", &BrockettProblem::gradFun)
+	.method("hessEtaFun", &BrockettProblem::hessEtaFun)
 	.method("GetB", &BrockettProblem::GetB)
 	.method("GetD", &BrockettProblem::GetD)
 	;
 }
-

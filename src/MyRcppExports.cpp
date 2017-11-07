@@ -26,7 +26,6 @@ BEGIN_RCPP
 	Rcpp::traits::input_parameter<const arma::vec&>::type initX(sexp_initX);
 	Rcpp::traits::input_parameter<const arma::mat&>::type initH(sexp_initH);
 
-	//std::string rtypename("Problem");
 	std::string rtypename("ManifoldOptimProblem");
 	Rcpp::S4 s4obj(sexp_prob);
 	Rcpp::Environment env(s4obj);

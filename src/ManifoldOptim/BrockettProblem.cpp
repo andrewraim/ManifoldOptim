@@ -14,21 +14,22 @@ public:
 
 	virtual ~BrockettProblem() { }
 
-	virtual double objFun(const arma::vec& x) const
+	double objFun(const arma::vec& x) const
 	{
 		arma::mat X;
 		tx(X, x);
 		return arma::trace(X.t() * m_B * X * m_D);
 	}
 
-	virtual arma::vec gradFun(const arma::vec& x) const
+	arma::vec gradFun(const arma::vec& x) const
 	{
 		arma::mat X;
 		tx(X, x);
 		return reshape(2 * m_B * X * m_D, x.n_elem, 1);
 	}
 
-	virtual arma::vec hessEtaFun(const arma::vec& x, const arma::vec& eta) const
+	// Only need to declare this if we want to expose to R via Module
+	arma::vec hessEtaFun(const arma::vec& x, const arma::vec& eta) const
 	{
 		return ManifoldOptimProblem::hessEtaFun(x, eta);
 	}

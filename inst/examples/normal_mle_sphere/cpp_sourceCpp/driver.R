@@ -38,6 +38,18 @@ public:
 		return -ll;
 	}
 
+	// Only need to declare this if we want to expose to R via Module
+	virtual arma::vec gradFun(const arma::vec& x) const
+	{
+		return ManifoldOptimProblem::gradFun(x);
+	}
+
+	// Only need to declare this if we want to expose to R via Module
+	virtual arma::vec hessEtaFun(const arma::vec& x, const arma::vec& eta) const
+	{
+		return ManifoldOptimProblem::hessEtaFun(x, eta);
+	}
+
 	void tx(arma::vec& o_mu, arma::mat& o_Sigma, const arma::vec& x) const
 	{
 		size_t n = m_Y.n_rows;
@@ -61,6 +73,8 @@ RCPP_MODULE(NormalMLE_module) {
 	class_<NormalMLEProblem>("NormalMLEProblem")
 	.constructor<arma::mat>()
 	.method("objFun", &NormalMLEProblem::objFun)
+	.method("gradFun", &NormalMLEProblem::gradFun)
+	.method("hessEtaFun", &NormalMLEProblem::hessEtaFun)
 	.method("GetY", &NormalMLEProblem::GetY)
 	;
 }
@@ -90,9 +104,11 @@ mu0 <- diag(1, p)[,1]
 Sigma0 <- diag(1, p)
 x0 <- c(mu0, as.numeric(Sigma0))
 
-# Test the obj and grad fn
+# Test the obj, grad, and Hess fn
+eta <- diag(1, p^2 + p, 1)
 prob$objFun(x0)
-# head(prob$gradFun(x0))
+head(prob$gradFun(x0))
+head(prob$hessEtaFun(x0, eta))
 
 mani.defn <- get.product.defn(get.sphere.defn(p), get.spd.defn(p))
 mani.params <- get.manifold.params(IsCheckParams = TRUE)

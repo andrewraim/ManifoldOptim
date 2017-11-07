@@ -39,7 +39,7 @@ public:
 	{
 		arma::mat X;
 		tx(X, x);
-		return 2 * m_B * X * m_D;
+		return reshape(2 * m_B * X * m_D, x.n_elem, 1);
 	}
 
 	arma::vec hessEtaFun(const arma::vec& x, const arma::vec& eta) const
@@ -84,8 +84,10 @@ prob <- new(BrockettProblem, B, D)
 
 X0 <- orthonorm(matrix(rnorm(n*p), nrow=n, ncol=p))
 x0 <- as.numeric(X0)
-prob$objFun(X0)			# Test the obj fn
-head(prob$gradFun(X0))	# Test the grad fn
+eta <- diag(1, n*p, 1)
+prob$objFun(x0)						# Test the obj fn
+head(tx(prob$gradFun(x0)))			# Test the grad fn
+head(prob$hessEtaFun(x0, eta))		# Test the Hess fn (very slow with numerical deriv)
 
 # ----- Run manifold.optim -----
 mani.params <- get.manifold.params(IsCheckParams = TRUE)
