@@ -10,11 +10,11 @@ Rcpp::sourceCpp(code = '
 
 using namespace Rcpp;  // This is needed for RCPP_MODULE
 
-class NormalMLEProblem : public VectorManifoldOptimProblem
+class NormalMLEProblem : public ManifoldOptimProblem
 {
 public:
 	NormalMLEProblem(const arma::mat& Y)
-	: VectorManifoldOptimProblem(true, true), m_Y(Y)
+	: ManifoldOptimProblem(true, true), m_Y(Y)
 	{
 	}
 

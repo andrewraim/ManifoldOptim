@@ -6,14 +6,11 @@
 #include "Problem.h"
 #include "Util.h"
 #include "ManifoldOptimProblem.h"
-#include "VectorManifoldOptimProblem.h"
-#include "MatrixManifoldOptimProblem.h"
 
 class ProblemAdapter : public Problem
 {
 public:
-	ProblemAdapter(VectorManifoldOptimProblem* up);
-	ProblemAdapter(MatrixManifoldOptimProblem* up);
+	ProblemAdapter(ManifoldOptimProblem* up);
 	virtual ~ProblemAdapter();
 
 	double f(Variable* x) const;
@@ -28,9 +25,7 @@ private:
 	void NumericalEucGrad(Variable* x, Vector* egf) const;
 	void NumericalEucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
 
-	mutable VectorManifoldOptimProblem* m_upVec;
-	mutable MatrixManifoldOptimProblem* m_upMat;
-	bool m_useMatrix;
+	mutable ManifoldOptimProblem* m_up;
 	double m_EpsNumericalGrad;
 	double m_EpsNumericalHessEta;
 };

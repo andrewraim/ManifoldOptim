@@ -1,26 +1,30 @@
 #include <RcppArmadillo.h>
-#include "MatrixManifoldOptimProblem.h"
+#include "ManifoldOptimProblem.h"
 #include "ManifoldOptimException.h"
 
 using namespace Rcpp;  // This is needed for RCPP_MODULE
 
-class BrockettProblem : public MatrixManifoldOptimProblem
+class BrockettProblem : public ManifoldOptimProblem
 {
 public:
 	BrockettProblem(const arma::mat& B, const arma::mat& D)
-	: MatrixManifoldOptimProblem(false, true), m_B(B), m_D(D)
+	: ManifoldOptimProblem(false, true), m_B(B), m_D(D)
 	{
 	}
 
 	virtual ~BrockettProblem() { }
 
-	virtual double objFun(const arma::mat& X) const
+	virtual double objFun(const arma::vec& x) const
 	{
+		arma::mat X;
+		tx(X, x);
 		return arma::trace(X.t() * m_B * X * m_D);
 	}
 
-	virtual arma::mat gradFun(const arma::mat& X) const
+	virtual arma::mat gradFun(const arma::vec& x) const
 	{
+		arma::mat X;
+		tx(X, x);
 		return 2 * m_B * X * m_D;
 	}
 
@@ -29,6 +33,12 @@ public:
 		throw ManifoldOptimException("This function is not implemented");
 	}
 	
+	void tx(arma::mat& X, const arma::vec& x) const
+	{
+		X = x;
+		X.reshape(m_B.n_rows, m_D.n_rows);
+	}
+
 	const arma::mat& GetB() const
 	{
 		return m_B;
@@ -51,7 +61,7 @@ RCPP_MODULE(Brockett_module) {
 	.method("gradFun", &BrockettProblem::gradFun)
 	.method("GetB", &BrockettProblem::GetB)
 	.method("GetD", &BrockettProblem::GetD)
-	//.method("EucHessianEta", &BrockettProblem::EucHessianEta)
+	.method("hessEtaFun", &BrockettProblem::hessEtaFun)
 	;
 }
 

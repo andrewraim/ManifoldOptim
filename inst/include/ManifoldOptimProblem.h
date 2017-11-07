@@ -5,6 +5,7 @@
 #include <cstring>
 #include <assert.h>
 #include <iostream>
+#include "ManifoldOptimException.h"
 
 class ManifoldOptimProblem
 {
@@ -17,6 +18,18 @@ public:
 	virtual ~ManifoldOptimProblem() {};
 	bool UseNumericalGrad() const { return m_useNumericalGrad; }
 	bool UseNumericalHessEta() const { return m_useNumericalHessEta; }
+
+	virtual double objFun(const arma::vec& x) const = 0;
+
+	virtual arma::mat gradFun(const arma::vec& x) const
+	{
+		throw ManifoldOptimException("gradFun is not implemented");
+	}
+
+	virtual arma::vec hessEtaFun(const arma::vec& x, const arma::vec& eta) const
+	{
+		throw ManifoldOptimException("hessEtaFun is not implemented");
+	}
 
 protected:
 	bool m_useNumericalGrad;

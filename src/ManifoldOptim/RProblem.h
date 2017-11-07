@@ -2,7 +2,7 @@
 #define R_PROBLEM_H
 
 #include <RcppArmadillo.h>
-#include "VectorManifoldOptimProblem.h"
+#include "ManifoldOptimProblem.h"
 #include <cstring>
 #include <def.h>
 #include <assert.h>
@@ -10,7 +10,7 @@
 
 using namespace Rcpp;
 
-class RProblem : public VectorManifoldOptimProblem
+class RProblem : public ManifoldOptimProblem
 {
 
 public:

@@ -6,21 +6,21 @@
 // This function informs the R user that they can't access gradFun from there.
 // Is this better than asking for the user to set up numDeriv themselves?
 RProblem::RProblem(const Rcpp::Function& objFun)
-: VectorManifoldOptimProblem(true, true), m_objFun(objFun), 
+: ManifoldOptimProblem(true, true), m_objFun(objFun), 
   m_gradFun(Environment::namespace_env("ManifoldOptim")["default.grad"]),
   m_hessEtaFun(Environment::namespace_env("ManifoldOptim")["default.hessEta"])
 {
 }
 
 RProblem::RProblem(const Rcpp::Function& objFun, const Rcpp::Function& gradFun)
-: VectorManifoldOptimProblem(false, true), m_objFun(objFun), m_gradFun(gradFun),
+: ManifoldOptimProblem(false, true), m_objFun(objFun), m_gradFun(gradFun),
   m_hessEtaFun(Environment::namespace_env("ManifoldOptim")["default.hessEta"])
 {
 }
 
 RProblem::RProblem(const Rcpp::Function& objFun, const Rcpp::Function& gradFun,
 	const Rcpp::Function& hessEtaFun)
-: VectorManifoldOptimProblem(false, false), m_objFun(objFun), m_gradFun(gradFun),
+: ManifoldOptimProblem(false, false), m_objFun(objFun), m_gradFun(gradFun),
   m_hessEtaFun(hessEtaFun)
 {
 }

@@ -101,10 +101,10 @@ NULL
 #' }
 #' 
 #' \item{\code{src/ManifoldOptim/ProblemAdapter.h}:}{
-#' Defines the \code{ProblemAdapter} class, which takes either a 
-#' \code{VectorManifoldOptimProblem} or \code{MatrixManifoldOptimProblem},
-#' which are both defined in the ManifoldOptim API, and plugs it into the
-#' ROPTLIB API as an ROPTLIB \code{Problem} subclass.
+#' Defines the \code{ProblemAdapter} class, which takes a
+#' \code{ManifoldOptimProblem}, which is defined in the ManifoldOptim
+#' API, and plugs it into the ROPTLIB API as an ROPTLIB \code{Problem}
+#' subclass.
 #' }
 #' 
 #' \item{\code{src/ManifoldOptim/RProblem.h}:}{
@@ -142,21 +142,10 @@ NULL
 #' }
 #' 
 #' \item{\code{inst/include/ManifoldOptimProblem.h}:}{
-#' Defines \code{ManifoldOptimProblem}, which is a base class for
-#' \code{VectorManifoldOptimProblem} and \code{MatrixManifoldOptimProblem}.
-#' }
-#' 
-#' \item{\code{inst/include/MatrixManifoldOptimProblem.h}:}{
-#' Defines the class \code{MatrixManifoldOptimProblem}. This is similar to
-#' \code{VectorManifoldOptimProblem}, except that it assumes the optimization
-#' variable is a single matrix. This saves the user a few lines of code
-#' needed to reshape the variable into a usable form.
-#' }
-#' 
-#' \item{\code{inst/include/VectorManifoldOptimProblem.h}:}{
-#' Defines the class \code{VectorManifoldOptimProblem}. Users of the
-#' ManifoldOptim API can use this to define an optimization problem
-#' with Armadillo, which can be instantiated and solved through R.
+#' Defines \code{ManifoldOptimProblem}, which is the base class
+#' for all optimization problems in the ManifoldOptim API. This class
+#' facilitates writing problems with Armadillo, which can be
+#' instantiated and manipulated in R, and solved through ROPTLIB.
 #' This class assumes only that the optimization variable is a
 #' one-dimensional vector; the user must reshape it into the appropriate
 #' form (e.g. a matrix or list of matrices) when evaluating the objective,

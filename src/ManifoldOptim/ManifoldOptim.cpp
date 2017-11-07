@@ -38,14 +38,9 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 	// with the right type of ManifoldOptimProblem (matrix or vector
 	// valued) ...
 	ProblemAdapter* probAdapter;
-	VectorManifoldOptimProblem* vPtr =
-		dynamic_cast<VectorManifoldOptimProblem*>(&prob);
-	MatrixManifoldOptimProblem* mPtr =
-		dynamic_cast<MatrixManifoldOptimProblem*>(&prob);
-	if (vPtr) {
-		probAdapter = new ProblemAdapter(vPtr);
-	} else if (mPtr) {
-		probAdapter = new ProblemAdapter(mPtr);
+	ManifoldOptimProblem* probPtr = dynamic_cast<ManifoldOptimProblem*>(&prob);
+	if (probPtr) {
+		probAdapter = new ProblemAdapter(probPtr);
 	} else {
 		stop("Type of ManifoldOptimProblem could not be determined");
 	}

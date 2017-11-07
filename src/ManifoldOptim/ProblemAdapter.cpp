@@ -1,33 +1,20 @@
 #include "ProblemAdapter.h"
 
-ProblemAdapter::ProblemAdapter(VectorManifoldOptimProblem* up)
-: m_upVec(up), m_upMat(NULL), m_useMatrix(false)
+ProblemAdapter::ProblemAdapter(ManifoldOptimProblem* up)
+: m_up(up)
 {
 }
- 
-ProblemAdapter::ProblemAdapter(MatrixManifoldOptimProblem* up)
-: m_upVec(NULL), m_upMat(up), m_useMatrix(true)
-{
-} 
 
 ProblemAdapter::~ProblemAdapter(){}
 
 bool ProblemAdapter::UseNumericalGrad() const
 {
-	if (m_useMatrix) {
-		return m_upMat->UseNumericalGrad();
-	} else {
-		return m_upVec->UseNumericalGrad();
-	}
+	return m_up->UseNumericalGrad();
 }
 
 bool ProblemAdapter::UseNumericalHessEta() const
 {
-	if (m_useMatrix) {
-		return m_upMat->UseNumericalHessEta();
-	} else {
-		return m_upVec->UseNumericalHessEta();
-	}
+	return m_up->UseNumericalHessEta();
 }
 
 void ProblemAdapter::SetEpsNumericalGrad(double eps)
@@ -50,56 +37,30 @@ void ProblemAdapter::SetEpsNumericalHessEta(double eps)
 
 double ProblemAdapter::f(Variable* x) const
 {
-	if (m_useMatrix) {
-		const arma::mat& X = ToArmaMat(x);
-		return m_upMat->objFun(X);
-	} else {
-		const arma::vec& X = ToArmaVec(x);
-		return m_upVec->objFun(X);
-	}
+	const arma::vec& X = ToArmaVec(x);
+	return m_up->objFun(X);
 }
 
 void ProblemAdapter::EucGrad(Variable* x, Vector* egf) const
 {
-	if (m_useMatrix) {
-		if (m_upMat->UseNumericalGrad()) {
-			NumericalEucGrad(x, egf);
-		} else {
-			arma::mat X = ToArmaMat(x);
-			const arma::mat& G = m_upMat->gradFun(X);
-			CopyFrom(egf, G);
-		}
+	if (m_up->UseNumericalGrad()) {
+		NumericalEucGrad(x, egf);
 	} else {
-		if (m_upVec->UseNumericalGrad()) {
-			NumericalEucGrad(x, egf);
-		} else {
-			arma::vec X = ToArmaVec(x);
-			const arma::mat& G = m_upVec->gradFun(X);
-			CopyFrom(egf, G);
-		}
+		arma::vec X = ToArmaVec(x);
+		const arma::mat& G = m_up->gradFun(X);
+		CopyFrom(egf, G);
 	}
 }
 
 void ProblemAdapter::EucHessianEta(Variable* x, Vector* etax, Vector* exix) const
 {
-	if (m_useMatrix) {
-		if (m_upMat->UseNumericalHessEta()) {
-			NumericalEucHessianEta(x, etax, exix);
-		} else {
-			arma::mat X = ToArmaMat(x);
-			arma::vec eta = ToArmaVec(etax);
-			const arma::vec& hessEta = m_upMat->hessEtaFun(X, eta);
-			CopyFrom(exix, hessEta);
-		}
+	if (m_up->UseNumericalHessEta()) {
+		NumericalEucHessianEta(x, etax, exix);
 	} else {
-		if (m_upVec->UseNumericalHessEta()) {
-			NumericalEucHessianEta(x, etax, exix);
-		} else {
-			arma::vec X = ToArmaVec(x);
-			arma::vec eta = ToArmaVec(etax);
-			const arma::vec& hessEta = m_upVec->hessEtaFun(X, eta);
-			CopyFrom(exix, hessEta);
-		}
+		arma::vec X = ToArmaVec(x);
+		arma::vec eta = ToArmaVec(etax);
+		const arma::vec& hessEta = m_up->hessEtaFun(X, eta);
+		CopyFrom(exix, hessEta);
 	}
 }
 

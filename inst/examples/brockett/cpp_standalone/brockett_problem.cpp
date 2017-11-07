@@ -4,24 +4,34 @@
 
 using namespace Rcpp;  // This is needed for RCPP_MODULE
 
-class BrockettProblem : public MatrixManifoldOptimProblem
+class BrockettProblem : public ManifoldOptimProblem
 {
 public:
 	BrockettProblem(const arma::mat& B, const arma::mat& D)
-	: MatrixManifoldOptimProblem(false,false), m_B(B), m_D(D)
+	: ManifoldOptimProblem(false,false), m_B(B), m_D(D)
 	{
 	}
 
 	virtual ~BrockettProblem() { }
 
-	double objFun(const arma::mat& X) const
+	double objFun(const arma::vec& x) const
 	{
+		arma::mat X;
+		tx(X, x);
 		return arma::trace(X.t() * m_B * X * m_D);
 	}
 
-	arma::mat gradFun(const arma::mat& X) const
+	arma::mat gradFun(const arma::vec& x) const
 	{
+		arma::mat X;
+		tx(X, x);
 		return 2 * m_B * X * m_D;
+	}
+
+	void tx(arma::mat& X, const arma::vec& x) const
+	{
+		X = x;
+		X.reshape(m_B.n_rows, m_D.n_rows);
 	}
 
 	const arma::mat& GetB() const
