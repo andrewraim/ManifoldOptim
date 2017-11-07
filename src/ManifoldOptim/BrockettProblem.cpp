@@ -8,7 +8,7 @@ class BrockettProblem : public ManifoldOptimProblem
 {
 public:
 	BrockettProblem(const arma::mat& B, const arma::mat& D)
-	: ManifoldOptimProblem(false, true), m_B(B), m_D(D)
+	: ManifoldOptimProblem(), m_B(B), m_D(D)
 	{
 	}
 
@@ -21,18 +21,18 @@ public:
 		return arma::trace(X.t() * m_B * X * m_D);
 	}
 
-	virtual arma::mat gradFun(const arma::vec& x) const
+	virtual arma::vec gradFun(const arma::vec& x) const
 	{
 		arma::mat X;
 		tx(X, x);
-		return 2 * m_B * X * m_D;
+		return reshape(2 * m_B * X * m_D, x.n_elem, 1);
 	}
 
-	virtual arma::vec hessEtaFun(const arma::mat& X, const arma::vec& eta) const
+	virtual arma::vec hessEtaFun(const arma::vec& x, const arma::vec& eta) const
 	{
-		throw ManifoldOptimException("This function is not implemented");
+		return ManifoldOptimProblem::hessEtaFun(x, eta);
 	}
-	
+
 	void tx(arma::mat& X, const arma::vec& x) const
 	{
 		X = x;

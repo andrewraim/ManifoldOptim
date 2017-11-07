@@ -16,18 +16,11 @@ public:
 	double f(Variable* x) const;
 	void EucGrad(Variable* x, Vector* egf) const;
 	void EucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
-	bool UseNumericalGrad() const;
-	bool UseNumericalHessEta() const;
-	void SetEpsNumericalGrad(double eps);
-	void SetEpsNumericalHessEta(double eps);
+	bool GetUsedHessian() const { return m_usedHessian; };
 
 private:
-	void NumericalEucGrad(Variable* x, Vector* egf) const;
-	void NumericalEucHessianEta(Variable *x, Vector *etax, Vector *exix) const;
-
 	mutable ManifoldOptimProblem* m_up;
-	double m_EpsNumericalGrad;
-	double m_EpsNumericalHessEta;
+	mutable bool m_usedHessian;
 };
 
 #endif

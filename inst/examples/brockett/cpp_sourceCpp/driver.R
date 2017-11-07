@@ -22,7 +22,7 @@ class BrockettProblem : public ManifoldOptimProblem
 {
 public:
 	BrockettProblem(const arma::mat& B, const arma::mat& D)
-	: ManifoldOptimProblem(false, false), m_B(B), m_D(D)
+	: ManifoldOptimProblem(), m_B(B), m_D(D)
 	{
 	}
 
@@ -35,7 +35,7 @@ public:
 		return arma::trace(X.t() * m_B * X * m_D);
 	}
 
-	arma::mat gradFun(const arma::vec& x) const
+	arma::vec gradFun(const arma::vec& x) const
 	{
 		arma::mat X;
 		tx(X, x);

@@ -20,13 +20,14 @@ public:
 		const Rcpp::Function& hessEtaFun);
 
 	double objFun(const arma::vec& X) const;
-	arma::mat gradFun(const arma::vec& X) const;
+	arma::vec gradFun(const arma::vec& X) const;
 	arma::vec hessEtaFun(const arma::vec& X, const arma::vec& eta) const;
 
 private:
 	Rcpp::Function m_objFun;
 	Rcpp::Function m_gradFun;
 	Rcpp::Function m_hessEtaFun;
+	Rcpp::Function m_defaultFun;
 };
 
 #endif

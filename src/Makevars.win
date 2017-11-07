@@ -127,6 +127,7 @@ SOURCES=Others/Spline.cpp \
   ManifoldOptim/ManifoldFactory.cpp \
   ManifoldOptim/Util.cpp \
   ManifoldOptim/ManifoldOptim.cpp \
+  ManifoldOptim/ManifoldOptimProblem.cpp \
   ManifoldOptim/ManifoldOptimModule.cpp \
   ManifoldOptim/VariableFactory.cpp \
   ManifoldOptim/BrockettProblem.cpp \

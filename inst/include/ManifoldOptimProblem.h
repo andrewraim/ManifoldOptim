@@ -11,29 +11,23 @@ class ManifoldOptimProblem
 {
 
 public:
-	ManifoldOptimProblem(bool useNumericalGrad, bool useNumericalHessEta)
-	: m_useNumericalGrad(useNumericalGrad), m_useNumericalHessEta(useNumericalHessEta)
+	ManifoldOptimProblem()
+	: m_epsNumericalGrad(1e-6), m_epsNumericalHessEta(1e-4), m_usedNumericalHessian(false)
 	{
 	}
 	virtual ~ManifoldOptimProblem() {};
-	bool UseNumericalGrad() const { return m_useNumericalGrad; }
-	bool UseNumericalHessEta() const { return m_useNumericalHessEta; }
+	void SetEpsNumericalGrad(double eps);
+	void SetEpsNumericalHessEta(double eps);
+	bool GetUsedNumericalHessian() const { return m_usedNumericalHessian; };
 
 	virtual double objFun(const arma::vec& x) const = 0;
-
-	virtual arma::mat gradFun(const arma::vec& x) const
-	{
-		throw ManifoldOptimException("gradFun is not implemented");
-	}
-
-	virtual arma::vec hessEtaFun(const arma::vec& x, const arma::vec& eta) const
-	{
-		throw ManifoldOptimException("hessEtaFun is not implemented");
-	}
+	virtual arma::vec gradFun(const arma::vec& x) const;
+	virtual arma::vec hessEtaFun(const arma::vec& x, const arma::vec& eta) const;
 
 protected:
-	bool m_useNumericalGrad;
-	bool m_useNumericalHessEta;
+	double m_epsNumericalGrad;
+	double m_epsNumericalHessEta;
+	mutable bool m_usedNumericalHessian;
 };
 
 #endif

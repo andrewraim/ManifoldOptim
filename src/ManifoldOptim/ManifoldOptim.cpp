@@ -34,9 +34,6 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 	*/
 
 	// Set up the problem
-	// There has to be a better way to set up ProblemAdapter
-	// with the right type of ManifoldOptimProblem (matrix or vector
-	// valued) ...
 	ProblemAdapter* probAdapter;
 	ManifoldOptimProblem* probPtr = dynamic_cast<ManifoldOptimProblem*>(&prob);
 	if (probPtr) {
@@ -50,8 +47,8 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 	// Set "epsilon" for numerical differentiation
 	double epsNumericalGrad = Rcpp::as<double>(derivParams["EpsNumericalGrad"]);
 	double epsNumericalHessEta = Rcpp::as<double>(derivParams["EpsNumericalHessEta"]);
-	probAdapter->SetEpsNumericalGrad(epsNumericalGrad);
-	probAdapter->SetEpsNumericalHessEta(epsNumericalHessEta);
+	prob.SetEpsNumericalGrad(epsNumericalGrad);
+	prob.SetEpsNumericalHessEta(epsNumericalHessEta);
 
 	// Set up the solver
 	PARAMSMAP solver_params;
@@ -102,10 +99,13 @@ Rcpp::List ManifoldOptim(const arma::vec& initX, const arma::mat& initH,
 		timeSeries[i] = solver->GettimeSeries()[i];
 	}
 
+	// ProblemAdapter keeps track of whether Hessian function was called by solver...
+	// TBD: What is a nice way to tell if a numerical Hessian was used?
 	Rcpp::String message;
-	if (probAdapter->GetUseHess() && probAdapter->UseNumericalHessEta()) {
-		message = "Solver used a Hessian which was computed by numerical "
-			"differentiation. Consider changing solvers or programming the Hessian.";
+	if (probAdapter->GetUsedHessian() && prob.GetUsedNumericalHessian()) {
+	 	message = "Solver used a Hessian which was computed by numerical "
+	 		"differentiation. Consider changing solvers or programming an "
+	 		"analytical Hessian.";
 	}
 
 	Rcpp::List ret = Rcpp::List::create(Rcpp::Named("xopt", Xopt),

@@ -1,39 +1,11 @@
 #include "ProblemAdapter.h"
 
 ProblemAdapter::ProblemAdapter(ManifoldOptimProblem* up)
-: m_up(up)
+: m_up(up), m_usedHessian(false)
 {
 }
 
 ProblemAdapter::~ProblemAdapter(){}
-
-bool ProblemAdapter::UseNumericalGrad() const
-{
-	return m_up->UseNumericalGrad();
-}
-
-bool ProblemAdapter::UseNumericalHessEta() const
-{
-	return m_up->UseNumericalHessEta();
-}
-
-void ProblemAdapter::SetEpsNumericalGrad(double eps)
-{
-	if (eps <= 0) {
-		throw ManifoldOptimException("In SetEpsNumericalGrad, eps must be positive");
-	}
-  
-	m_EpsNumericalGrad = eps;
-}
-
-void ProblemAdapter::SetEpsNumericalHessEta(double eps)
-{
-	if (eps <= 0) {
-		throw ManifoldOptimException("In SetEpsNumericalHessEta, eps must be positive");
-	}
-
-	m_EpsNumericalHessEta = eps;
-}
 
 double ProblemAdapter::f(Variable* x) const
 {
@@ -43,139 +15,16 @@ double ProblemAdapter::f(Variable* x) const
 
 void ProblemAdapter::EucGrad(Variable* x, Vector* egf) const
 {
-	if (m_up->UseNumericalGrad()) {
-		NumericalEucGrad(x, egf);
-	} else {
-		arma::vec X = ToArmaVec(x);
-		const arma::mat& G = m_up->gradFun(X);
-		CopyFrom(egf, G);
-	}
+	const arma::vec& X = ToArmaVec(x);
+	const arma::mat& G = m_up->gradFun(X);
+	CopyFrom(egf, G);
 }
 
 void ProblemAdapter::EucHessianEta(Variable* x, Vector* etax, Vector* exix) const
 {
-	if (m_up->UseNumericalHessEta()) {
-		NumericalEucHessianEta(x, etax, exix);
-	} else {
-		arma::vec X = ToArmaVec(x);
-		arma::vec eta = ToArmaVec(etax);
-		const arma::vec& hessEta = m_up->hessEtaFun(X, eta);
-		CopyFrom(exix, hessEta);
-	}
+	m_usedHessian = true;
+	const arma::vec& X = ToArmaVec(x);
+	const arma::vec& eta = ToArmaVec(etax);
+	const arma::vec& hessEta = m_up->hessEtaFun(X, eta);
+	CopyFrom(exix, hessEta);
 }
-
-/*
- * Calculate a numerical approximation to the Jacobian (Euclidean Gradient).
- * 
- * Reference:
- * www.maths.lth.se/na/courses/FMN081/FMN081-06/lecture7.pdf
- *
- * function [J]=jacobian(func,x)
- *	 % computes the Jacobian of a function
- *	 n=length(x);
- * fx=feval(func,x);
- * eps=1.e-8; % could be made better
- *		 xperturb=x;
- * for i=1:n
- *				xperturb(i)=xperturb(i)+eps;
- * J(:,i)=(feval(func,xperturb)-fx)/eps;
- * xperturb(i)=x(i);
- * end;
- * 
- * There are better approximations if we are willing to evaluate the objective
- * more times. See for example:
- * http://www.boost.org/doc/libs/1_65_1/libs/multiprecision/doc/html/boost_multiprecision/tut/floats/fp_eg/nd.html
-**/
-void ProblemAdapter::NumericalEucGrad(Variable* x, Vector* egf) const
-{
-	double eps = m_EpsNumericalGrad;
-
-	double fx = f(x);
-	size_t nn = x->Getlength();
-	Variable* x_eps = x->ConstructEmpty();
-
-	const double* x_ptr = x->ObtainReadData();
-	double* x_eps_ptr = x_eps->ObtainWriteEntireData();
-	double* egf_ptr = egf->ObtainWriteEntireData();
-
-	for (size_t i = 0; i < nn; ++i) {
-		x_eps_ptr[i] = x_ptr[i];
-	}
-
-	for (size_t i = 0; i < nn; ++i) {
-		x_eps_ptr[i] += eps;
-		double fp = f(x_eps);
-		egf_ptr[i] = (fp - fx) / eps;
-		x_eps_ptr[i] = x_ptr[i];
-	}
-
-	delete x_eps;
-}
-
-/*
- * Calculate a numerical approximation to the Hessian.
- * 
- * Reference:
- * http://objectmix.com/fortran/730003-how-calculate-hessian-matrix.html
- * 
- * Similarly, as noted in the gradient function, there are better
- * approximation formulas available when we can get to it.
-**/
-void ProblemAdapter::NumericalEucHessianEta(Variable* x, Vector* etax, Vector* exix) const
-{
-	double eps = m_EpsNumericalHessEta;
-	integer nn = x->Getlength();
-	const double* x_ptr = x->ObtainReadData();
-	const double* etax_ptr = etax->ObtainReadData();
-	double* exix_ptr = exix->ObtainWriteEntireData();
-
-	Variable* x_00 = x->ConstructEmpty();
-	Variable* x_01 = x->ConstructEmpty();
-	Variable* x_10 = x->ConstructEmpty();
-	Variable* x_11 = x->ConstructEmpty();
-	double* x_00_ptr = x_00->ObtainWriteEntireData();
-	double* x_01_ptr = x_01->ObtainWriteEntireData();
-	double* x_10_ptr = x_10->ObtainWriteEntireData();
-	double* x_11_ptr = x_11->ObtainWriteEntireData();
-
-	for (size_t i = 0; i < nn; ++i) {
-		x_00_ptr[i] = x_ptr[i];
-		x_01_ptr[i] = x_ptr[i];
-		x_10_ptr[i] = x_ptr[i];
-		x_11_ptr[i] = x_ptr[i];
-	}
-	
-	double fx = f(x);
-	for (size_t i = 0; i < nn; ++i) {
-		exix_ptr[i] = 0;
-
-		for (size_t j = 0; j < nn; ++j) {
-			x_00_ptr[i] -= eps;
-			x_00_ptr[j] -= eps;
-			x_01_ptr[i] -= eps;
-			x_01_ptr[j] += eps;
-			x_10_ptr[i] += eps;
-			x_10_ptr[j] -= eps;
-			x_11_ptr[i] += eps;
-			x_11_ptr[j] += eps;
-			double H_ij = (f(x_11) - f(x_10) - f(x_01) + f(x_00)) / (4*eps*eps);
-			
-			exix_ptr[i] += H_ij * etax_ptr[j];
-
-			x_00_ptr[i] = x_ptr[i];
-			x_00_ptr[j] = x_ptr[j];
-			x_01_ptr[i] = x_ptr[i];
-			x_01_ptr[j] = x_ptr[j];
-			x_10_ptr[i] = x_ptr[i];
-			x_10_ptr[j] = x_ptr[j];
-			x_11_ptr[i] = x_ptr[i];
-			x_11_ptr[j] = x_ptr[j];
-		}
-	}
-
-	delete x_00;
-	delete x_01;
-	delete x_10;
-	delete x_11;
-}
-
