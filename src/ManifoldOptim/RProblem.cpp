@@ -1,10 +1,5 @@
 #include "RProblem.h"
 
-// This constructor uses numerical differentiation rather than a given m_gradFun
-// or _hessEtaFun. For example, if the user attempts to call m_gradFun, it will call
-// out to default.grad in R.
-// This function informs the R user that they can't access gradFun from there.
-// Is this better than asking for the user to set up numDeriv themselves?
 /*
  * The ls Rcpp::Function is used as a default value, indicating that
  * no gradient or Hessian has been set by the user. There's no special reason
@@ -54,3 +49,4 @@ arma::vec RProblem::hessEtaFun(const arma::vec &X, const arma::vec &eta) const
 	}
 	return Rcpp::as<arma::vec>(m_hessEtaFun(X, eta));
 }
+

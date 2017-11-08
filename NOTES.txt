@@ -1,16 +1,7 @@
-*** Wish list ***
-
 FEATURES
 o Custom line search functions are not implemented. We have a bunch of
   commented-out blocks related to this in ManifoldOptim.cpp; these are from
   the original Matlab/MEX code.
-o We could simplify the code a bit if the numerical derivatives were
-  default implementations of gradFun and hessEtaFun, instead of being
-  in ProblemAdapter. A particular ManifoldOptimProblem could then override
-  the default by providing its own implementation. This would also have
-  another advantage - the gradFun and hessEtaFun functions could be called
-  from R, whether or not they used the numerical default, and directly see
-  what ROPTLIB sees.
 
 BUGS
 o If DEBUG is set wrong (e.g. to 4), code crashes
