@@ -21,25 +21,25 @@ namespace ROPTLIB{
 		{
 			if (M1.row != M2.col)
 				OUTSTREAM << "GEMM: the sizes of two matrices do not match!" << std::endl;
-			dgemm_(GLOBAL::T, GLOBAL::T, &M1.col, &M2.row, &M1.row, &alpha, M1.matrix, &M1.inc, M2.matrix, &M2.inc, &beta, result.matrix, &result.inc);
+			dgemm_(GLOBAL::T, GLOBAL::T, &M1.col, &M2.row, &M1.row, &alpha, M1.matrix, &M1.inc, M2.matrix, &M2.inc, &beta, result.matrix, &result.inc FCONE FCONE);
 		}
 		else if (!trans1 && trans2)
 		{
 			if (M1.col != M2.col)
 				OUTSTREAM << "GEMM: the sizes of two matrices do not match!" << std::endl;
-			dgemm_(GLOBAL::N, GLOBAL::T, &M1.row, &M2.row, &M1.col, &alpha, M1.matrix, &M1.inc, M2.matrix, &M2.inc, &beta, result.matrix, &result.inc);
+			dgemm_(GLOBAL::N, GLOBAL::T, &M1.row, &M2.row, &M1.col, &alpha, M1.matrix, &M1.inc, M2.matrix, &M2.inc, &beta, result.matrix, &result.inc FCONE FCONE);
 		}
 		else if (trans1 && !trans2)
 		{
 			if (M1.row != M2.row)
 				OUTSTREAM << "GEMM: the sizes of two matrices do not match!" << std::endl;
-			dgemm_(GLOBAL::T, GLOBAL::N, &M1.col, &M2.col, &M1.row, &alpha, M1.matrix, &M1.inc, M2.matrix, &M2.inc, &beta, result.matrix, &result.inc);
+			dgemm_(GLOBAL::T, GLOBAL::N, &M1.col, &M2.col, &M1.row, &alpha, M1.matrix, &M1.inc, M2.matrix, &M2.inc, &beta, result.matrix, &result.inc FCONE FCONE);
 		}
 		else if (!trans1 && !trans2)
 		{
 			if (M1.col != M2.row)
 				OUTSTREAM << "GEMM: the sizes of two matrices do not match!" << std::endl;
-			dgemm_(GLOBAL::N, GLOBAL::N, &M1.row, &M2.col, &M1.col, &alpha, M1.matrix, &M1.inc, M2.matrix, &M2.inc, &beta, result.matrix, &result.inc);
+			dgemm_(GLOBAL::N, GLOBAL::N, &M1.row, &M2.col, &M1.col, &alpha, M1.matrix, &M1.inc, M2.matrix, &M2.inc, &beta, result.matrix, &result.inc FCONE FCONE);
 		}
 		else
 		{
@@ -288,11 +288,11 @@ namespace ROPTLIB{
 			dcopy_(&N, S.matrix + i * inc, &GLOBAL::IONE, eigenvectors.matrix + i * eigenvectors.inc, &GLOBAL::IONE);
 		integer lwork = -1, info;
 		double lworkopt;
-		dsyev_(GLOBAL::V, UorL, &N, eigenvectors.matrix, &eigenvectors.inc, eigenvalues.matrix, &lworkopt, &lwork, &info);
+		dsyev_(GLOBAL::V, UorL, &N, eigenvectors.matrix, &eigenvectors.inc, eigenvalues.matrix, &lworkopt, &lwork, &info FCONE FCONE);
 		/*allocate the desired memory*/
 		lwork = static_cast<integer> (lworkopt);
 		double *work = new double[lwork];
-		dsyev_(GLOBAL::V, UorL, &N, eigenvectors.matrix, &eigenvectors.inc, eigenvalues.matrix, work, &lwork, &info);
+		dsyev_(GLOBAL::V, UorL, &N, eigenvectors.matrix, &eigenvectors.inc, eigenvalues.matrix, work, &lwork, &info FCONE FCONE);
 		delete[] work;
 
 		/////* eigenvalue decomposition: dsyevr approach, not numerically stable. */

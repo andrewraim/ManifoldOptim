@@ -127,12 +127,18 @@
 // quite large. The CRAN people do not seem to have a good solution for this
 // currently:
 // http://r.789695.n4.nabble.com/compile-c-code-in-an-R-package-without-g-td4725700.html
-
+#define USE_FC_LEN_T
+#include <Rconfig.h>
 #include <R_ext/BLAS.h>
 #include <R_ext/Lapack.h>
 #include <ostream>
 #include <R.h>
 #include <Rcpp/iostream/Rstreambuf.h>
+
+// Support older versions of fortran & R
+#ifndef FCONE
+# define FCONE
+#endif
 
 #define integer int
 #define doublecomplex Rcomplex
