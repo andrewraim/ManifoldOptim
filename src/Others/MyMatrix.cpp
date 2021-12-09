@@ -8,11 +8,11 @@ namespace ROPTLIB{
 		integer IZERO = 0, IONE = 1, ITWO = 2;
 		double DZERO = 0, DONE = 1, DTWO = 2, DNONE = -1;
 		doublecomplex ZZERO = { 0, 0 }, ZONE = { 1, 0 }, ZTWO = { 2, 0 }, ZNONE = { -1, 0 };
-		char *N = const_cast<char *> ("n"), *T = const_cast<char *> ("t");
-		char *L = const_cast<char *> ("l"), *R = const_cast<char *> ("r");
-		char *V = const_cast<char *> ("v"), *C = const_cast<char *> ("c");
-		char *U = const_cast<char *> ("u"), *A = const_cast<char *> ("a");
-		char *S = const_cast<char *> ("s");
+		char *N = const_cast<char *> ("N"), *T = const_cast<char *> ("T");
+		char *L = const_cast<char *> ("L"), *R = const_cast<char *> ("R");
+		char *V = const_cast<char *> ("V"), *C = const_cast<char *> ("C");
+		char *U = const_cast<char *> ("U"), *A = const_cast<char *> ("A");
+		char *S = const_cast<char *> ("S");
 	};
 
 	void Matrix::DGEMM(double alpha, Matrix &M1, bool trans1, Matrix &M2, bool trans2, double beta, Matrix &result)
