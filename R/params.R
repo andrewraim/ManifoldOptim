@@ -35,6 +35,7 @@
 #' An R Interface to the ROPTLIB Library for Riemannian Manifold Optimization."
 #' Journal of Statistical Software, 93(1):1-32.
 #'
+#' @export
 get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
 	Max_Iteration = 1000, IsCheckParams = FALSE, IsCheckGradHess = FALSE, ...) {
 	if (!is.logical(isconvex)) { stop("isconvex must be logical") }
@@ -61,7 +62,7 @@ get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
 #'        print summary message before optimization (TRUE or FALSE)
 #'
 #' @return List containing input arguments for manifold
-#'
+#' @export
 get.manifold.params <- function(IsCheckParams = FALSE) {
 	if (!is.logical(IsCheckParams)) { stop("IsCheckParams must be logical") }
 	structure(
@@ -78,7 +79,7 @@ get.manifold.params <- function(IsCheckParams = FALSE) {
 #'        when computing numerical HessEta
 #'
 #' @return List containing input arguments for numerical differentiation
-#'
+#' @export
 get.deriv.params <- function(EpsNumericalGrad = 1e-6, EpsNumericalHessEta = 1e-4) {
 	if (!is.numeric(EpsNumericalGrad)) { stop("EpsNumericalGrad must be numeric") }
 	if (!is.numeric(EpsNumericalHessEta)) { stop("EpsNumericalHessEta must be numeric") }
@@ -88,4 +89,3 @@ get.deriv.params <- function(EpsNumericalGrad = 1e-6, EpsNumericalHessEta = 1e-4
 		class = c("ManifoldOptim::deriv.params")
 	)
 }
-

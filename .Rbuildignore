@@ -1,0 +1,11 @@
+\.git$
+\.gitignore$
+\.o$
+\.so$
+\.rds$
+doc$
+test$
+^README\.md$
+^ManifoldOptim$
+^.*\.Rproj$
+^\.Rproj\.user$

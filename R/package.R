@@ -1,8 +1,10 @@
-#' @title
-#' Problem definition
+#' @title Problem definition
 #'
 #' @description
 #' Define a problem for ManifoldOptim to solve.
+#'
+#' @useDynLib ManifoldOptim, .registration = TRUE
+#' @importFrom Rcpp evalCpp
 #'
 #' @details
 #' A problem definition contains an objective function \eqn{f} and a gradient

@@ -51,7 +51,6 @@
 #'
 #' @details \code{moptim} is an alias for  \code{manifold.optim}.
 #'
-#' @examples
 #' @example inst/examples/brockett/rproblem/driver-minimal.Rin
 #' @example inst/examples/brockett/cpp_sourceCpp/driver-minimal.Rin
 #'
@@ -74,6 +73,7 @@
 #' Journal of Statistical Software, 93(1):1-32.
 #'
 #' @name manifold.optim
+#' @export
 manifold.optim <- function(prob, mani.defn, method = "LRBFGS", 
 	mani.params = get.manifold.params(), solver.params = get.solver.params(),
 	deriv.params = get.deriv.params(), x0 = NULL, H0 = NULL, has.hhr = FALSE)
@@ -117,5 +117,6 @@ manifold.optim <- function(prob, mani.defn, method = "LRBFGS",
 }
 
 #' @name manifold.optim
+#' @export
 moptim <- manifold.optim
 

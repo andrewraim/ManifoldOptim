@@ -1,4 +1,6 @@
-printf <- function(msg, ...) { cat(sprintf(msg, ...)) }
+printf <- function(msg, ...) {
+	cat(sprintf(msg, ...))
+}
 
 `%notin%` <- Negate(`%in%`)
 
@@ -7,6 +9,7 @@ printf <- function(msg, ...) { cat(sprintf(msg, ...)) }
 #' Print results
 #' @param x A \code{ManifoldOptim} object output by \code{manifold.optim}.
 #' @param ... Not currently used
+#' @export
 print.ManifoldOptim <- function(x, ...)
 {
 	cat("-----", "ManifoldOptim result", "-----\n")
@@ -36,6 +39,7 @@ print.ManifoldOptim <- function(x, ...)
 #' Compute the trace of a square matrix
 #'
 #' @param X A matrix
+#' @export
 Trace <- function(X)
 {	
 	if (!is.matrix(X)) stop("Argument to Trace is not a matrix")
@@ -46,6 +50,7 @@ Trace <- function(X)
 #' Orthonormalize the columns of a matrix
 #'
 #' @param u A matrix
+#' @export
 orthonorm <- function(u) 
 {
 	if (is.null(u)) return(NULL)

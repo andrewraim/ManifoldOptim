@@ -6,8 +6,6 @@
 #'
 #' @return List containing manifold definitions for the product manifold
 #'
-#' @name Product manifold definition
-#'
 #' @examples 
 #' mani.defn1 <- get.product.defn(get.sphere.defn(n=5), get.spd.defn(n=5))
 #' mani.defn2 <- get.product.defn(
@@ -52,6 +50,8 @@
 #'     mani.params = mani.params, solver.params = solver.params, x0 = x0)
 #' }
 #'
+#' @name Product manifold definition
+#' @export
 get.product.defn <- function(...) {
 	x <- list(...)
 	L <- length(x)
@@ -98,8 +98,6 @@ get.product.defn <- function(...) {
 #'
 #' @return List containing input arguments and name field denoting the type of manifold
 #'
-#' @name Manifold definitions
-#'
 #' @references
 #' Wen Huang, P.A. Absil, K.A. Gallivan, Paul Hand (2016a). "ROPTLIB: an
 #' object-oriented C++ library for optimization on Riemannian manifolds."
@@ -112,10 +110,12 @@ get.product.defn <- function(...) {
 #' S. Martin, A. Raim, W. Huang, and K. Adragni (2020). "ManifoldOptim: 
 #' An R Interface to the ROPTLIB Library for Riemannian Manifold Optimization."
 #' Journal of Statistical Software, 93(1):1-32.
+#'
+#' @name Manifold definitions
 NULL
 
-
 #' @name Manifold definitions
+#' @export
 get.stiefel.defn <- function(n, p, numofmani = 1L, ParamSet = 1L) {
 	if (!is.numeric(n)) { stop("n must be a number") }
 	if (!is.numeric(p)) { stop("p must be a number") }
@@ -133,6 +133,7 @@ get.stiefel.defn <- function(n, p, numofmani = 1L, ParamSet = 1L) {
 }
 
 #' @name Manifold definitions
+#' @export
 get.grassmann.defn <- function(n, p, numofmani = 1L, ParamSet = 1L) {
 	if (!is.numeric(n)) { stop("n must be a number") }
 	if (!is.numeric(p)) { stop("p must be a number") }
@@ -150,6 +151,7 @@ get.grassmann.defn <- function(n, p, numofmani = 1L, ParamSet = 1L) {
 }
 
 #' @name Manifold definitions
+#' @export
 get.spd.defn <- function(n, numofmani = 1L, ParamSet = 1L) {
 	if (!is.numeric(n)) { stop("n must be a number") }
 	if (!is.numeric(numofmani)) { stop("numofmani must be a number") }
@@ -166,6 +168,7 @@ get.spd.defn <- function(n, numofmani = 1L, ParamSet = 1L) {
 }
 
 #' @name Manifold definitions
+#' @export
 get.sphere.defn <- function(n, numofmani = 1L, ParamSet = 1L) {
 	if (!is.numeric(n)) { stop("n must be a number") }
 	if (!is.numeric(numofmani)) { stop("numofmani must be a number") }
@@ -199,6 +202,7 @@ get.sphere.defn <- function(n, numofmani = 1L, ParamSet = 1L) {
 #}
 
 #' @name Manifold definitions
+#' @export
 get.euclidean.defn <- function(n, m, numofmani = 1L, ParamSet = 1L) {
 	if (!is.numeric(n)) { stop("n must be a number") }
 	if (!is.numeric(m)) { stop("m must be a number") }
@@ -216,6 +220,7 @@ get.euclidean.defn <- function(n, m, numofmani = 1L, ParamSet = 1L) {
 }
 
 #' @name Manifold definitions
+#' @export
 get.lowrank.defn <- function(n, m, p, numofmani = 1L, ParamSet = 1L) {
 	if (!is.numeric(n)) { stop("n must be a number") }
 	if (!is.numeric(m)) { stop("m must be a number") }
@@ -234,6 +239,7 @@ get.lowrank.defn <- function(n, m, p, numofmani = 1L, ParamSet = 1L) {
 }
 
 #' @name Manifold definitions
+#' @export
 get.orthgroup.defn <- function(n, numofmani = 1L, ParamSet = 1L) {
 	if (!is.numeric(n)) { stop("n must be a number") }
 	if (!is.numeric(numofmani)) { stop("numofmani must be a number") }
