@@ -29,7 +29,7 @@
 #'
 #' Wen Huang, Kyle A. Gallivan, and P.A. Absil (2016b).
 #' Riemannian Manifold Optimization Library.
-#' URL \url{http://www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2016-04-29.pdf}
+#' URL \url{https://www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2016-04-29.pdf}
 #'
 #' S. Martin, A. Raim, W. Huang, and K. Adragni (2020). "ManifoldOptim: 
 #' An R Interface to the ROPTLIB Library for Riemannian Manifold Optimization."
