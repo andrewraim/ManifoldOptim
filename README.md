@@ -25,8 +25,3 @@ R> library(ManifoldOptim)
 Some examples are located in this repository under
 `ManifoldOptim/inst/examples`.
 
-For support, please contact:
-
-- Sean Martin (<smarti1@umbc.edu>), or
-- Andrew Raim (<andrew.raim@gmail.com>)
-

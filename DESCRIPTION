@@ -6,7 +6,8 @@ Version: 1.0.2
 Authors@R: c(person("Kofi P. Adragni", role = c("aut","cph")),
     person("Sean R. Martin", role = c("aut","cre","cph"),
         email = "sean.martin@jhuapl.edu"),
-    person("Andrew M. Raim", role = c("aut","cph")),
+    person("Andrew M. Raim", role = c("aut","cph"),
+        email = "andrew.raim@gmail.com"),
     person("Wen Huang", role = c("aut","cph")))
 Description: An R interface to version 0.3 of the 'ROPTLIB' optimization library
     (see <https://www.math.fsu.edu/~whuang2/> for more information). Optimize
