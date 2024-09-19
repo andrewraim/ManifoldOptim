@@ -7,11 +7,11 @@
 get.deriv.params(EpsNumericalGrad = 1e-06, EpsNumericalHessEta = 1e-04)
 }
 \arguments{
-\item{EpsNumericalGrad}{The "epsilon" used to perturb the objective functon
+\item{EpsNumericalGrad}{The "epsilon" used to perturb the objective function
 when computing numerical gradients}
 
-\item{EpsNumericalHessEta}{The "epsilon" used to perturb the objective functon
-when computing numerical HessEta}
+\item{EpsNumericalHessEta}{The "epsilon" used to perturb the objective
+function when computing numerical \code{HessEta}}
 }
 \value{
 List containing input arguments for numerical differentiation

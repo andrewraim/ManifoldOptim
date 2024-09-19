@@ -2,10 +2,11 @@
 #'
 #' @details
 #' Solver-specific parameters may also be added to the object returned
-#' from \code{get.solver.params}, via standard list manipulation. Interested
+#' from `get.solver.params`, via standard list manipulation. Interested
 #' users should refer to Huang et al (2016b) for available options.
 #'
-#' @param isconvex Indicator for whether the function is convex (TRUE or FALSE)
+#' @param isconvex Indicator for whether the function is convex (`TRUE` or
+#'        `FALSE`)
 #' @param DEBUG Verbosity level in \{0,1,2,3\}. Use 0 for quietest with no
 #'        messages printed. Use 3 for most verbose,
 #' @param Tolerance Tolerance used to assess convergence. See Huang et al
@@ -13,11 +14,11 @@
 #' @param Max_Iteration Maximum iterations to be used by the solver
 #'        (a non-negative integer),
 #' @param IsCheckParams Should solver check inputs and print summary message
-#'        before optimization (TRUE or FALSE),
+#'        before optimization (`TRUE` or `FALSE`),
 #' @param IsCheckGradHess Check correctness of the gradient and Hessian
-#'        functions (TRUE or FALSE).
+#'        functions (`TRUE` or `FALSE`).
 #' @param ... Additional arguments to pass to the solver. These are not
-#'        validated by the \code{get.solver.params} function. Users should 
+#'        validated by the `get.solver.params` function. Users should 
 #'        refer to the C++ library's user manual for available arguments.
 #'
 #' @return List containing input arguments for solver
@@ -59,7 +60,7 @@ get.solver.params <- function(isconvex = FALSE, DEBUG = 0, Tolerance = 1e-4,
 #' Get parameters to initialize manifold
 #'
 #' @param IsCheckParams Should internal manifold object check inputs and
-#'        print summary message before optimization (TRUE or FALSE)
+#'        print summary message before optimization (`TRUE` or `FALSE`)
 #'
 #' @return List containing input arguments for manifold
 #' @export
@@ -73,10 +74,10 @@ get.manifold.params <- function(IsCheckParams = FALSE) {
 
 #' Get parameters to initialize numerical differentiation
 #'
-#' @param EpsNumericalGrad The "epsilon" used to perturb the objective functon
+#' @param EpsNumericalGrad The "epsilon" used to perturb the objective function
 #'        when computing numerical gradients
-#' @param EpsNumericalHessEta The "epsilon" used to perturb the objective functon
-#'        when computing numerical HessEta
+#' @param EpsNumericalHessEta The "epsilon" used to perturb the objective
+#'        function when computing numerical `HessEta`
 #'
 #' @return List containing input arguments for numerical differentiation
 #' @export

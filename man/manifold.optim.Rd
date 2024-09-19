@@ -30,26 +30,12 @@ moptim(
 )
 }
 \arguments{
-\item{prob}{\link{Problem definition}}
+\item{prob}{A \link{Problem definition}}
 
 \item{mani.defn}{Either a \link{Product manifold definition} or one of the
 \link{Manifold definitions}}
 
-\item{method}{Name of optimization method. Currently supported methods are:
-\itemize{
-\item{\code{"LRBFGS"}}: Limited-memory RBFGS
-\item{\code{"LRTRSR1"}}: Limited-memory RTRSR1
-\item{\code{"RBFGS"}}: Riemannian BFGS
-\item{\code{"RBroydenFamily"}}: Riemannian Broyden family
-\item{\code{"RCG"}}: Riemannian conjugate gradients
-\item{\code{"RNewton"}}: Riemannian line-search Newton
-\item{\code{"RSD"}}: Riemannian steepest descent
-\item{\code{"RTRNewton"}}: Riemannian trust-region Newton
-\item{\code{"RTRSD"}}: Riemannian trust-region steepest descent
-\item{\code{"RTRSR1"}}: Riemannian trust-region symmetric rank-one update
-\item{\code{"RWRBFGS"}}: Riemannian BFGS
-}
-See Huang et al (2016a, 2016b) for details.}
+\item{method}{Name of optimization method. See details.}
 
 \item{mani.params}{Arguments to configure the manifold. Construct with
 \link{get.manifold.params}}
@@ -67,29 +53,45 @@ matches the total dimension of the overall problem}
 \item{H0}{Initial value of Hessian. A \eqn{d \times d} matrix, where \eqn{d}
 is the dimension of \code{x0}}
 
-\item{has.hhr}{Indicates whether to apply the idea in Huang et al
-(2015) section 4.1 (TRUE or FALSE)}
+\item{has.hhr}{Indicates whether to apply the idea in Huang et al (2015)
+section 4.1 (\code{TRUE} or \code{FALSE})}
 }
 \value{
-\item{xopt}{Point returned by the solver}
-\item{fval}{Value of the function evaluated at \code{xopt}}
-\item{normgf}{Norm of the final gradient}
-\item{normgfgf0}{Norm of the gradient at final iterate divided by norm of
-  the gradient at initiate iterate}
-\item{iter}{Number of iterations taken by the solver}
-\item{num.obj.eval}{Number of function evaluations}
-\item{num.grad.eval}{Number of gradient evaluations}
-\item{nR}{Number of retraction evaluations}
-\item{nV}{Number of occasions in which vector transport is first computed}
-\item{nVp}{Number of remaining computations of vector transport (excluding count in nV)}
-\item{nH}{Number of actions of Hessian}
-\item{elapsed}{Elapsed time for the solver (in seconds)}
+\item{\code{xopt}}{Point returned by the solver}
+\item{\code{fval}}{Value of the function evaluated at \code{xopt}}
+\item{\code{normgf}}{Norm of the final gradient}
+\item{\code{normgfgf0}}{Norm of the gradient at final iterate divided by norm of
+the gradient at initiate iterate}
+\item{\code{iter}}{Number of iterations taken by the solver}
+\item{\code{num.obj.eval}}{Number of function evaluations}
+\item{\code{num.grad.eval}}{Number of gradient evaluations}
+\item{\code{nR}}{Number of retraction evaluations}
+\item{\code{nV}}{Number of occasions in which vector transport is first computed}
+\item{\code{nVp}}{Number of remaining computations of vector transport (excluding count in nV)}
+\item{\code{nH}}{Number of actions of Hessian}
+\item{\code{elapsed}}{Elapsed time for the solver (in seconds)}
 }
 \description{
 Optimize a function on a manifold.
 }
 \details{
 \code{moptim} is an alias for  \code{manifold.optim}.
+
+Currently supported \code{method} arguments are:
+\itemize{
+\item{\code{"LRBFGS"}}: Limited-memory RBFGS,
+\item{\code{"LRTRSR1"}}: Limited-memory RTRSR1,
+\item{\code{"RBFGS"}}: Riemannian BFGS,
+\item{\code{"RBroydenFamily"}}: Riemannian Broyden family,
+\item{\code{"RCG"}}: Riemannian conjugate gradients,
+\item{\code{"RNewton"}}: Riemannian line-search Newton,
+\item{\code{"RSD"}}: Riemannian steepest descent,
+\item{\code{"RTRNewton"}}: Riemannian trust-region Newton,
+\item{\code{"RTRSD"}}: Riemannian trust-region steepest descent,
+\item{\code{"RTRSR1"}}: Riemannian trust-region symmetric rank-one update,
+\item{\code{"RWRBFGS"}}: Riemannian BFGS.
+}
+See Huang et al (2016a, 2016b) for details.
 }
 \examples{
 \dontrun{
@@ -203,7 +205,7 @@ Wen Huang, K.A. Gallivan, and P.A. Absil (2015). A Broyden Class of
 Quasi-Newton Methods for Riemannian Optimization. SIAM  Journal on
 Optimization, 25(3):1660-1685.
 
-S. Martin, A. Raim, W. Huang, and K. Adragni (2020). "ManifoldOptim: 
+S. Martin, A. Raim, W. Huang, and K. Adragni (2020). "ManifoldOptim:
 An R Interface to the ROPTLIB Library for Riemannian Manifold Optimization."
 Journal of Statistical Software, 93(1):1-32.
 }

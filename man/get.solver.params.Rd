@@ -15,7 +15,8 @@ get.solver.params(
 )
 }
 \arguments{
-\item{isconvex}{Indicator for whether the function is convex (TRUE or FALSE)}
+\item{isconvex}{Indicator for whether the function is convex (\code{TRUE} or
+\code{FALSE})}
 
 \item{DEBUG}{Verbosity level in \{0,1,2,3\}. Use 0 for quietest with no
 messages printed. Use 3 for most verbose,}
@@ -27,13 +28,13 @@ messages printed. Use 3 for most verbose,}
 (a non-negative integer),}
 
 \item{IsCheckParams}{Should solver check inputs and print summary message
-before optimization (TRUE or FALSE),}
+before optimization (\code{TRUE} or \code{FALSE}),}
 
 \item{IsCheckGradHess}{Check correctness of the gradient and Hessian
-functions (TRUE or FALSE).}
+functions (\code{TRUE} or \code{FALSE}).}
 
 \item{...}{Additional arguments to pass to the solver. These are not
-validated by the \code{get.solver.params} function. Users should 
+validated by the \code{get.solver.params} function. Users should
 refer to the C++ library's user manual for available arguments.}
 }
 \value{
@@ -56,7 +57,7 @@ Wen Huang, Kyle A. Gallivan, and P.A. Absil (2016b).
 Riemannian Manifold Optimization Library.
 URL \url{https://www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2016-04-29.pdf}
 
-S. Martin, A. Raim, W. Huang, and K. Adragni (2020). "ManifoldOptim: 
+S. Martin, A. Raim, W. Huang, and K. Adragni (2020). "ManifoldOptim:
 An R Interface to the ROPTLIB Library for Riemannian Manifold Optimization."
 Journal of Statistical Software, 93(1):1-32.
 }

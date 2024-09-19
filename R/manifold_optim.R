@@ -2,54 +2,57 @@
 #'
 #' Optimize a function on a manifold.
 #'
-#' @param prob \link{Problem definition}
-#' @param mani.defn Either a \link{Product manifold definition} or one of the
-#'        \link{Manifold definitions}
-#' @param method Name of optimization method. Currently supported methods are:
-#' \itemize{
-#' \item{\code{"LRBFGS"}}: Limited-memory RBFGS
-#' \item{\code{"LRTRSR1"}}: Limited-memory RTRSR1
-#' \item{\code{"RBFGS"}}: Riemannian BFGS
-#' \item{\code{"RBroydenFamily"}}: Riemannian Broyden family
-#' \item{\code{"RCG"}}: Riemannian conjugate gradients
-#' \item{\code{"RNewton"}}: Riemannian line-search Newton
-#' \item{\code{"RSD"}}: Riemannian steepest descent
-#' \item{\code{"RTRNewton"}}: Riemannian trust-region Newton
-#' \item{\code{"RTRSD"}}: Riemannian trust-region steepest descent
-#' \item{\code{"RTRSR1"}}: Riemannian trust-region symmetric rank-one update
-#' \item{\code{"RWRBFGS"}}: Riemannian BFGS
-#' }
-#' See Huang et al (2016a, 2016b) for details.
+#' @param prob A [Problem definition]
+#' @param mani.defn Either a [Product manifold definition] or one of the
+#'        [Manifold definitions]
+#' @param method Name of optimization method. See details.
 #' @param mani.params Arguments to configure the manifold. Construct with
-#'        \link{get.manifold.params}
+#'        [get.manifold.params]
 #' @param solver.params Arguments to configure the solver. Construct with
-#'        \link{get.solver.params}
+#'        [get.solver.params]
 #' @param deriv.params Arguments to configure numerical differentiation for
 #'        gradient and Hessian, which are used if those functions are not
-#'        specified. Construct with \link{get.deriv.params}
+#'        specified. Construct with [get.deriv.params]
 #' @param x0 Starting point for optimization. A numeric vector whose dimension
 #'        matches the total dimension of the overall problem
 #' @param H0 Initial value of Hessian. A \eqn{d \times d} matrix, where \eqn{d}
-#'        is the dimension of \code{x0}
-#' @param has.hhr Indicates whether to apply the idea in Huang et al
-#'        (2015) section 4.1 (TRUE or FALSE)
+#'        is the dimension of `x0`
+#' @param has.hhr Indicates whether to apply the idea in Huang et al (2015)
+#'        section 4.1 (`TRUE` or `FALSE`)
 #'
 #' @return
-#' \item{xopt}{Point returned by the solver}
-#' \item{fval}{Value of the function evaluated at \code{xopt}}
-#' \item{normgf}{Norm of the final gradient}
-#' \item{normgfgf0}{Norm of the gradient at final iterate divided by norm of
+#' \item{`xopt`}{Point returned by the solver}
+#' \item{`fval`}{Value of the function evaluated at `xopt`}
+#' \item{`normgf`}{Norm of the final gradient}
+#' \item{`normgfgf0`}{Norm of the gradient at final iterate divided by norm of
 #'   the gradient at initiate iterate}
-#' \item{iter}{Number of iterations taken by the solver}
-#' \item{num.obj.eval}{Number of function evaluations}
-#' \item{num.grad.eval}{Number of gradient evaluations}
-#' \item{nR}{Number of retraction evaluations}
-#' \item{nV}{Number of occasions in which vector transport is first computed}
-#' \item{nVp}{Number of remaining computations of vector transport (excluding count in nV)}
-#' \item{nH}{Number of actions of Hessian}
-#' \item{elapsed}{Elapsed time for the solver (in seconds)}
+#' \item{`iter`}{Number of iterations taken by the solver}
+#' \item{`num.obj.eval`}{Number of function evaluations}
+#' \item{`num.grad.eval`}{Number of gradient evaluations}
+#' \item{`nR`}{Number of retraction evaluations}
+#' \item{`nV`}{Number of occasions in which vector transport is first computed}
+#' \item{`nVp`}{Number of remaining computations of vector transport (excluding count in nV)}
+#' \item{`nH`}{Number of actions of Hessian}
+#' \item{`elapsed`}{Elapsed time for the solver (in seconds)}
 #'
-#' @details \code{moptim} is an alias for  \code{manifold.optim}.
+#' @details
+#' `moptim` is an alias for  `manifold.optim`.
+#' 
+#' Currently supported `method` arguments are:
+#' \itemize{
+#' \item{`"LRBFGS"`}: Limited-memory RBFGS,
+#' \item{`"LRTRSR1"`}: Limited-memory RTRSR1,
+#' \item{`"RBFGS"`}: Riemannian BFGS,
+#' \item{`"RBroydenFamily"`}: Riemannian Broyden family,
+#' \item{`"RCG"`}: Riemannian conjugate gradients,
+#' \item{`"RNewton"`}: Riemannian line-search Newton,
+#' \item{`"RSD"`}: Riemannian steepest descent,
+#' \item{`"RTRNewton"`}: Riemannian trust-region Newton,
+#' \item{`"RTRSD"`}: Riemannian trust-region steepest descent,
+#' \item{`"RTRSR1"`}: Riemannian trust-region symmetric rank-one update,
+#' \item{`"RWRBFGS"`}: Riemannian BFGS.
+#' }
+#' See Huang et al (2016a, 2016b) for details.
 #'
 #' @example inst/examples/brockett/rproblem/driver-minimal.Rin
 #' @example inst/examples/brockett/cpp_sourceCpp/driver-minimal.Rin
@@ -78,33 +81,19 @@ manifold.optim <- function(prob, mani.defn, method = "LRBFGS",
 	mani.params = get.manifold.params(), solver.params = get.solver.params(),
 	deriv.params = get.deriv.params(), x0 = NULL, H0 = NULL, has.hhr = FALSE)
 {
-	if (class(mani.params) != "ManifoldOptim::manifold.params") {
-		stop("mani.params argument should be of class ManifoldOptim::manifold.params")
-	}
-	
-	if (class(solver.params) != "ManifoldOptim::solver.params") {
-		stop("solver.params argument should be of class ManifoldOptim::solver.params")
-	}
+	stopifnot("ManifoldOptim::manifold.params" %in% class(mani.params))
+	stopifnot("ManifoldOptim::solver.params" %in% class(solver.params))
+	stopifnot("ManifoldOptim::deriv.params" %in% class(deriv.params))
 
-	if (class(deriv.params) != "ManifoldOptim::deriv.params") {
-		stop("deriv.params argument should be of class ManifoldOptim::deriv.params")
-	}
-
-	if (is.null(x0)) {
-		x0 <- matrix(0, 0, 0)
-	}
-
-	if (is.null(H0)) {
-		H0 <- matrix(0, 0, 0)
-	}
-
+	if (is.null(x0)) { x0 <- matrix(0, 0, 0) }
+	if (is.null(H0)) { H0 <- matrix(0, 0, 0) }
 	if (is.null(solver.params$IsCheckParams)) { solver.params$IsCheckParams = 0 }
 	if (is.null(solver.params$IsCheckGradHess)) { solver.params$IsCheckGradHess = 0 }
 	if (is.null(mani.params$IsCheckParams)) { mani.params$IsCheckParams = 0 }
 
-	if (class(mani.defn) == "ManifoldOptim::manifold.defn") {
+	if ("ManifoldOptim::manifold.defn" %in% class(mani.defn)) {
 		mani.defn.list <- get.product.defn(mani.defn)
-	} else if (class(mani.defn) == "ManifoldOptim::product.manifold.defn") {
+	} else if ("ManifoldOptim::product.manifold.defn" %in% class(mani.defn)) {
 		mani.defn.list <- mani.defn
 	} else {
 		stop("mani.defn is not a valid manifold definition")

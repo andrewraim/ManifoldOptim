@@ -49,18 +49,18 @@ Get definitions for simple manifolds
 The functions define manifolds as follows:
 \itemize{
 \item{\code{get.stiefel.defn}}: Stiefel manifold
-   \eqn{\{X \in R^{n \times p} : X^T X = I\}}
+\eqn{\{X \in R^{n \times p} : X^T X = I\}}
 \item{\code{get.grassmann.defn}}: Grassmann manifold of \eqn{p}-dimensional
-  subspaces in \eqn{R^n}
+subspaces in \eqn{R^n}
 \item{\code{get.spd.defn}}: Manifold of \eqn{n \times n} symmetric positive
-   definite matrices
+definite matrices
 \item{\code{get.sphere.defn}}: Manifold of \eqn{n}-dimensional vectors on
-   the unit sphere
+the unit sphere
 \item{\code{get.euclidean.defn}}: Euclidean \eqn{R^{n \times m}} space
 \item{\code{get.lowrank.defn}}: Low-rank manifold
-   \eqn{\{ X \in R^{n \times m} : \textrm{rank}(X) = p \}}
+\eqn{\{ X \in R^{n \times m} : \textrm{rank}(X) = p \}}
 \item{\code{get.orthgroup.defn}}: Orthonormal group
-   \eqn{\{X \in R^{n \times n} : X^T X = I\}}
+\eqn{\{X \in R^{n \times n} : X^T X = I\}}
 }
 }
 \references{
@@ -72,7 +72,7 @@ Wen Huang, Kyle A. Gallivan, and P.A. Absil (2016b).
 Riemannian Manifold Optimization Library.
 URL \url{https://www.math.fsu.edu/~whuang2/pdf/USER_MANUAL_for_2016-04-29.pdf}
 
-S. Martin, A. Raim, W. Huang, and K. Adragni (2020). "ManifoldOptim: 
+S. Martin, A. Raim, W. Huang, and K. Adragni (2020). "ManifoldOptim:
 An R Interface to the ROPTLIB Library for Riemannian Manifold Optimization."
 Journal of Statistical Software, 93(1):1-32.
 }

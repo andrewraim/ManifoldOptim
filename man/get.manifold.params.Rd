@@ -8,7 +8,7 @@ get.manifold.params(IsCheckParams = FALSE)
 }
 \arguments{
 \item{IsCheckParams}{Should internal manifold object check inputs and
-print summary message before optimization (TRUE or FALSE)}
+print summary message before optimization (\code{TRUE} or \code{FALSE})}
 }
 \value{
 List containing input arguments for manifold

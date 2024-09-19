@@ -2,7 +2,7 @@
 #'
 #' Define a product manifold composed of simpler manifolds
 #'
-#' @param ... One or more simpler \link{Manifold definitions}
+#' @param ... One or more simpler [Manifold definitions]
 #'
 #' @return List containing manifold definitions for the product manifold
 #'
@@ -58,7 +58,7 @@ get.product.defn <- function(...) {
 	if (L == 0) { stop("Must provide at least one simple manifold") }
 	
 	for (i in 1:L) {
-		if (class(x[[i]]) != "ManifoldOptim::manifold.defn") {
+		if ("ManifoldOptim::manifold.defn" %notin% class(x[[i]])) {
 			stop("Each entry of mani.defn argument should be of class ManifoldOptim::manifold.defn")
 		}
 	}
@@ -72,18 +72,18 @@ get.product.defn <- function(...) {
 #'
 #' @details The functions define manifolds as follows:
 #' \itemize{
-#' \item{\code{get.stiefel.defn}}: Stiefel manifold
+#' \item{`get.stiefel.defn`}: Stiefel manifold
 #'    \eqn{\{X \in R^{n \times p} : X^T X = I\}}
-#' \item{\code{get.grassmann.defn}}: Grassmann manifold of \eqn{p}-dimensional
+#' \item{`get.grassmann.defn`}: Grassmann manifold of \eqn{p}-dimensional
 #'   subspaces in \eqn{R^n}
-#' \item{\code{get.spd.defn}}: Manifold of \eqn{n \times n} symmetric positive
+#' \item{`get.spd.defn`}: Manifold of \eqn{n \times n} symmetric positive
 #'    definite matrices
-#' \item{\code{get.sphere.defn}}: Manifold of \eqn{n}-dimensional vectors on
+#' \item{`get.sphere.defn`}: Manifold of \eqn{n}-dimensional vectors on
 #'    the unit sphere
-#' \item{\code{get.euclidean.defn}}: Euclidean \eqn{R^{n \times m}} space
-#' \item{\code{get.lowrank.defn}}: Low-rank manifold
+#' \item{`get.euclidean.defn`}: Euclidean \eqn{R^{n \times m}} space
+#' \item{`get.lowrank.defn`}: Low-rank manifold
 #'    \eqn{\{ X \in R^{n \times m} : \textrm{rank}(X) = p \}}
-#' \item{\code{get.orthgroup.defn}}: Orthonormal group
+#' \item{`get.orthgroup.defn`}: Orthonormal group
 #'    \eqn{\{X \in R^{n \times n} : X^T X = I\}}
 #' }
 #'
@@ -91,7 +91,7 @@ get.product.defn <- function(...) {
 #' @param p Dimension for manifold object (see Details)
 #' @param m Dimension for manifold object (see Details)
 #' @param numofmani Multiplicity of this space. For example, use
-#'        \code{numofmani = 2} if problem requires 2 points from this manifold
+#'        `numofmani = 2` if problem requires 2 points from this manifold
 #' @param ParamSet A positive integer indicating a set of properties for the
 #'        manifold which can be used by the solver. See Huang et al (2016b)
 #'        for details.
