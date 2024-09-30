@@ -188,7 +188,7 @@ namespace ROPTLIB{
 		}
 	};
 
-	void SmartSpace::Print(const char * name) const
+	void SmartSpace::Print(const char * name, bool isonlymain) const
 	{
 		integer product = 1;
 		for (integer i = 2; i < ls; i++)

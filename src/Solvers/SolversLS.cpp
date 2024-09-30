@@ -421,7 +421,7 @@ namespace ROPTLIB{
 
 	void SolversLS::LinesearchExact(void)
 	{
-		double a1, B, t, dir, s, y, sgf1, sgf2, sf1, sf2, LS_ratio = LS_ratio1;
+		double a1, B, t, dir, s, y, sgf1, sgf2 = NAN, sf1, sf2, LS_ratio = LS_ratio1;
 		// double tol = initialslope * 1e-16;
 		double minstep = sqrt(std::numeric_limits<double>::epsilon());
 		LSstatus = SUCCESS;
@@ -692,7 +692,7 @@ namespace ROPTLIB{
 	// Algorithm 6.3.1MOD in [DS83]
 	void SolversLS::LinesearchWolfe(void)
 	{
-		double prestepsize, f2pre;
+		double prestepsize = NAN, f2pre = NAN;
 		double stepsizelo, stepsizediff, stepsizeincr, steptemp;
 		double flo, fhi;
 		integer times = 0;

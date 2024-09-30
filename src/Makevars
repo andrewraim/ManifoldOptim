@@ -28,7 +28,9 @@ PKG_CPPFLAGS=-I../inst/include \
   -IProblems/WeightedLowrank \
   -ISolvers \
   -IManifoldOptim \
-  -DR_BUILD -DARMA_DONT_USE_BLAS -DARMA_DONT_USE_LAPACK
+  -DR_BUILD \
+  -DARMA_DONT_USE_BLAS \
+  -DARMA_DONT_USE_LAPACK
 
 SOURCES=Others/Spline.cpp \
   Others/MyMatrix.cpp \
