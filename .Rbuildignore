@@ -1,15 +1,11 @@
 \.git$
+\.gitignore$
 \.o$
 \.so$
 \.rds$
 doc$
 test$
-ROPTLIB_2015-11-30$
 ^README\.md$
-\.gitignore$
-Makefile
-ManifoldOptim.pdf
-NOTES.txt
 ^ManifoldOptim$
 ^.*\.Rproj$
 ^\.Rproj\.user$

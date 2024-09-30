@@ -167,7 +167,7 @@ namespace ROPTLIB{
 			integer info, one = 1, CurLen = Currentlength;
 			// solve linear system: PMGQ * X = v using the LU decomposition results from dgetrf, then solution is stored in v.
 			// details: http://www.netlib.org/lapack/explore-html/d6/d49/dgetrs_8f.html
-			dgetrs_(trans, &CurLen, &one, PMGQ, &CurLen, P, v, &CurLen, &info);
+			dgetrs_(trans, &CurLen, &one, PMGQ, &CurLen, P, v, &CurLen, &info FCONE);
 		}
 
 		Mani->ScaleTimesVector(x1, gamma, Eta, result);
@@ -268,8 +268,8 @@ namespace ROPTLIB{
 
 	void LRTRSR1::PrintInfo(void)
 	{
-		printf("\n\tgamma:%.3e,inpss:%.3e,inpsy:%.3e,inpyy:%.3e,IsUpdateHessian:%d,", gamma, inpss, inpsy, inpyy, isupdated);
-		printf("\n");
+		Rprintf("\n\tgamma:%.3e,inpss:%.3e,inpsy:%.3e,inpyy:%.3e,IsUpdateHessian:%d,", gamma, inpss, inpsy, inpyy, isupdated);
+		Rprintf("\n");
 	};
 
 	void LRTRSR1::SetParams(PARAMSMAP params)
@@ -289,4 +289,4 @@ namespace ROPTLIB{
 				}
 		}
 	};
-}; /*end of ROPTLIB namespace*/
+} /*end of ROPTLIB namespace*/

@@ -1,27 +1,27 @@
-# README #
+`ManifoldOptim` is an R interface for the `ROPTLIB` C++ software by Wen Huang
+(<http://www.math.fsu.edu/~whuang2/Indices/index_ROPTLIB.html>).  It uses
+`RcppArmadillo` for users to define objective, gradient and Hessian functions
+and solve optimization problems on manifolds.
 
-### What is this repository for? ###
+To install the package, first ensure ensure that the following packages are
+installed:
 
-This is an R package containing the ROPTLIB C++ software by Wen Huang (http://www.math.fsu.edu/~whuang2/Indices/index_ROPTLIB.html).  It uses Rcpp-Armadillo for users to define objective, gradient and Hessian functions to interface with the library.
+- `devtools`,
+- `Rcpp`,
+- `RcppArmadillo`.
 
-### How do I get set up? ###
+Now clone the repository to your computer; suppose you have cloned it to the
+path `<path_to_repo>`. From within R, use `devtools` to install the package.
 
-From inside R, start by loading RcppArmadillo:
+```r
+R> devtools::install_local("<path_to_repo>")
+```
 
-> library('RcppArmadillo')
+If installation was successful, the package can be loaded as usual.
+```r
+R> library(ManifoldOptim)
+```
 
-Then from R install the software in this repository:
+Some examples are located in this repository under
+`ManifoldOptim/inst/examples`.
 
-> install.packages('<path to ManifoldOptim>/ManifoldOptim_0.0.1.tar.gz', repos = NULL, type = "source")
-> library(ManifoldOptim)
-
-Test routines to evaluate functionality are located in this repository under:
-ManifoldOptim/tests
-
-### Who do I talk to? ###
-
-Sean Martin (smarti1@umbc.edu)
-
-Andrew Raim (andrew.raim@gmail.com)
-
-Kofi Adragni (kofi@umbc.edu)
