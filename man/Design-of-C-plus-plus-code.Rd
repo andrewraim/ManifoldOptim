@@ -109,7 +109,7 @@ Journal of Statistical Software, 93(1):1-32.
 Authors:
 \itemize{
   \item Kofi P. Adragni [copyright holder]
-  \item Andrew M. Raim [copyright holder]
+  \item Andrew M. Raim \email{andrew.raim@gmail.com} [copyright holder]
   \item Wen Huang [copyright holder]
 }
 

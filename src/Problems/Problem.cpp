@@ -10,7 +10,8 @@ namespace ROPTLIB{
 		UseHess = true;
 		integer length;
 		double normxi;
-		double t, fx, fy;
+		// double t;
+		double fx, fy;
 		double *X, *Y;
 		Vector *etax;
 		Variable *x = xin->ConstructEmpty();
@@ -42,7 +43,7 @@ namespace ROPTLIB{
 		Domain->ScaleTimesVector(x, 100 / normxi, xi, xi); // initial length of xi is 100
 		//xi->Print("xi:");//---
 		// the length of xi variances from 100 to 100*2^(-35) approx 6e-9
-		t = 1;
+		// t = 1;
 		length = 35;
 		X = new double[length * 2]; 
 		Y = X + length;

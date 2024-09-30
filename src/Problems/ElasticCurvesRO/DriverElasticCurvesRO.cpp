@@ -713,7 +713,7 @@ namespace ROPTLIB{
 	void FindInitialBreaksAndNs(const double *C, integer d, integer n, integer minSkip, double thresholdsmall,
 		integer rand_shift, integer *p_ms, integer &Lms, integer &Ns)
 	{
-		double theta, temp1, temp2, temp3, total_theta, angle, ratio;
+		double theta, temp1, temp2, temp3, total_theta, angle; //, ratio;
 		int sind;
 		double *dx1 = new double[2 * d + 2 * d * n];
 		double *dx2 = dx1 + d;
@@ -736,7 +736,7 @@ namespace ROPTLIB{
 		sind = rand_shift;
 		(Lms) = 1;
 		p_ms[0] = rand_shift;
-		ratio = 0;
+		// ratio = 0;
 		for (integer i = 1; i < n - 1; i++)
 		{
 			//        Rprintf("%f, %f\n", temppt[i + 0 * 2 * n + rand_shift], temppt[i + 1 * 2 * n + rand_shift]);//---

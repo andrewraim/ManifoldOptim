@@ -136,8 +136,8 @@ namespace ROPTLIB{
 		const double *etax1TV = prodetax->GetElement(0)->ObtainReadData();
 		double *exix1TV = prodexix->GetElement(0)->ObtainWriteEntireData();
 		char *transn = const_cast<char *> ("n");
-		integer N = n, P = p, inc = 1, Length = N * P;
-		double one = 1, zero = 0, negone = -1, two = 2;
+		integer N = n, P = p, inc = 1; //, Length = N * P;
+		double one = 1, zero = 0; //, negone = -1, two = 2;
 		// exix1TV <- B1 * etax1TV, details: http://www.netlib.org/lapack/explore-html/d7/d2b/dgemm_8f.html
 		dgemm_(transn, transn, &N, &P, &N, &one, B1, &N, const_cast<double *> (etax1TV), &N, &zero, exix1TV, &N FCONE FCONE);
 		for (integer i = 0; i < p; i++)
@@ -161,7 +161,7 @@ namespace ROPTLIB{
 		const double *etax3TV = prodetax->GetElement(2)->ObtainReadData();
 		double *exix3TV = prodexix->GetElement(2)->ObtainWriteEntireData();
 		integer M = m, Q = q;
-		Length = N * P;
+		// integer Length = N * P;
 		// exix3TV <- B3 * etax3TV, details: http://www.netlib.org/lapack/explore-html/d7/d2b/dgemm_8f.html
 		dgemm_(transn, transn, &M, &Q, &M, &one, B3, &M, const_cast<double *> (etax3TV), &M, &zero, exix3TV, &M FCONE FCONE);
 		for (integer i = 0; i < q; i++)

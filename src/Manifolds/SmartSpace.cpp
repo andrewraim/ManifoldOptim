@@ -229,7 +229,8 @@ namespace ROPTLIB{
 				}
 				else
 				{
-					integer st = 0, ed = 0, row = size[0], col = size[1];
+					// integer st = 0, ed = 0;
+					integer row = size[0], col = size[1];
 					integer *idices = new integer[ls + 1];
 					double *ptr = Space;
 					for (integer i = 2; i < ls + 1; i++)
