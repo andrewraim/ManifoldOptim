@@ -65,7 +65,8 @@ namespace ROPTLIB{
 		{
 			egfTV[i] = 0;
 		}
-		integer np = n * p, inc = 1;
+		// integer np = n * p;
+		integer inc = 1;
 		double coef = 0;
 		for (integer i = 0; i < N; i++)
 		{
@@ -97,7 +98,7 @@ namespace ROPTLIB{
 		double coef = 0;
 		integer np = n * p, inc = 1;
 		char *transn = const_cast<char *> ("n");
-		double one = 1, zero = 0;
+		double one = 1; //, zero = 0;
 		for (integer i = 0; i < N; i++)
 		{
 			// temp <- etaxTV, details: http://www.netlib.org/lapack/explore-html/da/d6c/dcopy_8f.html

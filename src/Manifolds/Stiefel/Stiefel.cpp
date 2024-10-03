@@ -297,7 +297,8 @@ namespace ROPTLIB{
 		{
 			char *transn = const_cast<char *> ("n"), *transt = const_cast<char *> ("t");
 			double one = 1, zero = 0;
-			integer inc = 1, N = n, P = p, Length = N * P;
+			// integer inc = 1, Length = N * P;
+			integer N = n, P = p;
 			double *symxtegfptr;
 			SharedSpace *symxtegf;
 			if (x->TempDataExist("symxtegf"))
@@ -389,7 +390,7 @@ namespace ROPTLIB{
 		double *tau = HHRTau->ObtainWriteEntireData();
 
 		integer N = x->Getsize()[0], P = x->Getsize()[1], Length = N * P, inc = 1;
-		double one = 1, zero = 0;
+		double one = 1; //, zero = 0;
 		// ptrHHR <- V, details: http://www.netlib.org/lapack/explore-html/da/d6c/dcopy_8f.html
 		dcopy_(&Length, const_cast<double *> (V), &inc, ptrHHR, &inc);
 		// ptrHHR <- U + ptrHHR, details: http://www.netlib.org/lapack/explore-html/d9/dcd/daxpy_8f.html
@@ -522,7 +523,7 @@ namespace ROPTLIB{
 			extempxTV = extempx->ObtainWritePartialData();
 		}
 		const double *yM = y->ObtainReadData();
-		double *resultTV = result->ObtainWriteEntireData();
+		// double *resultTV = result->ObtainWriteEntireData();
 		const SharedSpace *HHR = y->ObtainReadTempData("HHR");
 		const double *ptrHHR = HHR->ObtainReadData();
 		double *YtVRinv = new double[p * p];
@@ -567,8 +568,8 @@ namespace ROPTLIB{
 
 		if (IsEtaXiSameDir && (HasHHR || UpdBetaAlone))
 		{
-			const double *etaxTV = etax->ObtainReadData();
-			const double *xixTV = xix->ObtainReadData();
+			// const double *etaxTV = etax->ObtainReadData();
+			// const double *xixTV = xix->ObtainReadData();
 			double EtatoXi = sqrt(Metric(x, etax, etax) / Metric(x, xix, xix));
 			SharedSpace *beta = new SharedSpace(1, 3);
 			double *betav = beta->ObtainWriteEntireData();
@@ -599,7 +600,7 @@ namespace ROPTLIB{
 			double *tau = HHRTau->ObtainWriteEntireData();
 
 			integer N = x->Getsize()[0], P = x->Getsize()[1], Length = N * P, inc = 1;
-			double one = 1, zero = 0;
+			// double one = 1, zero = 0;
 			// ptrHHR <- xM, details: http://www.netlib.org/lapack/explore-html/da/d6c/dcopy_8f.html
 			dcopy_(&Length, const_cast<double *> (xM), &inc, ptrHHR, &inc);
 			integer *jpvt = new integer[P];
@@ -628,7 +629,7 @@ namespace ROPTLIB{
 			delete[] work;
 		}
 
-		const double *xM = x->ObtainReadData();
+		// const double *xM = x->ObtainReadData();
 		const double *etaxTV = etax->ObtainReadData();
 		const SharedSpace *HHR = x->ObtainReadTempData("HHR");
 		const SharedSpace *HHRTau = x->ObtainReadTempData("HHRTau");
@@ -693,7 +694,7 @@ namespace ROPTLIB{
 			double *tau = HHRTau->ObtainWriteEntireData();
 
 			integer N = x->Getsize()[0], P = x->Getsize()[1], Length = N * P, inc = 1;
-			double one = 1, zero = 0;
+			// double one = 1, zero = 0;
 			// ptrHHR <- xM, details: http://www.netlib.org/lapack/explore-html/da/d6c/dcopy_8f.html
 			dcopy_(&Length, const_cast<double *> (xM), &inc, ptrHHR, &inc);
 			integer *jpvt = new integer[P];
@@ -722,7 +723,7 @@ namespace ROPTLIB{
 			delete[] work;
 		}
 
-		const double *xM = x->ObtainReadData();
+		// const double *xM = x->ObtainReadData();
 		const SharedSpace *HHR = x->ObtainReadTempData("HHR");
 		const SharedSpace *HHRTau = x->ObtainReadTempData("HHRTau");
 		const double *ptrHHR = HHR->ObtainReadData();
@@ -731,7 +732,7 @@ namespace ROPTLIB{
 		double *resultTV = result->ObtainWriteEntireData();
 
 		char *transn = const_cast<char *> ("n"), *sidel = const_cast<char *> ("l");
-		integer N = x->Getsize()[0], P = x->Getsize()[1], inc = 1, Length = N * P;
+		integer N = x->Getsize()[0], P = x->Getsize()[1]; //, inc = 1, Length = N * P;
 		integer info;
 		double r2 = sqrt(2.0);
 		integer idx = 0;
@@ -778,7 +779,7 @@ namespace ROPTLIB{
 	void Stiefel::ConRetraction(Variable *x, Vector *etax, Variable *result) const
 	{ // only accept intrinsic approach
 		const double *V = etax->ObtainReadData();
-		Vector *exetax = nullptr;
+		// Vector *exetax = nullptr;
 		double *M = new double[3 * n * n + 2 * n];
 		double *wr = M + n * n;
 		double *wi = wr + n;
@@ -912,8 +913,8 @@ namespace ROPTLIB{
 
 			if (IsEtaXiSameDir && (HasHHR || UpdBetaAlone))
 			{
-				const double *etaxTV = etax->ObtainReadData();
-				const double *xixTV = xix->ObtainReadData();
+				// const double *etaxTV = etax->ObtainReadData();
+				// const double *xixTV = xix->ObtainReadData();
 				double EtatoXi = sqrt(Metric(x, etax, etax) / Metric(x, xix, xix));
 				SharedSpace *beta = new SharedSpace(1, 3);
 				double *betav = beta->ObtainWriteEntireData();
@@ -1054,7 +1055,7 @@ namespace ROPTLIB{
 		double *resultTV = result->ObtainWriteEntireData();
 		const double *xM = x->ObtainReadData();
 
-		char *transn = const_cast<char *> ("n"), *transt = const_cast<char *> ("t");
+		char *transn = const_cast<char *> ("n"); //, *transt = const_cast<char *> ("t");
 		integer N = n, P = p, NmP = n - p;
 		double one = 1, zero = 0;
 

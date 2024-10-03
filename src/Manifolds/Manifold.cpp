@@ -285,7 +285,7 @@ namespace ROPTLIB{
 		const SharedSpace *Sharednu2 = etax->ObtainReadTempData("nu2");
 		Vector *nu2 = Sharednu2->GetSharedElement();
 
-		double temp = 0;
+		// double temp = 0;
 		const double *nu1TV = nu1->ObtainReadData();
 		const double *nu2TV = nu2->ObtainReadData();
 
@@ -321,7 +321,7 @@ namespace ROPTLIB{
 		Vector *nu1 = Sharednu1->GetSharedElement();
 		const SharedSpace *Sharednu2 = etax->ObtainReadTempData("nu2");
 		Vector *nu2 = Sharednu2->GetSharedElement();
-		double temp = 0;
+		// double temp = 0;
 		const double *nu1TV = nu1->ObtainReadData();
 		const double *nu2TV = nu2->ObtainReadData();
 		//double *nu1TV = new double[nu1->Getlength() * 2];
@@ -356,7 +356,7 @@ namespace ROPTLIB{
 		Vector *nu1 = Sharednu1->GetSharedElement();
 		const SharedSpace *Sharednu2 = etax->ObtainReadTempData("nu2");
 		Vector *nu2 = Sharednu2->GetSharedElement();
-		double temp = 0;
+		// double temp = 0;
 		const double *nu1TV = nu1->ObtainReadData();
 		const double *nu2TV = nu2->ObtainReadData();
 		HasHHR = false; TranHInvTran(x, etax, y, Hx, result); HasHHR = true;

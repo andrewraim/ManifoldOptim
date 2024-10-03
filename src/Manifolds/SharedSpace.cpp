@@ -72,7 +72,7 @@ namespace ROPTLIB{
 		}
 	};
 
-	void SharedSpace::Print(const char *name) const
+	void SharedSpace::Print(const char *name, bool isonlymain) const
 	{
 		if (Space != nullptr)
 		{

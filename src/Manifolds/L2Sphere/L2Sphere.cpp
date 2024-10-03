@@ -55,7 +55,7 @@ namespace ROPTLIB{
 
 	void L2Sphere::Projection(Variable *x, Vector *v, Vector *result) const
 	{
-		const double *xl = x->ObtainReadData();
+		// const double *xl = x->ObtainReadData();
 		double nume = Metric(x, x, v);
 		scalarVectorAddVector(x, -nume, x, v, result);
 	};
@@ -83,8 +83,8 @@ namespace ROPTLIB{
 
 			if (IsEtaXiSameDir && (HasHHR || UpdBetaAlone))
 			{
-				const double *etaxTV = etax->ObtainReadData();
-				const double *xixTV = xix->ObtainReadData();
+				// const double *etaxTV = etax->ObtainReadData();
+				// const double *xixTV = xix->ObtainReadData();
 				double EtatoXi = sqrt(Metric(x, etax, etax) / Metric(x, xix, xix));
 				SharedSpace *beta = new SharedSpace(1, 3);
 				double *betav = beta->ObtainWriteEntireData();
@@ -272,7 +272,7 @@ namespace ROPTLIB{
 
 	void L2Sphere::ExtrProjection(Variable *x, Vector *v, Vector *result) const
 	{
-		const double *xl = x->ObtainReadData();
+		// const double *xl = x->ObtainReadData();
 		double nume = Metric(x, x, v);
 		scalarVectorAddVector(x, -nume, x, v, result);
 	};
@@ -312,7 +312,7 @@ namespace ROPTLIB{
 		//return; //---
 		const double *xptr = x->ObtainReadData();
 		Variable *xcubed = x->ConstructEmpty();
-		SharedSpace *Sharedxcubed = new SharedSpace(xcubed);
+		// SharedSpace *Sharedxcubed = new SharedSpace(xcubed);
 		double *xcubedptr = xcubed->ObtainWriteEntireData();
 		for (integer i = 0; i < n; i++)
 		{

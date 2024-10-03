@@ -85,8 +85,9 @@ namespace ROPTLIB{
 		Otherwise, reduce the "*sharetimes" by 1.*/
 		virtual ~SmartSpace(void) = 0;
 
-		/*Print the data. The string "name" is to mark the output such that user can find the output easily.*/
-		virtual void Print(const char *name = "") const;
+		/*Print the data. The string "name" is to mark the output such that user can find the output easily.
+		The argument isonlymain is ignored here in the base class.*/
+		virtual void Print(const char *name = "", bool isonlymain = true) const;
 
 		/*Get the array "size", which indicates the size of the data.*/
 		inline const integer *Getsize(void) const { return size; };

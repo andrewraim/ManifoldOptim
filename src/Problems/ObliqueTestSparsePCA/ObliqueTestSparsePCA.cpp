@@ -116,7 +116,7 @@ namespace ROPTLIB{
 		double *BtetaXtBBtXmDsq = etaXtBBtXmDsq + p * r;
 
 		char *transn = const_cast<char *> ("n"), *transt = const_cast<char *> ("t");
-		integer N = n, P = p, R = r, inc = 1;
+		integer N = n, P = p, R = r; //, inc = 1;
 		double one = 1.0, zero = 0.0;
 		// etaXtBBtXmDsq = etaxTV * XtBBtXmDsq, details: http://www.netlib.org/lapack/explore-html/d7/d2b/dgemm_8f.html
 		dgemm_(transn, transn, &P, &R, &R, &one, const_cast<double *> (etaxTV), &P, const_cast<double *> (XtBBtXmDsq), &R, &zero, etaXtBBtXmDsq, &P FCONE FCONE);

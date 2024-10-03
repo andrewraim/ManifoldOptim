@@ -195,12 +195,14 @@ namespace ROPTLIB{
 		const double *q2g = Sharedq2g->ObtainReadData();
 		const SharedSpace *Sharedgam = x->ObtainReadTempData("gamma");
 		const double *gam = Sharedgam->ObtainReadData();
+		/*
 		const double *Oq1 = q1;
 		if (rotated)
 		{
 			const SharedSpace *SharedOq1 = x->ObtainReadTempData("Oq1");
 			Oq1 = SharedOq1->ObtainReadData();
 		}
+		*/
 		// obtain q2' \circ gamma 
 		SharedSpace *Shareddq2g = new SharedSpace(1, n * d);
 		double *dq2g = Shareddq2g->ObtainWriteEntireData();

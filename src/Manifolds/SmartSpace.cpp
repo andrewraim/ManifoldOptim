@@ -188,7 +188,7 @@ namespace ROPTLIB{
 		}
 	};
 
-	void SmartSpace::Print(const char * name) const
+	void SmartSpace::Print(const char * name, bool isonlymain) const
 	{
 		integer product = 1;
 		for (integer i = 2; i < ls; i++)
@@ -229,7 +229,8 @@ namespace ROPTLIB{
 				}
 				else
 				{
-					integer st = 0, ed = 0, row = size[0], col = size[1];
+					// integer st = 0, ed = 0;
+					integer row = size[0], col = size[1];
 					integer *idices = new integer[ls + 1];
 					double *ptr = Space;
 					for (integer i = 2; i < ls + 1; i++)

@@ -47,7 +47,8 @@ namespace ROPTLIB{
 		double *UOmega = VKD + (n - r) * r;
 		double *VOmega = UOmega + r * r;
 		char *transn = const_cast<char *> ("n"), *transt = const_cast<char *> ("t");
-		integer MmR = m - r, NmR = n - r, R = r, RR = r * r, inc = 1, MmRR = (m - r) * r, NmRR = (n - r) * r;
+		// integer RR = r * r;
+		integer MmR = m - r, NmR = n - r, R = r, inc = 1, MmRR = (m - r) * r, NmRR = (n - r) * r;
 		double one = 1, zero = 0;
 		// UKD <- UK * D, details: http://www.netlib.org/lapack/explore-html/d7/d2b/dgemm_8f.html
 		dgemm_(transn, transn, &MmR, &R, &R, &one, UK, &MmR, const_cast<double *> (D), &R, &zero, UKD, &MmR FCONE FCONE);
@@ -192,7 +193,7 @@ namespace ROPTLIB{
 
 		char *transn = const_cast<char *> ("n"), *transt = const_cast<char *> ("t");
 		integer M = m, R = r, N = n, MR = M * R, NR = N * R, inc = 1;
-		double one = 1, zero = 0, negone = -1;
+		double one = 1, zero = 0; //, negone = -1;
 		// Utemp <- exxiyU * Dy, details: http://www.netlib.org/lapack/explore-html/d7/d2b/dgemm_8f.html
 		dgemm_(transn, transn, &M, &R, &R, &one, exxiyU, &M, const_cast<double *> (Dy), &R, &zero, Utemp, &M FCONE FCONE);
 		// exxiyU <- Utemp * Dy^T, details: http://www.netlib.org/lapack/explore-html/d7/d2b/dgemm_8f.html
@@ -223,7 +224,7 @@ namespace ROPTLIB{
 
 		ProdVariable *prodx = dynamic_cast<ProdVariable *> (x);
 		ProdVariable *prody = dynamic_cast<ProdVariable *> (y);
-		ProdVector *prodexetax = dynamic_cast<ProdVector *> (exetax);
+		//ProdVector *prodexetax = dynamic_cast<ProdVector *> (exetax);
 		ProdVector *prodexxiy = dynamic_cast<ProdVector *> (exxiy);
 		ProdVector *prodexresult = dynamic_cast<ProdVector *> (exresult);
 		manifolds[0]->ExtrProjection(prody->GetElement(0), prodexxiy->GetElement(0), prodexxiy->GetElement(0));
@@ -321,8 +322,8 @@ namespace ROPTLIB{
 
 		if (IsEtaXiSameDir)
 		{
-			const double *etaxTV = etax->ObtainReadData();
-			const double *xixTV = xix->ObtainReadData();
+			// const double *etaxTV = etax->ObtainReadData();
+			// const double *xixTV = xix->ObtainReadData();
 			double EtatoXi = sqrt(Metric(x, etax, etax) / Metric(x, xix, xix));
 			SharedSpace *beta = new SharedSpace(1, 1);
 			double *betav = beta->ObtainWriteEntireData();

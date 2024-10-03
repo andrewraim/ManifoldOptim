@@ -76,7 +76,7 @@ namespace ROPTLIB{
 		Space = nullptr;
 		sharedtimes = nullptr;
 		integer *isize = nullptr;
-		integer *isharedtimes = nullptr;
+		// integer *isharedtimes = nullptr;
 
 		for (integer i = 0; i < numoftypes; i++)
 		{

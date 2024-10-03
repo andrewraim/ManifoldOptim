@@ -7,7 +7,7 @@ void CopyFrom(SmartSpace* s, const arma::mat& x)
 
 	double* sptr = s->ObtainWriteEntireData();
 	for (size_t i = 0; i < n; ++i) {
-		for (integer j = 0; j < p; ++j) {
+		for (size_t j = 0; j < p; ++j) {
 			sptr[COLM(i, j, n)] = x(i,j);
 		}
 	}
@@ -65,7 +65,7 @@ void CopyFrom(SmartSpace* s, const NumericMatrix& x)
 
 	double* sptr = s->ObtainWriteEntireData();
 	for (size_t i = 0; i < n; ++i) {
-		for (integer j = 0; j < p; ++j) {
+		for (size_t j = 0; j < p; ++j) {
 			sptr[COLM(i, j, n)] = x(i,j);
 		}
 	}
@@ -78,7 +78,7 @@ void CopyFrom(NumericMatrix& x, const SmartSpace* s)
 
 	const double* sptr = s->ObtainReadData();
 	for (size_t i = 0; i < n; ++i) {
-		for (integer j = 0; j < p; ++j) {
+		for (size_t j = 0; j < p; ++j) {
 			x(i,j) = sptr[COLM(i, j, n)];
 		}
 	}

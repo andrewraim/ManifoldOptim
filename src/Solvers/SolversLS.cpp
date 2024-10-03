@@ -151,7 +151,7 @@ namespace ROPTLIB{
 			xTemp = x1; x1 = x2; x2 = xTemp;
 			gfTemp = gf1; gf1 = gf2; gf2 = gfTemp;
 			pre_funs.push_front(f1);
-			if (pre_funs.size() > Num_pre_funs && pre_funs.size() > 1)
+			if (integer(pre_funs.size()) > Num_pre_funs && pre_funs.size() > 1)
 				pre_funs.pop_back();
 			f1 = f2;
 		}
@@ -421,8 +421,8 @@ namespace ROPTLIB{
 
 	void SolversLS::LinesearchExact(void)
 	{
-		double a1, B, t, dir, s, y, sgf1, sgf2, sf1, sf2, LS_ratio = LS_ratio1;
-		double tol = initialslope * 1e-16;
+		double a1, B, t, dir, s, y, sgf1, sgf2 = NAN, sf1, sf2, LS_ratio = LS_ratio1;
+		// double tol = initialslope * 1e-16;
 		double minstep = sqrt(std::numeric_limits<double>::epsilon());
 		LSstatus = SUCCESS;
 		t = 1;                // initial step size
@@ -518,7 +518,7 @@ namespace ROPTLIB{
 	void SolversLS::LinesearchStrongWolfe(void)
 	{
 		double prestepsize = 0, fpre = f1, newslopepre = initialslope;
-		integer times = 0;
+		// integer times = 0;
 		LSstatus = SUCCESS;
 		while (1)
 		{
@@ -692,7 +692,7 @@ namespace ROPTLIB{
 	// Algorithm 6.3.1MOD in [DS83]
 	void SolversLS::LinesearchWolfe(void)
 	{
-		double prestepsize, f2pre;
+		double prestepsize = NAN, f2pre = NAN;
 		double stepsizelo, stepsizediff, stepsizeincr, steptemp;
 		double flo, fhi;
 		integer times = 0;

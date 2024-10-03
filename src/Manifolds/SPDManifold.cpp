@@ -294,8 +294,8 @@ namespace ROPTLIB{
 
 		if (IsEtaXiSameDir && (HasHHR || UpdBetaAlone))
 		{
-			const double *etaxTV = etax->ObtainReadData();
-			const double *xixTV = xix->ObtainReadData();
+			// const double *etaxTV = etax->ObtainReadData();
+			// const double *xixTV = xix->ObtainReadData();
 			double EtatoXi = sqrt(Metric(x, etax, etax) / Metric(x, xix, xix));
 			SharedSpace *beta = new SharedSpace(1, 3);
 			double *betav = beta->ObtainWriteEntireData();

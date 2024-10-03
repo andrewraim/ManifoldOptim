@@ -105,7 +105,7 @@ namespace ROPTLIB{
 	{
 		SolversTR::CheckParams();
 		char YES[] = "YES";
-		char NO[] = "NO";
+		// char NO[] = "NO";
 		char *status;
 
 		OUTSTREAM << "RTRSR1 METHOD PARAMETERS:" << std::endl;

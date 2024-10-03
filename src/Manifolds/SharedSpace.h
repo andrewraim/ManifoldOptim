@@ -56,8 +56,9 @@ namespace ROPTLIB{
 		this SharedSpace and "eta" SharedSpace will use same space to store data. */
 		virtual void CopyTo(SharedSpace *eta) const;
 
-		/*Print the data. The string "name" is to mark the output such that user can find the output easily.*/
-		virtual void Print(const char *name = "") const;
+		/*Print the data. The string "name" is to mark the output such that user can find the output easily.
+		The argument isonlymain is ignored here in the base class.*/
+		virtual void Print(const char *name = "", bool isonlymain = true) const;
 
 		/*Get the shared Element. It is useful only the temporary data is an object of Element, not an array of double numbers.*/
 		Element *GetSharedElement(void) const;
