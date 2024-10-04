@@ -18,9 +18,13 @@ Description: An R interface to version 0.3 of the 'ROPTLIB' optimization library
     <doi:10.18637/jss.v061.i03> or from the 'ldr' package
     <https://cran.r-project.org/package=ldr>.
 License: GPL (>= 2)
-Depends: Rcpp (>= 0.12.0)
-Suggests: RcppArmadillo
-LinkingTo: Rcpp, RcppArmadillo
+Imports:
+    Rcpp
+Suggests:
+    RcppArmadillo
+LinkingTo:
+    Rcpp,
+    RcppArmadillo
 RcppModules: ManifoldOptim_module
 RoxygenNote: 7.3.2
 Encoding: UTF-8
