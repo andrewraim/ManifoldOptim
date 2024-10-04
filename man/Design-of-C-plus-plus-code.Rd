@@ -103,6 +103,13 @@ S. Martin, A. Raim, W. Huang, and K. Adragni (2020). "ManifoldOptim:
 An R Interface to the ROPTLIB Library for Riemannian Manifold Optimization."
 Journal of Statistical Software, 93(1):1-32.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://bitbucket.org/umbc_sdr/manifoldoptim}
+}
+
+}
 \author{
 \strong{Maintainer}: Sean R. Martin \email{sean.martin@jhuapl.edu} [copyright holder]
 

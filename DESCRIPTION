@@ -18,6 +18,7 @@ Description: An R interface to version 0.3 of the 'ROPTLIB' optimization library
     <doi:10.18637/jss.v061.i03> or from the 'ldr' package
     <https://cran.r-project.org/package=ldr>.
 License: GPL (>= 2)
+URL: https://bitbucket.org/umbc_sdr/manifoldoptim
 Imports:
     Rcpp
 Suggests:
