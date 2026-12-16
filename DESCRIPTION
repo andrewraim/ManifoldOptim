@@ -2,7 +2,7 @@ Package: ManifoldOptim
 Type: Package
 Title: An R Interface to the 'ROPTLIB' Library for Riemannian Manifold
     Optimization
-Version: 1.0.4
+Version: 1.0.5
 Authors@R: c(person("Kofi P. Adragni", role = c("aut","cph")),
     person("Sean R. Martin", role = c("aut","cre","cph"),
         email = "sean.martin@jhuapl.edu"),
