@@ -22,7 +22,8 @@ namespace ROPTLIB{
 		p = inp;
 		ExtrinsicDim = n * p;
 		IntrinsicDim = (n - p) * p;//--- n * p - p * (p + 1) / 2;
-		name.assign("Grassmann");
+		name.reserve(64);   // AMR: Avoid warnings from the
+		name = "Grassmann"; // gcc-ASAN compiler on CRAN.
 		EMPTYEXTR = new GrassVector(n, p);
 		EMPTYINTR = new GrassVector(IntrinsicDim);
 	};

@@ -10,7 +10,8 @@ namespace ROPTLIB{
 		HasHHR = false;
 		UpdBetaAlone = false;
 		HasLockCon = false;
-		name.assign("SPDManifold");
+		name.reserve(64);     // AMR: Avoid warnings from the
+		name = "SPDManifold"; // gcc-ASAN compiler on CRAN.
 		IntrinsicDim = n * (n + 1) / 2;
 		ExtrinsicDim = n * n;
 		EMPTYEXTR = new SPDVector(n, n);
