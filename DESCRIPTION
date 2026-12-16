@@ -27,7 +27,7 @@ LinkingTo:
     Rcpp,
     RcppArmadillo
 RcppModules: ManifoldOptim_module
-RoxygenNote: 7.3.2
 Encoding: UTF-8
 NeedsCompilation: yes
 Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1

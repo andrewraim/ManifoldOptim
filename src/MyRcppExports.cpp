@@ -1,6 +1,5 @@
 // [[Rcpp::depends(RcppArmadillo)]]
 #include <RcppArmadillo.h>
-#include <Rcpp.h>
 #include "ManifoldOptimProblem.h"
 
 using namespace Rcpp;

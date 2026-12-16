@@ -1,6 +1,26 @@
-#ifndef MANIFOLD_OPTIM_HPP
-#define MANIFOLD_OPTIM_HPP
+#ifndef MANIFOLD_OPTIM_H
+#define MANIFOLD_OPTIM_H
 
-#include <ManifoldOptimProblem.h>
+#include "ROPTLIB.h"
+#include "ManifoldOptimProblem.h"
+#include "ProblemAdapter.h"
+// #include <ctime>
+#include "ManifoldFactory.h"
+#include "VariableFactory.h"
+#include "SolverFactory.h"
+#include <RcppArmadillo.h>
+
+Rcpp::List ManifoldOptim(
+	const arma::vec& initX,
+	const arma::mat& initH,
+	ManifoldOptimProblem& prob,
+	const Rcpp::List& maniDefn,
+	const Rcpp::List& maniParams,
+	const Rcpp::List& solverParams,
+	const Rcpp::List& derivParams,
+	int method,
+	bool hasHHR, bool verbose);
+
+void ParseManiDefn(const Rcpp::List& maniDefn, Manifold*& oManifold, Element*& oElement);
 
 #endif

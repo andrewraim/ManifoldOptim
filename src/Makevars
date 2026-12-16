@@ -1,118 +1,70 @@
+# --- TEMPORARY: for debugging ---
+CC = gcc -fsanitize=address,undefined,bounds-strict -fno-omit-frame-pointer
+CXX = g++ -fsanitize=address,undefined,bounds-strict -fno-omit-frame-pointer
+# CXX11 = g++ -std=gnu++11 -fsanitize=address -fno-omit-frame-pointer
+# CXX14 = g++ -std=gnu++14 -fsanitize=address -fno-omit-frame-pointer
+# CXX17 = g++ -std=gnu++17 -fsanitize=address -fno-omit-frame-pointer
+# CXX20 = g++ -std=gnu++20 -fsanitize=address -fno-omit-frame-pointer
+# --------------------------------
+
 PKG_LIBS=$(LAPACK_LIBS) $(BLAS_LIBS) $(FLIBS)
 PKG_CPPFLAGS=-I../inst/include \
-  -IManifolds \
-  -IManifolds/Euclidean \
-  -IManifolds/Grassmann \
-  -IManifolds/L2Sphere \
-  -IManifolds/LowRank \
-  -IManifolds/Oblique \
-  -IManifolds/OrthGroup \
-  -IManifolds/PreShapeCurves \
-  -IManifolds/Sphere \
-  -IManifolds/Stiefel \
-  -IManifolds/SPDTensor \
-  -IManifolds/CpxNStQOrth \
-  -IOthers \
-  -IProblems \
-  -IProblems/ElasticCurvesRO \
-  -IProblems/EucFrechetMean \
-  -IProblems/EucQuadratic \
-  -IProblems/GrassRQ \
-  -IProblems/ObliqueTestSparsePCA \
-  -IProblems/PreShapePathStraighten \
-  -IProblems/SPDMean \
-  -IProblems/SPDTensorDL \
-  -IProblems/StieBrockett \
-  -IProblems/StieSoftICA \
-  -IProblems/StieSumBrockett \
-  -IProblems/WeightedLowrank \
-  -ISolvers \
-  -IManifoldOptim \
+  -I../inst/include/ROPTLIB/Manifolds \
+  -I../inst/include/ROPTLIB/Others \
+  -I../inst/include/ROPTLIB/Problems \
+  -I../inst/include/ROPTLIB/Solvers \
+  -I../inst/include/ROPTLIB/Manifolds/CpxNStQOrth \
+  -I../inst/include/ROPTLIB/Manifolds/Euclidean \
+  -I../inst/include/ROPTLIB/Manifolds/Grassmann \
+  -I../inst/include/ROPTLIB/Manifolds/L2Sphere \
+  -I../inst/include/ROPTLIB/Manifolds/LowRank \
+  -I../inst/include/ROPTLIB/Manifolds/Oblique \
+  -I../inst/include/ROPTLIB/Manifolds/OrthGroup \
+  -I../inst/include/ROPTLIB/Manifolds/PreShapeCurves \
+  -I../inst/include/ROPTLIB/Manifolds/SPDTensor \
+  -I../inst/include/ROPTLIB/Manifolds/Sphere \
+  -I../inst/include/ROPTLIB/Manifolds/Stiefel \
+  -I../inst/include/ROPTLIB/Problems/ElasticCurvesRO \
+  -I../inst/include/ROPTLIB/Problems/EucFrechetMean \
+  -I../inst/include/ROPTLIB/Problems/EucQuadratic \
+  -I../inst/include/ROPTLIB/Problems/GrassRQ \
+  -I../inst/include/ROPTLIB/Problems/ObliqueTestSparsePCA \
+  -I../inst/include/ROPTLIB/Problems/PreShapePathStraighten  \
+  -I../inst/include/ROPTLIB/Problems/SPDMean \
+  -I../inst/include/ROPTLIB/Problems/SPDTensorDL \
+  -I../inst/include/ROPTLIB/Problems/StieBrockett \
+  -I../inst/include/ROPTLIB/Problems/StieSoftICA \
+  -I../inst/include/ROPTLIB/Problems/StieSumBrockett \
+  -I../inst/include/ROPTLIB/Problems/WeightedLowrank \
   -DR_BUILD \
   -DARMA_DONT_USE_BLAS \
   -DARMA_DONT_USE_LAPACK
 
-SOURCES=Others/Spline.cpp \
-  Others/MyMatrix.cpp \
-  Others/randgen.cpp \
-  Others/Timer.cpp \
-  Others/ForDebug.cpp \
-  Others/RegisterDynamicSymbol.cpp \
-  Manifolds/SPDVector.cpp \
-  Manifolds/OrthGroup/OrthGroupVector.cpp \
-  Manifolds/OrthGroup/OrthGroup.cpp \
-  Manifolds/OrthGroup/OrthGroupVariable.cpp \
-  Manifolds/SPDVariable.cpp \
-  Manifolds/PreShapeCurves/PSCVector.cpp \
-  Manifolds/PreShapeCurves/PreShapeCurves.cpp \
-  Manifolds/PreShapeCurves/PSCVariable.cpp \
-  Manifolds/Stiefel/Stiefel.cpp \
-  Manifolds/Stiefel/StieVector.cpp \
-  Manifolds/Stiefel/StieVariable.cpp \
-  Manifolds/Oblique/Oblique.cpp \
-  Manifolds/Oblique/ObliqueVariable.cpp \
-  Manifolds/Oblique/ObliqueVector.cpp \
-  Manifolds/Euclidean/EucVector.cpp \
-  Manifolds/Euclidean/EucVariable.cpp \
-  Manifolds/Euclidean/Euclidean.cpp \
-  Manifolds/SmartSpace.cpp \
-  Manifolds/ProductElement.cpp \
-  Manifolds/SPDManifold.cpp \
-  Manifolds/Element.cpp \
-  Manifolds/L2Sphere/L2Sphere.cpp \
-  Manifolds/L2Sphere/L2SphereVector.cpp \
-  Manifolds/L2Sphere/L2SphereVariable.cpp \
-  Manifolds/SharedSpace.cpp \
-  Manifolds/LinearOPE.cpp \
-  Manifolds/ProductManifold.cpp \
-  Manifolds/Grassmann/GrassVariable.cpp \
-  Manifolds/Grassmann/GrassVector.cpp \
-  Manifolds/Grassmann/Grassmann.cpp \
-  Manifolds/Sphere/SphereVariable.cpp \
-  Manifolds/Sphere/SphereVector.cpp \
-  Manifolds/Sphere/Sphere.cpp \
-  Manifolds/Manifold.cpp \
-  Manifolds/LowRank/LowRank.cpp \
-  Manifolds/LowRank/LowRankVector.cpp \
-  Manifolds/LowRank/LowRankVariable.cpp \
-  Problems/StieSoftICA/StieSoftICA.cpp \
-  Problems/WeightedLowrank/WeightedLowRank.cpp \
-  Problems/PreShapePathStraighten/PreShapePathStraighten.cpp \
-  Problems/ObliqueTestSparsePCA/ObliqueTestSparsePCA.cpp \
-  Problems/ElasticCurvesRO/DriverElasticCurvesRO.cpp \
-  Problems/ElasticCurvesRO/ElasticCurvesRO.cpp \
-  Problems/StieBrockett/StieBrockett.cpp \
-  Problems/EucFrechetMean/EucFrechetMean.cpp \
-  Problems/StieSumBrockett/StieSumBrockett.cpp \
-  Problems/GrassRQ/GrassRQ.cpp \
-  Problems/mexProblem.cpp \
-  Problems/EucQuadratic/EucQuadratic.cpp \
-  Problems/Problem.cpp \
-  Problems/SPDMean/SPDMean.cpp \
-  Solvers/RBroydenFamily.cpp \
-  Solvers/RSD.cpp \
-  Solvers/RWRBFGS.cpp \
-  Solvers/RTRSR1.cpp \
-  Solvers/LRTRSR1.cpp \
-  Solvers/RTRSD.cpp \
-  Solvers/Solvers.cpp \
-  Solvers/LRBFGS.cpp \
-  Solvers/MRankAdaptive.cpp \
-  Solvers/RCG.cpp \
-  Solvers/SolversLS.cpp \
-  Solvers/SolversTR.cpp \
-  Solvers/RBFGS.cpp \
-  Solvers/RTRNewton.cpp \
-  Solvers/RNewton.cpp \
-  ManifoldOptim/ProblemAdapter.cpp \
-  ManifoldOptim/ManifoldFactory.cpp \
-  ManifoldOptim/Util.cpp \
-  ManifoldOptim/ManifoldOptim.cpp \
-  ManifoldOptim/ManifoldOptimModule.cpp \
-  ManifoldOptim/VariableFactory.cpp \
-  ManifoldOptim/BrockettProblem.cpp \
-  ManifoldOptim/RProblem.cpp \
-  ManifoldOptim/SolverFactory.cpp
+SOURCES=$(wildcard *.cpp) \
+  $(wildcard ROPTLIB/Manifolds/*.cpp) \
+  $(wildcard ROPTLIB/Problems/*.cpp) \
+  $(wildcard ROPTLIB/Solvers/*.cpp) \
+  $(wildcard ROPTLIB/Others/*.cpp) \
+  $(wildcard ROPTLIB/Manifolds/OrthGroup/*.cpp) \
+  $(wildcard ROPTLIB/Manifolds/PreShapeCurves/*.cpp) \
+  $(wildcard ROPTLIB/Manifolds/Stiefel/*.cpp) \
+  $(wildcard ROPTLIB/Manifolds/Oblique/*.cpp) \
+  $(wildcard ROPTLIB/Manifolds/Euclidean/*.cpp) \
+  $(wildcard ROPTLIB/Manifolds/L2Sphere/*.cpp) \
+  $(wildcard ROPTLIB/Manifolds/Grassmann/*.cpp) \
+  $(wildcard ROPTLIB/Manifolds/Sphere/*.cpp) \
+  $(wildcard ROPTLIB/Manifolds/LowRank/*.cpp) \
+  $(wildcard ROPTLIB/StieSoftICA/*.cpp) \
+  $(wildcard ROPTLIB/WeightedLowrank/*.cpp) \
+  $(wildcard ROPTLIB/PreShapePathStraighten/*.cpp) \
+  $(wildcard ROPTLIB/ObliqueTestSparsePCA/*.cpp) \
+  $(wildcard ROPTLIB/ElasticCurvesRO/*.cpp) \
+  $(wildcard ROPTLIB/StieBrockett/*.cpp) \
+  $(wildcard ROPTLIB/EucFrechetMean/*.cpp) \
+  $(wildcard ROPTLIB/StieSumBrockett/*.cpp) \
+  $(wildcard ROPTLIB/Problems/StieSumBrockett/*.cpp) \
+  $(wildcard ROPTLIB/Problems/GrassRQ/*.cpp) \
+  $(wildcard ROPTLIB/Problems/EucQuadratic/*.cpp) \
+  $(wildcard ROPTLIB/Problems/SPDMean/*.cpp)
 
 OBJECTS=MyRcppExports.o $(SOURCES:.cpp=.o)
-
