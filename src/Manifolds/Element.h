@@ -40,6 +40,7 @@ namespace ROPTLIB{
 
 		/*Copy this Element to "eta" Element. After calling this function,
 		this Element and "eta" Element will use same space to store data. */
+    	        using ROPTLIB::SmartSpace::CopyTo;
 		virtual void CopyTo(Element *eta) const;
 
 		/*Randomly create this Element. In other words, the space will be allocated based

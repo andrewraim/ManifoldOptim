@@ -10,7 +10,7 @@ namespace ROPTLIB{
 		HasHHR = false;
 		UpdBetaAlone = false;
 		HasLockCon = false;
-		name = "SPDManifold";//name.assign("SPDManifold");
+		name.assign("SPDManifold");
 		IntrinsicDim = n * (n + 1) / 2;
 		ExtrinsicDim = n * n;
 		EMPTYEXTR = new SPDVector(n, n);

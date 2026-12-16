@@ -54,6 +54,7 @@ namespace ROPTLIB{
 
 		/*Copy this SharedSpace to "eta" SharedSpace. After calling this function,
 		this SharedSpace and "eta" SharedSpace will use same space to store data. */
+    	        using ROPTLIB::SmartSpace::CopyTo;	  
 		virtual void CopyTo(SharedSpace *eta) const;
 
 		/*Print the data. The string "name" is to mark the output such that user can find the output easily.

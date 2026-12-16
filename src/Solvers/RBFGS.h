@@ -41,14 +41,16 @@ namespace ROPTLIB{
 		and specifies the manifold of domain.
 		initialx is the initial iterate.
 		initialH is the initial inverse Hessian approximation. If the input is nullptr, then the identity is used as the initial approximation*/
-		virtual void Initialization(const Problem *prob, const Variable *initialx, LinearOPE *initialH = nullptr);
+                using ROPTLIB::SolversLS::Initialization;
+	        virtual void Initialization(const Problem *prob, const Variable *initialx, LinearOPE *initialH = nullptr);
 
 		/*Initialize the type of iterates x1, x2 and tangent vectors gf1, gf2, s, y, H and tildeH and obtian the problem and manifold information
 		INPUT:	prob is the problem which defines the cost function, gradient and possible the action of Hessian
 		and specifies the manifold of domain.
 		initialx is the initial iterate.
 		initialH is the initial inverse Hessian approximation. If the input is nullptr, then the identity is used as the initial approximation*/
-		virtual void SetProbX(const Problem *prob, const Variable *initialx, LinearOPE *initialH = nullptr);
+                using ROPTLIB::SolversLS::SetProbX;
+	        virtual void SetProbX(const Problem *prob, const Variable *initialx, LinearOPE *initialH = nullptr);
 
 		/*Setting parameters (member variables) to be default values */
 		virtual void SetDefaultParams();

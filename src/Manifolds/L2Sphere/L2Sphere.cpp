@@ -23,7 +23,7 @@ namespace ROPTLIB{
 		n = inn;
 		ExtrinsicDim = n;
 		IntrinsicDim = n - 1;
-		name = "L2Sphere";//name.assign("L2Sphere");
+		name.assign("L2Sphere");
 
 		EMPTYEXTR = new L2SphereVector(n);
 		EMPTYINTR = new L2SphereVector(IntrinsicDim);
