@@ -12,7 +12,7 @@ namespace ROPTLIB{
 		IsIntrApproach = false;
 		HasHHR = false;
 		UpdBetaAlone = false;
-		name.assign("PreShapeCurves");
+		name = "PreShapeCurves";//name.assign("PreShapeCurves");
 		IntrinsicDim = n * r * c;
 		ExtrinsicDim = n * r * c;
 		EMPTYEXTR = new PSCVector(r, c, n);

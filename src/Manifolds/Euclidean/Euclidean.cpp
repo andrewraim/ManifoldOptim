@@ -12,7 +12,7 @@ namespace ROPTLIB{
 		IsIntrApproach = false;
 		HasHHR = false;
 		UpdBetaAlone = false;
-		name.assign("Euclidean");
+		name = "Euclidean";//name.assign("Euclidean");
 		IntrinsicDim = n * r * c;
 		ExtrinsicDim = n * r * c;
 		EMPTYEXTR = new EucVector(r, c, n);

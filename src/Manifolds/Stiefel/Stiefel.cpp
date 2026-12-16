@@ -25,7 +25,7 @@ namespace ROPTLIB{
 		p = inp;
 		ExtrinsicDim = n * p;
 		IntrinsicDim = n * p - p * (p + 1) / 2;
-		name.assign("Stiefel");
+		name = "Stiefel";//name.assign("Stiefel");
 		EMPTYEXTR = new StieVector(n, p);
 		EMPTYINTR = new StieVector(IntrinsicDim);
 	};
