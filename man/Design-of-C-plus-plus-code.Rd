@@ -115,6 +115,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Sean R. Martin \email{sean.martin@jhuapl.edu} [copyright holder]
   \item Kofi P. Adragni [copyright holder]
   \item Andrew M. Raim \email{andrew.raim@gmail.com} [copyright holder]
   \item Wen Huang [copyright holder]

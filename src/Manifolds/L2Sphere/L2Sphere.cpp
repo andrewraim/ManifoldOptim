@@ -23,7 +23,8 @@ namespace ROPTLIB{
 		n = inn;
 		ExtrinsicDim = n;
 		IntrinsicDim = n - 1;
-		name.assign("L2Sphere");
+		name.reserve(64);  // AMR: Avoid warnings from the
+		name = "L2Sphere"; // gcc-ASAN compiler on CRAN.
 
 		EMPTYEXTR = new L2SphereVector(n);
 		EMPTYINTR = new L2SphereVector(IntrinsicDim);

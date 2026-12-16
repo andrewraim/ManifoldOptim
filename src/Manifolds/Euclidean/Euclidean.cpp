@@ -12,7 +12,9 @@ namespace ROPTLIB{
 		IsIntrApproach = false;
 		HasHHR = false;
 		UpdBetaAlone = false;
-		name.assign("Euclidean");
+		name.reserve(64);   // AMR: Avoid warnings from the
+		name = "Euclidean"; // gcc-ASAN compiler on CRAN.
+
 		IntrinsicDim = n * r * c;
 		ExtrinsicDim = n * r * c;
 		EMPTYEXTR = new EucVector(r, c, n);

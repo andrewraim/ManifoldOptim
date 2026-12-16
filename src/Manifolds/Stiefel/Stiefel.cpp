@@ -25,7 +25,8 @@ namespace ROPTLIB{
 		p = inp;
 		ExtrinsicDim = n * p;
 		IntrinsicDim = n * p - p * (p + 1) / 2;
-		name.assign("Stiefel");
+		name.reserve(64);    // AMR: Avoid warnings from the
+		name = "Stiefel";    // gcc-ASAN compiler on CRAN.
 		EMPTYEXTR = new StieVector(n, p);
 		EMPTYINTR = new StieVector(IntrinsicDim);
 	};

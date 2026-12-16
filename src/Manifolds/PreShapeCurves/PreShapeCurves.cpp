@@ -12,7 +12,8 @@ namespace ROPTLIB{
 		IsIntrApproach = false;
 		HasHHR = false;
 		UpdBetaAlone = false;
-		name.assign("PreShapeCurves");
+		name.reserve(64);        // AMR: Avoid warnings from the
+		name = "PreShapeCurves"; // gcc-ASAN compiler on CRAN.
 		IntrinsicDim = n * r * c;
 		ExtrinsicDim = n * r * c;
 		EMPTYEXTR = new PSCVector(r, c, n);
